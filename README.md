@@ -8,7 +8,13 @@ Plataforma web modular para gestão integrada de fabricação, compra para reven
 - `frontend/` — Aplicação Web/PWA responsiva (`React` + `TypeScript` + `Vite` + `Tailwind CSS`)
 - `docs/` — Decisões arquiteturais (ADRs) e documentação técnica
 
-## Execução Local (Backend)
+## Execução Rápida no Windows (1 clique)
+
+Dê um duplo clique em `Iniciar-ICE-ERP.bat` na raiz da pasta do projeto. O script prepara o ambiente, atualiza o banco local, sobe backend e frontend e abre `http://localhost:5173` automaticamente na tela inicial (para cadastrar o primeiro administrador ou fazer login).
+
+Para encerrar os servidores, execute `Parar-ICE-ERP.bat`.
+
+## Execução Local Manual (Backend)
 
 ```powershell
 cd backend
