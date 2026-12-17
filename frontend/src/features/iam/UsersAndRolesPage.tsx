@@ -1,0 +1,469 @@
+import { useState, type FormEvent } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { UserPlus, Shield, Users as UsersIcon, Check } from "lucide-react";
+
+import { apiRequest, type RoleSummary } from "../../lib/api";
+import { useAuth } from "../auth/AuthContext";
+
+interface PermissionItem {
+  id: string;
+  code: string;
+  module: string;
+  description: string;
+}
+
+interface RoleDetail extends RoleSummary {
+  description: string | null;
+  permissions: PermissionItem[];
+}
+
+interface UserItem {
+  id: string;
+  full_name: string;
+  email: string;
+  phone: string | null;
+  is_active: boolean;
+  is_superuser: boolean;
+  roles: RoleSummary[];
+}
+
+interface EmployeeItem {
+  id: string;
+  user_id: string | null;
+  full_name: string;
+  phone: string | null;
+  email: string | null;
+  job_title: string;
+  is_active: boolean;
+}
+
+export function UsersAndRolesPage() {
+  const { hasPermission } = useAuth();
+  const queryClient = useQueryClient();
+  const [tab, setTab] = useState<"users" | "roles" | "employees">("users");
+  const [feedback, setFeedback] = useState<string | null>(null);
+
+  // Form novo usuário
+  const [fullName, setFullName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [jobTitle, setJobTitle] = useState("Operacional");
+  const [selectedRoleId, setSelectedRoleId] = useState("");
+
+  // Edição de perfil selecionado
+  const [editingRoleId, setEditingRoleId] = useState<string | null>(null);
+  const [editingPerms, setEditingPerms] = useState<string[]>([]);
+
+  const canManageUsers = hasPermission("users:manage");
+  const canReadRoles = hasPermission("roles:read");
+  const canManageRoles = hasPermission("roles:manage");
+
+  const { data: users = [] } = useQuery({
+    queryKey: ["iam-users"],
+    queryFn: () => apiRequest<UserItem[]>("/iam/users"),
+  });
+
+  const { data: employees = [] } = useQuery({
+    queryKey: ["iam-employees"],
+    queryFn: () => apiRequest<EmployeeItem[]>("/iam/employees"),
+  });
+
+  const { data: roles = [] } = useQuery({
+    queryKey: ["iam-roles"],
+    queryFn: () => apiRequest<RoleDetail[]>("/iam/roles"),
+    enabled: canReadRoles,
+  });
+
+  const { data: permissions = [] } = useQuery({
+    queryKey: ["iam-permissions"],
+    queryFn: () => apiRequest<PermissionItem[]>("/iam/permissions"),
+    enabled: canReadRoles,
+  });
+
+  const createUserMutation = useMutation({
+    mutationFn: () =>
+      apiRequest<UserItem>("/iam/users", {
+        method: "POST",
+        body: JSON.stringify({
+          full_name: fullName,
+          email,
+          password,
+          job_title: jobTitle,
+          role_ids: selectedRoleId ? [selectedRoleId] : [],
+          create_employee: true,
+        }),
+      }),
+    onSuccess: () => {
+      setFullName("");
+      setEmail("");
+      setPassword("");
+      setFeedback("Usuário e colaborador criados com sucesso.");
+      void queryClient.invalidateQueries({ queryKey: ["iam-users"] });
+      void queryClient.invalidateQueries({ queryKey: ["iam-employees"] });
+    },
+  });
+
+  const toggleUserActiveMutation = useMutation({
+    mutationFn: (u: UserItem) =>
+      apiRequest<UserItem>(`/iam/users/${u.id}`, {
+        method: "PATCH",
+        body: JSON.stringify({ is_active: !u.is_active }),
+      }),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ["iam-users"] });
+    },
+  });
+
+  const saveRolePermsMutation = useMutation({
+    mutationFn: () =>
+      apiRequest<RoleDetail>(`/iam/roles/${editingRoleId}`, {
+        method: "PATCH",
+        body: JSON.stringify({ permission_codes: editingPerms }),
+      }),
+    onSuccess: () => {
+      setEditingRoleId(null);
+      setFeedback("Permissões do perfil atualizadas.");
+      void queryClient.invalidateQueries({ queryKey: ["iam-roles"] });
+    },
+  });
+
+  const handleCreateUser = (e: FormEvent) => {
+    e.preventDefault();
+    setFeedback(null);
+    createUserMutation.mutate();
+  };
+
+  const openRoleEditor = (role: RoleDetail) => {
+    setEditingRoleId(role.id);
+    setEditingPerms(role.permissions.map((p) => p.code));
+  };
+
+  const togglePerm = (code: string) => {
+    setEditingPerms((prev) =>
+      prev.includes(code) ? prev.filter((item) => item !== code) : [...prev, code],
+    );
+  };
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+        <div>
+          <h1 className="text-2xl font-bold text-slate-900">Usuários, Perfis e Equipe</h1>
+          <p className="text-sm text-slate-500">
+            Controle de acessos configurável por perfil e cadastro operacional de colaboradores.
+          </p>
+        </div>
+
+        <div className="inline-flex rounded-xl border border-slate-200 bg-white p-1">
+          <button
+            type="button"
+            onClick={() => setTab("users")}
+            className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+              tab === "users" ? "bg-sky-600 text-white" : "text-slate-600 hover:bg-slate-100"
+            }`}
+          >
+            Usuários ({users.length})
+          </button>
+          <button
+            type="button"
+            onClick={() => setTab("employees")}
+            className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+              tab === "employees" ? "bg-sky-600 text-white" : "text-slate-600 hover:bg-slate-100"
+            }`}
+          >
+            Colaboradores ({employees.length})
+          </button>
+          {canReadRoles && (
+            <button
+              type="button"
+              onClick={() => setTab("roles")}
+              className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                tab === "roles" ? "bg-sky-600 text-white" : "text-slate-600 hover:bg-slate-100"
+              }`}
+            >
+              Perfis RBAC ({roles.length})
+            </button>
+          )}
+        </div>
+      </div>
+
+      {feedback && (
+        <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+          {feedback}
+        </div>
+      )}
+
+      {tab === "users" && (
+        <div className="grid gap-6 lg:grid-cols-3">
+          {canManageUsers && (
+            <form
+              onSubmit={handleCreateUser}
+              className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs"
+            >
+              <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
+                <UserPlus className="h-4 w-4 text-sky-600" />
+                Novo Usuário
+              </div>
+              <input
+                type="text"
+                required
+                placeholder="Nome completo"
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value)}
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+              />
+              <input
+                type="email"
+                required
+                placeholder="E-mail de acesso"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+              />
+              <input
+                type="password"
+                required
+                minLength={8}
+                placeholder="Senha inicial (mín. 8)"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+              />
+              <input
+                type="text"
+                required
+                placeholder="Função (ex: Entregador, Produção)"
+                value={jobTitle}
+                onChange={(e) => setJobTitle(e.target.value)}
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+              />
+              <select
+                value={selectedRoleId}
+                onChange={(e) => setSelectedRoleId(e.target.value)}
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+              >
+                <option value="">Selecione um perfil...</option>
+                {roles.map((r) => (
+                  <option key={r.id} value={r.id}>
+                    {r.name}
+                  </option>
+                ))}
+              </select>
+              {createUserMutation.isError && (
+                <p className="text-xs text-rose-600">
+                  {createUserMutation.error instanceof Error
+                    ? createUserMutation.error.message
+                    : "Erro ao criar usuário."}
+                </p>
+              )}
+              <button
+                type="submit"
+                disabled={createUserMutation.isPending}
+                className="w-full rounded-xl bg-sky-600 py-2 text-sm font-semibold text-white hover:bg-sky-700 disabled:opacity-50"
+              >
+                {createUserMutation.isPending ? "Salvando..." : "Cadastrar Usuário"}
+              </button>
+            </form>
+          )}
+
+          <div
+            className={`${canManageUsers ? "lg:col-span-2" : "lg:col-span-3"} overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs`}
+          >
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-sm">
+                <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase text-slate-500">
+                  <tr>
+                    <th className="px-4 py-3">Usuário</th>
+                    <th className="px-4 py-3">Perfis</th>
+                    <th className="px-4 py-3">Status</th>
+                    {canManageUsers && <th className="px-4 py-3 text-right">Ação</th>}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {users.map((u) => (
+                    <tr key={u.id}>
+                      <td className="px-4 py-3">
+                        <p className="font-semibold text-slate-900">{u.full_name}</p>
+                        <p className="text-xs text-slate-500">{u.email}</p>
+                      </td>
+                      <td className="px-4 py-3">
+                        <div className="flex flex-wrap gap-1">
+                          {u.roles.map((r) => (
+                            <span
+                              key={r.id}
+                              className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
+                            >
+                              {r.name}
+                            </span>
+                          ))}
+                        </div>
+                      </td>
+                      <td className="px-4 py-3">
+                        <span
+                          className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
+                            u.is_active
+                              ? "bg-emerald-50 text-emerald-700"
+                              : "bg-rose-50 text-rose-700"
+                          }`}
+                        >
+                          {u.is_active ? "Ativo" : "Inativo"}
+                        </span>
+                      </td>
+                      {canManageUsers && (
+                        <td className="px-4 py-3 text-right">
+                          {!u.is_superuser && (
+                            <button
+                              type="button"
+                              onClick={() => toggleUserActiveMutation.mutate(u)}
+                              className="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
+                            >
+                              {u.is_active ? "Desativar" : "Reativar"}
+                            </button>
+                          )}
+                        </td>
+                      )}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {tab === "employees" && (
+        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
+          <div className="flex items-center gap-2 border-b border-slate-200 px-5 py-4">
+            <UsersIcon className="h-4 w-4 text-sky-600" />
+            <h2 className="text-sm font-bold text-slate-900">Quadro de Colaboradores</h2>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase text-slate-500">
+                <tr>
+                  <th className="px-4 py-3">Nome</th>
+                  <th className="px-4 py-3">Função</th>
+                  <th className="px-4 py-3">Contato</th>
+                  <th className="px-4 py-3">Situação</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {employees.map((emp) => (
+                  <tr key={emp.id}>
+                    <td className="px-4 py-3 font-medium text-slate-900">{emp.full_name}</td>
+                    <td className="px-4 py-3 text-slate-600">{emp.job_title}</td>
+                    <td className="px-4 py-3 text-xs text-slate-500">
+                      {emp.email || emp.phone || "—"}
+                    </td>
+                    <td className="px-4 py-3">
+                      <span
+                        className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
+                          emp.is_active
+                            ? "bg-emerald-50 text-emerald-700"
+                            : "bg-slate-100 text-slate-600"
+                        }`}
+                      >
+                        {emp.is_active ? "Ativo" : "Inativo"}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {tab === "roles" && canReadRoles && (
+        <div className="grid gap-4 lg:grid-cols-2">
+          {roles.map((role) => (
+            <div key={role.id} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <div className="flex items-center gap-2">
+                    <Shield className="h-4 w-4 text-sky-600" />
+                    <h3 className="font-bold text-slate-900">{role.name}</h3>
+                  </div>
+                  <p className="mt-1 text-xs text-slate-500">{role.description}</p>
+                </div>
+                {canManageRoles && (
+                  <button
+                    type="button"
+                    onClick={() => openRoleEditor(role)}
+                    className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                  >
+                    Editar Permissões
+                  </button>
+                )}
+              </div>
+
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                {role.permissions.map((perm) => (
+                  <span
+                    key={perm.id}
+                    className="rounded-md bg-sky-50 px-2 py-0.5 text-[11px] font-medium text-sky-800"
+                  >
+                    {perm.code}
+                  </span>
+                ))}
+              </div>
+
+              {editingRoleId === role.id && (
+                <div className="mt-4 border-t border-slate-200 pt-4">
+                  <p className="mb-2 text-xs font-bold uppercase text-slate-500">
+                    Selecionar Permissões
+                  </p>
+                  <div className="grid max-h-60 gap-1.5 overflow-y-auto sm:grid-cols-2">
+                    {permissions.map((p) => {
+                      const checked = editingPerms.includes(p.code);
+                      return (
+                        <button
+                          key={p.id}
+                          type="button"
+                          onClick={() => togglePerm(p.code)}
+                          className={`flex items-center gap-2 rounded-lg border px-2.5 py-1.5 text-left text-xs transition ${
+                            checked
+                              ? "border-sky-500 bg-sky-50 text-sky-900"
+                              : "border-slate-200 text-slate-600 hover:bg-slate-50"
+                          }`}
+                        >
+                          <span
+                            className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border ${
+                              checked
+                                ? "border-sky-600 bg-sky-600 text-white"
+                                : "border-slate-300"
+                            }`}
+                          >
+                            {checked && <Check className="h-3 w-3" />}
+                          </span>
+                          <span className="truncate font-mono text-[11px]">{p.code}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <div className="mt-3 flex justify-end gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setEditingRoleId(null)}
+                      className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600"
+                    >
+                      Cancelar
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => saveRolePermsMutation.mutate()}
+                      disabled={saveRolePermsMutation.isPending}
+                      className="rounded-lg bg-sky-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-sky-700"
+                    >
+                      Salvar Permissões
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

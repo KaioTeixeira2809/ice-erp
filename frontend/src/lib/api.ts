@@ -1,0 +1,131 @@
+export interface RoleSummary {
+  id: string;
+  slug: string;
+  name: string;
+  is_system: boolean;
+  is_active: boolean;
+}
+
+export interface AuthUser {
+  id: string;
+  full_name: string;
+  email: string;
+  phone: string | null;
+  scope: string;
+  is_active: boolean;
+  is_superuser: boolean;
+  last_login_at: string | null;
+  roles: RoleSummary[];
+  permissions: string[];
+}
+
+export interface TokenResponse {
+  access_token: string;
+  token_type: string;
+  expires_in_minutes: number;
+  user: AuthUser;
+}
+
+export class ApiError extends Error {
+  status: number;
+  constructor(status: number, message: string) {
+    super(message);
+    this.status = status;
+  }
+}
+
+const API_BASE = import.meta.env.VITE_API_BASE_URL ?? "/api/v1";
+
+let accessTokenMemory: string | null = null;
+let refreshPromise: Promise<string | null> | null = null;
+
+export function setAccessToken(token: string | null): void {
+  accessTokenMemory = token;
+}
+
+export function getAccessToken(): string | null {
+  return accessTokenMemory;
+}
+
+async function tryRefreshToken(): Promise<string | null> {
+  if (!refreshPromise) {
+    refreshPromise = (async () => {
+      try {
+        const res = await fetch(`${API_BASE}/auth/refresh`, {
+          method: "POST",
+          credentials: "include",
+        });
+        if (!res.ok) {
+          setAccessToken(null);
+          return null;
+        }
+        const data = (await res.json()) as TokenResponse;
+        setAccessToken(data.access_token);
+        return data.access_token;
+      } catch {
+        setAccessToken(null);
+        return null;
+      } finally {
+        refreshPromise = null;
+      }
+    })();
+  }
+  return refreshPromise;
+}
+
+export async function apiRequest<T>(
+  path: string,
+  options: RequestInit & { idempotent?: boolean; skipAuthRetry?: boolean } = {},
+): Promise<T> {
+  const { idempotent, skipAuthRetry, headers, ...rest } = options;
+
+  const buildHeaders = (token: string | null): HeadersInit => {
+    const h = new Headers(headers);
+    if (!h.has("Content-Type") && rest.body && !(rest.body instanceof FormData)) {
+      h.set("Content-Type", "application/json");
+    }
+    if (token) {
+      h.set("Authorization", `Bearer ${token}`);
+    }
+    if (idempotent && !h.has("Idempotency-Key")) {
+      h.set("Idempotency-Key", crypto.randomUUID());
+    }
+    return h;
+  };
+
+  let res = await fetch(`${API_BASE}${path}`, {
+    ...rest,
+    credentials: "include",
+    headers: buildHeaders(accessTokenMemory),
+  });
+
+  if (res.status === 401 && !skipAuthRetry && !path.startsWith("/auth/login")) {
+    const renewed = await tryRefreshToken();
+    if (renewed) {
+      res = await fetch(`${API_BASE}${path}`, {
+        ...rest,
+        credentials: "include",
+        headers: buildHeaders(renewed),
+      });
+    }
+  }
+
+  if (!res.ok) {
+    let message = `Erro ${res.status}`;
+    try {
+      const errBody = (await res.json()) as { detail?: string };
+      if (errBody.detail) {
+        message = errBody.detail;
+      }
+    } catch {
+      // ignora corpo não-JSON
+    }
+    throw new ApiError(res.status, message);
+  }
+
+  if (res.status === 204) {
+    return undefined as T;
+  }
+
+  return (await res.json()) as T;
+}
