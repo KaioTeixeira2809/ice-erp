@@ -1,1 +1,30 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  body {
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    background-color: #f5f7fa;
+    color: #343c6a;
+    font-size: 13px;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  .dark body {
+    background-color: #0b1120;
+    color: #e2e8f0;
+  }
+
+  .dark input,
+  .dark select,
+  .dark textarea {
+    background-color: #0f172a;
+    color: #f1f5f9;
+    border-color: #1e293b;
+  }
+
+  .dark input::placeholder,
+  .dark textarea::placeholder {
+    color: #64748b;
+  }
+}

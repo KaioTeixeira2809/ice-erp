@@ -36,6 +36,7 @@ from app.modules.iam.schemas import (
     UserUpdateIn,
 )
 from app.modules.settings.models import CompanySettings
+from app.modules.settings.seed import seed_operational_defaults
 
 auth_router = APIRouter(prefix="/auth", tags=["Autenticação"])
 iam_router = APIRouter(prefix="/iam", tags=["Usuários, Perfis e Auditoria"])
@@ -49,9 +50,7 @@ def _as_utc(dt: datetime) -> datetime:
 
 def _build_auth_me(user: User) -> AuthMeOut:
     perms = sorted(
-        {p.code for p in PERMISSION_CATALOG}
-        if user.is_superuser
-        else user.permission_codes()
+        {p.code for p in PERMISSION_CATALOG} if user.is_superuser else user.permission_codes()
     )
     return AuthMeOut(
         id=user.id,
@@ -144,6 +143,7 @@ def bootstrap_admin(
         )
 
     seed_iam_and_settings(db)
+    seed_operational_defaults(db)
     admin_role = db.scalar(select(Role).where(Role.slug == "admin"))
 
     user = User(
@@ -213,8 +213,7 @@ def login(
         raise HTTPException(
             status_code=status.HTTP_423_LOCKED,
             detail=(
-                "Conta temporariamente bloqueada por excesso de tentativas. "
-                "Aguarde alguns minutos."
+                "Conta temporariamente bloqueada por excesso de tentativas. Aguarde alguns minutos."
             ),
         )
 

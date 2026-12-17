@@ -129,3 +129,31 @@ export async function apiRequest<T>(
 
   return (await res.json()) as T;
 }
+
+export async function downloadAuthenticatedFile(path: string, filename: string): Promise<void> {
+  const runFetch = (token: string | null) =>
+    fetch(`${API_BASE}${path}`, {
+      credentials: "include",
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    });
+
+  let res = await runFetch(accessTokenMemory);
+  if (res.status === 401) {
+    const renewed = await tryRefreshToken();
+    if (renewed) {
+      res = await runFetch(renewed);
+    }
+  }
+  if (!res.ok) {
+    throw new ApiError(res.status, "Falha ao exportar arquivo.");
+  }
+  const blob = await res.blob();
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}

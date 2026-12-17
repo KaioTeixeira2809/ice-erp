@@ -57,6 +57,7 @@ def _create_engine():
     )
 
     if settings.database_url.startswith("sqlite"):
+
         @event.listens_for(eng, "connect")
         def _set_sqlite_pragma(dbapi_connection, _connection_record):
             cursor = dbapi_connection.cursor()

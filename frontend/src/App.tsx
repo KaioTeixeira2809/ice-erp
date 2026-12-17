@@ -4,11 +4,22 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { AppShell } from "./components/AppShell";
 import { AuthProvider, useAuth } from "./features/auth/AuthContext";
 import { LoginAndBootstrapPage } from "./features/auth/LoginAndBootstrapPage";
+import { ImportAndReconciliationPage } from "./features/automation/ImportAndReconciliationPage";
+import { ProductsAndPricingPage } from "./features/catalog/ProductsAndPricingPage";
+import { CustomersPage } from "./features/crm/CustomersPage";
+import { FinanceAndCapexPage } from "./features/finance/FinanceAndCapexPage";
 import { AuditLogsPage } from "./features/iam/AuditLogsPage";
 import { UsersAndRolesPage } from "./features/iam/UsersAndRolesPage";
-import { Phase1HomePage } from "./features/overview/Phase1HomePage";
-import { RoadmapPlaceholderPage } from "./features/overview/RoadmapPlaceholderPage";
+import { GoalsAndIntelligencePage } from "./features/intelligence/GoalsAndIntelligencePage";
+import { InventoryAndQualityPage } from "./features/inventory/InventoryAndQualityPage";
+import { LogisticsAndFleetPage } from "./features/logistics/LogisticsAndFleetPage";
+import { DashboardPage } from "./features/overview/DashboardPage";
+import { PortalPage } from "./features/portal/PortalPage";
+import { ProductionAndMachinesPage } from "./features/production/ProductionAndMachinesPage";
+import { PurchasingPage } from "./features/purchasing/PurchasingPage";
+import { SalesPage } from "./features/sales/SalesPage";
 import { CompanySettingsPage } from "./features/settings/CompanySettingsPage";
+import { ThemeProvider } from "./features/theme/ThemeContext";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -19,12 +30,12 @@ const queryClient = new QueryClient({
   },
 });
 
-function AuthenticatedRoutes() {
+function InternalShellRoutes() {
   const { user, loading } = useAuth();
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50 text-sm text-slate-500">
+      <div className="flex min-h-screen items-center justify-center bg-[#F5F7FA] text-xs font-medium text-[#718EBF] dark:bg-[#0B1120] dark:text-slate-400">
         Carregando sistema...
       </div>
     );
@@ -37,92 +48,20 @@ function AuthenticatedRoutes() {
   return (
     <AppShell>
       <Routes>
-        <Route path="/" element={<Phase1HomePage />} />
+        <Route path="/" element={<DashboardPage />} />
+        <Route path="/vendas" element={<SalesPage />} />
+        <Route path="/clientes" element={<CustomersPage />} />
+        <Route path="/produtos" element={<ProductsAndPricingPage />} />
+        <Route path="/compras" element={<PurchasingPage />} />
+        <Route path="/producao" element={<ProductionAndMachinesPage />} />
+        <Route path="/estoque" element={<InventoryAndQualityPage />} />
+        <Route path="/entregas" element={<LogisticsAndFleetPage />} />
+        <Route path="/financeiro" element={<FinanceAndCapexPage />} />
+        <Route path="/inteligencia" element={<GoalsAndIntelligencePage />} />
+        <Route path="/automacoes" element={<ImportAndReconciliationPage />} />
         <Route path="/admin/equipe" element={<UsersAndRolesPage />} />
         <Route path="/admin/configuracoes" element={<CompanySettingsPage />} />
         <Route path="/admin/auditoria" element={<AuditLogsPage />} />
-
-        <Route
-          path="/roadmap/vendas"
-          element={
-            <RoadmapPlaceholderPage
-              title="Comercial, Vendas e Pedidos"
-              phase="Previsto para Fase 2"
-              description="Cadastro de vendas com número automático, tipos de venda, fluxo de status 1..8, preços por cliente e integração automática com estoque e contas a receber."
-            />
-          }
-        />
-        <Route
-          path="/roadmap/clientes"
-          element={
-            <RoadmapPlaceholderPage
-              title="Clientes (CRM)"
-              phase="Previsto para Fase 2"
-              description="Cadastro completo de clientes, histórico de compras, preços negociados, recorrência e alertas comerciais."
-            />
-          }
-        />
-        <Route
-          path="/roadmap/producao"
-          element={
-            <RoadmapPlaceholderPage
-              title="Produção e Máquinas"
-              phase="Previsto para Fase 3"
-              description="Cadastro configurável de máquinas, parâmetros produtivos reais, lotes de produção, consumo de insumos e manutenções."
-            />
-          }
-        />
-        <Route
-          path="/roadmap/estoque"
-          element={
-            <RoadmapPlaceholderPage
-              title="Estoque, Movimentações e Perdas"
-              phase="Previsto para Fase 3"
-              description="Controle integrado separando produção própria e revenda de terceiros, inventário físico, estornos rastreáveis e ocorrências de qualidade."
-            />
-          }
-        />
-        <Route
-          path="/roadmap/entregas"
-          element={
-            <RoadmapPlaceholderPage
-              title="Logística, Entregas e Frota"
-              phase="Previsto para Fase 3"
-              description="Veículos, abastecimentos, entregas vinculadas a pedidos com medição de tempo de preparação vs deslocamento e pontualidade."
-            />
-          }
-        />
-        <Route
-          path="/roadmap/financeiro"
-          element={
-            <RoadmapPlaceholderPage
-              title="Financeiro, Custos, CAPEX, ROI e Payback"
-              phase="Previsto para Fase 4"
-              description="Contas a pagar/receber com pagamentos parciais, fluxo de caixa real vs previsto, custeio próprio vs revenda e recuperação do investimento."
-            />
-          }
-        />
-        <Route
-          path="/roadmap/metas"
-          element={
-            <RoadmapPlaceholderPage
-              title="Metas e Faróis de Desempenho"
-              phase="Previsto para Fase 5"
-              description="Metas manuais e sugestões automáticas explicáveis com faróis proporcionais ao ritmo esperado do período."
-            />
-          }
-        />
-        <Route
-          path="/roadmap/inteligencia"
-          element={
-            <RoadmapPlaceholderPage
-              title="Central de Inteligência Gerencial"
-              phase="Previsto para Fase 5"
-              description="Interpretação de indicadores, alertas priorizados com explicação transparente dos dados e recomendações de ação."
-            />
-          }
-        />
-
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </AppShell>
@@ -131,13 +70,18 @@ function AuthenticatedRoutes() {
 
 export function App() {
   return (
-    <QueryClientProvider client={queryClient}>
-      <AuthProvider>
-        <BrowserRouter>
-          <AuthenticatedRoutes />
-        </BrowserRouter>
-      </AuthProvider>
-    </QueryClientProvider>
+    <ThemeProvider>
+      <QueryClientProvider client={queryClient}>
+        <AuthProvider>
+          <BrowserRouter>
+            <Routes>
+              <Route path="/portal" element={<PortalPage />} />
+              <Route path="/*" element={<InternalShellRoutes />} />
+            </Routes>
+          </BrowserRouter>
+        </AuthProvider>
+      </QueryClientProvider>
+    </ThemeProvider>
   );
 }
 

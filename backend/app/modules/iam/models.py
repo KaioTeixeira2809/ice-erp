@@ -59,6 +59,12 @@ class User(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     phone: Mapped[str | None] = mapped_column(String(32), nullable=True)
     password_hash: Mapped[str] = mapped_column(String(255), nullable=False)
     scope: Mapped[str] = mapped_column(String(32), default="internal", nullable=False)
+    customer_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid(as_uuid=True),
+        ForeignKey("customers.id", ondelete="SET NULL"),
+        nullable=True,
+        index=True,
+    )
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
     is_superuser: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     failed_login_attempts: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
@@ -90,12 +96,7 @@ class User(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     def permission_codes(self) -> set[str]:
         if not self.is_active:
             return set()
-        return {
-            perm.code
-            for role in self.roles
-            if role.is_active
-            for perm in role.permissions
-        }
+        return {perm.code for role in self.roles if role.is_active for perm in role.permissions}
 
 
 class UserRole(Base):

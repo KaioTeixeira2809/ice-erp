@@ -141,10 +141,7 @@ DEFAULT_ROLES: dict[str, tuple[str, str, tuple[str, ...]]] = {
 
 def seed_iam_and_settings(db: Session) -> None:
     """Garante de forma idempotente permissões, perfis padrão e configurações da empresa."""
-    existing_perms = {
-        perm.code: perm
-        for perm in db.scalars(select(Permission)).all()
-    }
+    existing_perms = {perm.code: perm for perm in db.scalars(select(Permission)).all()}
     for spec in PERMISSION_CATALOG:
         if spec.code not in existing_perms:
             perm = Permission(code=spec.code, module=spec.module, description=spec.description)
@@ -152,10 +149,7 @@ def seed_iam_and_settings(db: Session) -> None:
             existing_perms[spec.code] = perm
     db.flush()
 
-    existing_roles = {
-        role.slug: role
-        for role in db.scalars(select(Role)).all()
-    }
+    existing_roles = {role.slug: role for role in db.scalars(select(Role)).all()}
     for slug, (name, description, perm_codes) in DEFAULT_ROLES.items():
         if slug not in existing_roles:
             role = Role(

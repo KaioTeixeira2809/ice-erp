@@ -64,7 +64,7 @@ export function CompanySettingsPage() {
   });
 
   if (isLoading) {
-    return <p className="text-sm text-slate-500">Carregando configurações...</p>;
+    return <p className="text-sm text-[#718EBF] dark:text-slate-400">Carregando configurações...</p>;
   }
 
   const handleSubmit = (e: FormEvent) => {
@@ -74,27 +74,27 @@ export function CompanySettingsPage() {
   };
 
   return (
-    <div className="max-w-3xl space-y-6">
+    <div className="max-w-3xl space-y-4">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Configurações da Empresa</h1>
-        <p className="text-sm text-slate-500">
+        <h1 className="text-lg font-bold text-[#343C6A] dark:text-slate-100">Configurações da Empresa</h1>
+        <p className="text-sm text-[#718EBF] dark:text-slate-400">
           Regras operacionais de estoque, reserva de pedidos e dados cadastrais centrais.
         </p>
       </div>
 
       {savedMsg && (
-        <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+        <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
           {savedMsg}
         </div>
       )}
 
       <form
         onSubmit={handleSubmit}
-        className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs"
+        className="space-y-5 rounded-2xl border border-[#E6EFF5] bg-white p-4 dark:border-slate-800 dark:bg-[#111827] shadow-xs"
       >
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="mb-1 block text-xs font-semibold text-slate-700">
+            <label className="mb-1 block text-xs font-semibold text-[#343C6A] dark:text-slate-200">
               Razão Social / Nome da Empresa
             </label>
             <input
@@ -107,7 +107,7 @@ export function CompanySettingsPage() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-semibold text-slate-700">CNPJ</label>
+            <label className="mb-1 block text-xs font-semibold text-[#343C6A] dark:text-slate-200">CNPJ</label>
             <input
               type="text"
               disabled={!canUpdate}
@@ -119,12 +119,12 @@ export function CompanySettingsPage() {
           </div>
         </div>
 
-        <div className="border-t border-slate-200 pt-4">
-          <h2 className="text-sm font-bold text-slate-900">Regras de Estoque e Pedidos</h2>
+        <div className="border-t border-[#E6EFF5] dark:border-slate-800 pt-4">
+          <h2 className="text-sm font-bold text-[#343C6A] dark:text-slate-100">Regras de Estoque e Pedidos</h2>
 
           <div className="mt-3 space-y-3">
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
+              <label className="mb-1 block text-xs font-semibold text-[#343C6A] dark:text-slate-200">
                 Momento da Baixa Física de Estoque
               </label>
               <select
@@ -148,8 +148,8 @@ export function CompanySettingsPage() {
                 onChange={(e) => setAutoReserve(e.target.checked)}
                 className="mt-0.5 h-4 w-4 rounded border-slate-300 text-sky-600"
               />
-              <span className="text-xs text-slate-700">
-                <strong className="block text-sm text-slate-900">
+              <span className="text-xs text-[#343C6A] dark:text-slate-200">
+                <strong className="block text-sm text-[#343C6A] dark:text-slate-100">
                   Reservar automaticamente pedidos confirmados
                 </strong>
                 Impede que dois vendedores comprometam o mesmo saldo disponível na câmara fria.
@@ -164,8 +164,8 @@ export function CompanySettingsPage() {
                 onChange={(e) => setAllowNegOverride(e.target.checked)}
                 className="mt-0.5 h-4 w-4 rounded border-slate-300 text-sky-600"
               />
-              <span className="text-xs text-slate-700">
-                <strong className="block text-sm text-slate-900">
+              <span className="text-xs text-[#343C6A] dark:text-slate-200">
+                <strong className="block text-sm text-[#343C6A] dark:text-slate-100">
                   Permitir exceção controlada de saldo negativo apenas para perfil autorizado
                 </strong>
                 Bloqueia saldo negativo para operadores comuns e exige permissão específica +

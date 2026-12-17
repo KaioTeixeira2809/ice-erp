@@ -13,9 +13,7 @@ settings_router = APIRouter(prefix="/settings", tags=["Configurações da Empres
 
 
 def _get_or_create_settings(db: Session) -> CompanySettings:
-    settings = db.scalar(
-        select(CompanySettings).where(CompanySettings.singleton_key == "default")
-    )
+    settings = db.scalar(select(CompanySettings).where(CompanySettings.singleton_key == "default"))
     if settings is None:
         settings = CompanySettings(singleton_key="default")
         db.add(settings)

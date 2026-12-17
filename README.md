@@ -10,7 +10,8 @@ Plataforma web modular para gestão integrada de fabricação, compra para reven
 
 ## Execução Rápida no Windows (1 clique)
 
-Dê um duplo clique em `Iniciar-ICE-ERP.bat` na raiz da pasta do projeto. O script prepara o ambiente, atualiza o banco local, sobe backend e frontend e abre `http://localhost:5173` automaticamente na tela inicial (para cadastrar o primeiro administrador ou fazer login).
+- **Em um computador novo (1ª vez após clonar do GitHub):** execute `Instalar-Primeiro-Uso.bat` (cria `.venv`, instala dependências Python/Node, prepara o banco e já abre o sistema).
+- **Nos próximos usos:** dê um duplo clique em `Iniciar-ICE-ERP.bat` na raiz da pasta do projeto. O script prepara o ambiente, atualiza o banco local, sobe backend e frontend e abre `http://localhost:5173` automaticamente na tela inicial (para cadastrar o primeiro administrador ou fazer login).
 
 Para encerrar os servidores, execute `Parar-ICE-ERP.bat`.
 

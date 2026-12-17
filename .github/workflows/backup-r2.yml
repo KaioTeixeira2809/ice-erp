@@ -1,0 +1,27 @@
+name: Backup Diario PostgreSQL para Cloudflare R2
+
+on:
+  schedule:
+    - cron: "0 6 * * *" # 03:00 America/Sao_Paulo
+  workflow_dispatch:
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Instalar cliente PostgreSQL e AWS CLI (para S3/R2)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client awscli
+
+      - name: Gerar dump compactado e enviar para Cloudflare R2
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          STAMP=$(date +%Y-%m-%d_%H-%M)
+          pg_dump "$DATABASE_URL" --format=custom --file="ice_backup_${STAMP}.dump"
+          aws s3 cp "ice_backup_${STAMP}.dump" "s3://${R2_BUCKET}/daily/ice_backup_${STAMP}.dump" --endpoint-url "$R2_ENDPOINT"
