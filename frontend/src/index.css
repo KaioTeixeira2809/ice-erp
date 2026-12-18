@@ -1,6 +1,20 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+:root {
+  --vylire-indigo: #5b5ce6;
+  --vylire-navy: #17182b;
+  --vylire-lavender: #ececff;
+  --vylire-bg: #f7f8fc;
+  --vylire-surface: #ffffff;
+  --vylire-muted: #667085;
+  --vylire-border: #e6e8f0;
+  --vylire-green: #16a36a;
+  --vylire-yellow: #d99418;
+  --vylire-red: #dc4f5d;
+  --vylire-gray: #98a2b3;
+}
+
 @layer base {
   html {
     font-size: clamp(12.5px, 0.78vw + 4px, 15px);
@@ -9,36 +23,36 @@
   body {
     font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
     background-color: #f7f8fc;
-    color: #374151;
+    color: #17182b;
     font-variant-numeric: tabular-nums;
     transition: background-color 150ms ease, color 150ms ease;
     overflow-x: hidden;
   }
 
   .dark body {
-    background-color: #0b0f1a;
-    color: #e2e8f0;
+    background-color: #0b0d17;
+    color: #f1f5f9;
   }
 
   input,
   select,
   textarea {
     background-color: #ffffff;
-    color: #374151;
-    border-color: #e5e7eb;
+    color: #17182b;
+    border-color: #e6e8f0;
     font-size: 12px;
   }
 
   .dark input,
   .dark select,
   .dark textarea {
-    background-color: #111827;
+    background-color: #131626;
     color: #f1f5f9;
-    border-color: #1f2937;
+    border-color: #242942;
   }
 
   .dark input::placeholder,
   .dark textarea::placeholder {
-    color: #6b7280;
+    color: #667085;
   }
 }

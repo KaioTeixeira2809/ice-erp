@@ -1,7 +1,8 @@
 import { useState, type FormEvent } from "react";
-import { ArrowLeft, Moon, ShoppingCart, Snowflake, Sun } from "lucide-react";
+import { ArrowLeft, Moon, ShoppingCart, Sun } from "lucide-react";
 import { Link } from "react-router-dom";
 
+import { VylireLogo } from "../../components/VylireLogo";
 import { formatBRL, formatDateTimeBR } from "../../lib/format";
 import { useTheme } from "../theme/ThemeContext";
 
@@ -97,13 +98,13 @@ export function PortalPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-700 dark:bg-[#0B1120] dark:text-slate-100">
-      <header className="flex h-14 items-center justify-between border-b border-slate-200/80 bg-white px-4 dark:border-slate-800 dark:bg-[#111827] sm:px-6">
-        <div className="flex items-center gap-2">
-          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#5B5CE6] dark:bg-blue-900 text-white">
-            <Snowflake className="h-4 w-4" />
-          </div>
-          <span className="text-xs font-extrabold">Portal de Pedidos</span>
+    <div className="min-h-screen bg-[#F7F8FC] text-[#17182B] dark:bg-[#0B0D17] dark:text-slate-100">
+      <header className="flex h-14 items-center justify-between border-b border-[#E6E8F0] bg-white px-4 dark:border-[#242942] dark:bg-[#131626] sm:px-6">
+        <div className="flex items-center gap-2.5">
+          <VylireLogo variant="compact" size="sm" />
+          <span className="rounded-md bg-[#ECECFF] px-2 py-0.5 text-[10px] font-semibold text-[#5B5CE6] dark:bg-[#5B5CE6]/20 dark:text-indigo-300">
+            Portal do Cliente
+          </span>
         </div>
         <div className="flex items-center gap-2">
           <button

@@ -2,9 +2,22 @@ import { useState, type FormEvent } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Landmark, TrendingUp, Wallet } from "lucide-react";
 
+import { PaymentStatusBadge } from "../../components/StatusBadge";
 import { apiRequest } from "../../lib/api";
 import { formatBRL, formatDateBR, formatNumber } from "../../lib/format";
 import { useAuth } from "../auth/AuthContext";
+
+function resolveFinanceBadgeStatus(rawStatus: string, dueDateIso: string): string {
+  const s = rawStatus.toLowerCase();
+  if (s === "paga" || s === "recebida" || s === "cancelada" || s === "parcial") {
+    return s;
+  }
+  const todayIso = new Date().toISOString().slice(0, 10);
+  if (s === "aberta" && dueDateIso < todayIso) {
+    return "atrasado";
+  }
+  return s;
+}
 
 interface CashflowSummary {
   total_available_balance: string;
@@ -326,7 +339,9 @@ export function FinanceAndCapexPage() {
                     </td>
                     <td className="px-2.5 py-2 text-xs">{formatDateBR(r.due_date)}</td>
                     <td className="px-2.5 py-2 font-bold">{formatBRL(r.remaining_amount)}</td>
-                    <td className="px-2.5 py-2">{r.status}</td>
+                    <td className="px-2.5 py-2">
+                      <PaymentStatusBadge status={resolveFinanceBadgeStatus(r.status, r.due_date)} />
+                    </td>
                     {canManage && (
                       <td className="px-2.5 py-2 text-right">
                         {Number(r.remaining_amount) > 0 && r.status !== "cancelada" && (
@@ -444,7 +459,9 @@ export function FinanceAndCapexPage() {
                       <td className="px-2.5 py-2 font-bold text-[#F43F5E]">
                         {formatBRL(p.remaining_amount)}
                       </td>
-                      <td className="px-2.5 py-2">{p.status}</td>
+                      <td className="px-2.5 py-2">
+                        <PaymentStatusBadge status={resolveFinanceBadgeStatus(p.status, p.due_date)} />
+                      </td>
                       {canManage && (
                         <td className="px-2.5 py-2 text-right">
                           {Number(p.remaining_amount) > 0 && p.status !== "cancelada" && (

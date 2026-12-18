@@ -12,18 +12,21 @@ import {
   LogOut,
   Menu,
   X,
-  Snowflake,
   Bell,
   Check,
   Sun,
   Moon,
-  Plus,
+  Zap,
   Search,
+  PanelLeftClose,
+  PanelLeftOpen,
 } from "lucide-react";
 
 import { useAuth } from "../features/auth/AuthContext";
+import { useQuickSale } from "../features/sales/QuickSaleContext";
 import { useTheme } from "../features/theme/ThemeContext";
 import { apiRequest } from "../lib/api";
+import { VylireLogo } from "./VylireLogo";
 
 interface NavItem {
   to: string;
@@ -82,7 +85,9 @@ const NAV_ITEMS: NavItem[] = [
 export function AppShell({ children }: { children: ReactNode }) {
   const { user, hasPermission, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
+  const { openQuickSale } = useQuickSale();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
   const [quickQuery, setQuickQuery] = useState("");
   const location = useLocation();
@@ -127,7 +132,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     if (val.trim().length >= 3 && hit) navigate(hit.to);
   };
 
-  const renderLinks = () => (
+  const renderLinks = (collapsed = false) => (
     <nav className="flex-1 space-y-0.5 px-2.5 py-2">
       {visibleNav.map((item) => {
         const Icon = item.icon;
@@ -136,17 +141,18 @@ export function AppShell({ children }: { children: ReactNode }) {
             key={item.to}
             to={item.to}
             end={item.to === "/"}
+            title={collapsed ? item.label : undefined}
             onClick={() => setMobileOpen(false)}
             className={({ isActive }) =>
-              `flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-[12px] transition ${
+              `flex items-center ${collapsed ? "justify-center px-2" : "gap-2.5 px-2.5"} rounded-lg py-1.5 text-[12px] transition ${
                 isActive
-                  ? "bg-[#5B5CE6]/10 font-semibold text-[#5B5CE6] dark:bg-indigo-500/15 dark:text-indigo-300"
-                  : "font-medium text-slate-500 hover:bg-slate-50 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-800/60 dark:hover:text-slate-200"
+                  ? "bg-[#ECECFF] font-semibold text-[#5B5CE6] dark:bg-[#5B5CE6]/20 dark:text-indigo-300"
+                  : "font-medium text-[#667085] hover:bg-[#F7F8FC] hover:text-[#17182B] dark:text-slate-400 dark:hover:bg-slate-800/60 dark:hover:text-slate-200"
               }`
             }
           >
-            <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} />
-            <span className="truncate">{item.label}</span>
+            <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={1.6} />
+            {!collapsed && <span className="truncate">{item.label}</span>}
           </NavLink>
         );
       })}
@@ -154,39 +160,77 @@ export function AppShell({ children }: { children: ReactNode }) {
   );
 
   return (
-    <div className="flex min-h-screen bg-[#F7F8FC] text-slate-700 dark:bg-[#0B0F1A] dark:text-slate-200">
-      {/* Sidebar Minimalista Branca estilo Procfy */}
-      <aside className="hidden w-48 shrink-0 flex-col border-r border-slate-200/80 bg-white dark:border-slate-800 dark:bg-[#111623] lg:flex">
-        <div className="flex h-12 items-center gap-2 px-4">
-          <Snowflake className="h-3.5 w-3.5 text-[#5B5CE6]" strokeWidth={1.7} />
-          <span className="text-[13px] font-bold tracking-tight text-[#5B5CE6] dark:text-indigo-400">
-            gelo.erp
-          </span>
+    <div className="flex min-h-screen bg-[#F7F8FC] text-[#17182B] dark:bg-[#0B0D17] dark:text-slate-200">
+      {/* Sidebar Minimalista Vylire */}
+      <aside
+        className={`hidden shrink-0 flex-col border-r border-[#E6E8F0] bg-white transition-all duration-150 dark:border-[#242942] dark:bg-[#131626] lg:flex ${
+          sidebarCollapsed ? "w-16" : "w-52"
+        }`}
+      >
+        <div
+          className={`flex h-12 items-center ${
+            sidebarCollapsed ? "justify-center px-2" : "justify-between px-3.5"
+          }`}
+        >
+          <VylireLogo variant={sidebarCollapsed ? "symbol" : "full"} size="sm" />
+          {!sidebarCollapsed && (
+            <button
+              type="button"
+              onClick={() => setSidebarCollapsed(true)}
+              title="Recolher menu"
+              className="rounded-md p-1 text-[#667085] hover:bg-[#F7F8FC] dark:text-slate-400 dark:hover:bg-slate-800"
+            >
+              <PanelLeftClose className="h-3.5 w-3.5" strokeWidth={1.5} />
+            </button>
+          )}
         </div>
 
-        {/* Cartão Usuário Discreto no topo da sidebar (igual Eduardo na print) */}
-        <div className="mx-2.5 mb-2 flex items-center gap-2 rounded-lg border border-slate-100 bg-slate-50/70 px-2.5 py-2 dark:border-slate-800 dark:bg-slate-800/40">
-          <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#5B5CE6]/15 text-[10px] font-semibold text-[#5B5CE6] dark:text-indigo-300">
-            {initials}
+        {sidebarCollapsed ? (
+          <div className="mb-2 flex flex-col items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setSidebarCollapsed(false)}
+              title="Expandir menu"
+              className="rounded-md p-1 text-[#667085] hover:bg-[#F7F8FC] dark:text-slate-400 dark:hover:bg-slate-800"
+            >
+              <PanelLeftOpen className="h-3.5 w-3.5" strokeWidth={1.5} />
+            </button>
+            <div
+              title={`${user?.full_name ?? ""} (${user?.email ?? ""})`}
+              className="flex h-7 w-7 items-center justify-center rounded-full bg-[#ECECFF] text-[10px] font-semibold text-[#5B5CE6] dark:bg-[#5B5CE6]/20 dark:text-indigo-300"
+            >
+              {initials}
+            </div>
           </div>
-          <div className="min-w-0">
-            <p className="truncate text-[11px] font-semibold text-slate-700 dark:text-slate-200">
-              {user?.full_name}
-            </p>
-            <p className="truncate text-[10px] text-slate-400">{user?.email}</p>
+        ) : (
+          <div className="mx-2.5 mb-2 flex items-center gap-2 rounded-lg border border-[#E6E8F0] bg-[#F7F8FC] px-2.5 py-2 dark:border-[#242942] dark:bg-[#0B0D17]/60">
+            <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#ECECFF] text-[10px] font-semibold text-[#5B5CE6] dark:bg-[#5B5CE6]/20 dark:text-indigo-300">
+              {initials}
+            </div>
+            <div className="min-w-0">
+              <p className="truncate text-[11px] font-semibold text-[#17182B] dark:text-slate-200">
+                {user?.full_name}
+              </p>
+              <p className="truncate text-[10px] text-[#667085] dark:text-slate-400">
+                {user?.email}
+              </p>
+            </div>
           </div>
-        </div>
+        )}
 
-        {renderLinks()}
+        {renderLinks(sidebarCollapsed)}
 
-        <div className="border-t border-slate-100 p-2.5 dark:border-slate-800">
+        <div className="border-t border-[#E6E8F0] p-2.5 dark:border-[#242942]">
           <button
             type="button"
             onClick={() => void logout()}
-            className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-[11px] font-medium text-slate-400 transition hover:bg-rose-50 hover:text-rose-500 dark:hover:bg-rose-950/30"
+            title="Sair"
+            className={`flex w-full items-center ${
+              sidebarCollapsed ? "justify-center" : "gap-2 px-2.5"
+            } rounded-lg py-1.5 text-[11px] font-medium text-[#667085] transition hover:bg-rose-50 hover:text-[#DC4F5D] dark:text-slate-400 dark:hover:bg-rose-950/30`}
           >
-            <LogOut className="h-3.5 w-3.5" strokeWidth={1.5} />
-            Sair
+            <LogOut className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} />
+            {!sidebarCollapsed && <span>Sair</span>}
           </button>
         </div>
       </aside>
@@ -195,28 +239,26 @@ export function AppShell({ children }: { children: ReactNode }) {
       {mobileOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-slate-950/30 backdrop-blur-xs"
+            className="fixed inset-0 bg-[#17182B]/40 backdrop-blur-xs"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="relative z-10 flex w-56 flex-col bg-white shadow-xl dark:bg-[#111623]">
-            <div className="flex h-12 items-center justify-between border-b border-slate-100 px-3.5 dark:border-slate-800">
-              <span className="text-[13px] font-bold text-[#5B5CE6] dark:text-indigo-400">
-                gelo.erp
-              </span>
+          <aside className="relative z-10 flex w-56 flex-col bg-white shadow-xl dark:bg-[#131626]">
+            <div className="flex h-12 items-center justify-between border-b border-[#E6E8F0] px-3.5 dark:border-[#242942]">
+              <VylireLogo variant="compact" size="sm" />
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
-                className="rounded-md p-1 text-slate-400"
+                className="rounded-md p-1 text-[#667085]"
               >
                 <X className="h-3.5 w-3.5" strokeWidth={1.5} />
               </button>
             </div>
-            {renderLinks()}
-            <div className="border-t border-slate-100 p-2.5 dark:border-slate-800">
+            {renderLinks(false)}
+            <div className="border-t border-[#E6E8F0] p-2.5 dark:border-[#242942]">
               <button
                 type="button"
                 onClick={() => void logout()}
-                className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-[11px] text-slate-500"
+                className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-[11px] text-[#667085]"
               >
                 <LogOut className="h-3.5 w-3.5" strokeWidth={1.5} />
                 Sair
@@ -228,17 +270,17 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       {/* Área Principal */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-12 items-center justify-between gap-2 border-b border-slate-200/80 bg-white/95 px-3.5 backdrop-blur-xs dark:border-slate-800 dark:bg-[#111623]/95 sm:px-5">
+        <header className="sticky top-0 z-30 flex h-12 items-center justify-between gap-2 border-b border-[#E6E8F0] bg-white/95 px-3.5 backdrop-blur-xs dark:border-[#242942] dark:bg-[#131626]/95 sm:px-5">
           <div className="flex min-w-0 items-center gap-2">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="rounded-md border border-slate-200 p-1 text-slate-500 dark:border-slate-700 lg:hidden"
+              className="rounded-md border border-[#E6E8F0] p-1 text-[#667085] dark:border-[#242942] lg:hidden"
               aria-label="Menu"
             >
               <Menu className="h-3.5 w-3.5" strokeWidth={1.5} />
             </button>
-            <h1 className="truncate text-sm font-semibold text-slate-800 dark:text-slate-100">
+            <h1 className="truncate text-sm font-semibold text-[#17182B] dark:text-white">
               {currentPageTitle}
             </h1>
           </div>
@@ -246,26 +288,26 @@ export function AppShell({ children }: { children: ReactNode }) {
           <div className="flex items-center gap-1.5">
             <div className="relative hidden md:block">
               <Search
-                className="pointer-events-none absolute left-2.5 top-2 h-3 w-3 text-slate-400"
+                className="pointer-events-none absolute left-2.5 top-2 h-3 w-3 text-[#667085]"
                 strokeWidth={1.5}
               />
               <input
                 type="search"
                 value={quickQuery}
                 onChange={(e) => handleQuickJump(e.target.value)}
-                placeholder="Pesquisar..."
-                className="w-40 rounded-md border border-slate-200 bg-slate-50/70 py-1 pl-7 pr-2.5 text-[11px] text-slate-600 focus:border-[#5B5CE6] focus:outline-none dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
+                placeholder="Ir para módulo..."
+                className="w-40 rounded-md border border-[#E6E8F0] bg-[#F7F8FC] py-1 pl-7 pr-2.5 text-[11px] text-[#17182B] focus:border-[#5B5CE6] focus:outline-none dark:border-[#242942] dark:bg-[#0B0D17] dark:text-slate-200"
               />
             </div>
 
             {hasPermission("orders:create") && (
               <button
                 type="button"
-                onClick={() => navigate("/vendas")}
-                className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2 py-1 text-[11px] font-medium text-slate-600 transition hover:border-[#5B5CE6] hover:text-[#5B5CE6] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
+                onClick={openQuickSale}
+                className="inline-flex items-center gap-1 rounded-md bg-[#5B5CE6] px-2.5 py-1 text-[11px] font-medium text-white shadow-xs transition hover:bg-[#494AD4]"
               >
-                <Plus className="h-3 w-3" strokeWidth={1.6} />
-                <span className="hidden sm:inline">Nova venda</span>
+                <Zap className="h-3 w-3" strokeWidth={1.8} />
+                <span className="hidden sm:inline">Venda rápida</span>
               </button>
             )}
 

@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
-import { Snowflake, Lock, Mail, UserCheck, Building2, Moon, Sun } from "lucide-react";
+import { Lock, Mail, UserCheck, Building2, Moon, Sun } from "lucide-react";
 
+import { VylireLogo } from "../../components/VylireLogo";
 import { useTheme } from "../theme/ThemeContext";
 import { useAuth } from "./AuthContext";
 
@@ -39,11 +40,11 @@ export function LoginAndBootstrapPage() {
   };
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center bg-[#F7F8FC] p-4 dark:bg-[#0B0F1A]">
+    <div className="relative flex min-h-screen items-center justify-center bg-[#F7F8FC] p-4 dark:bg-[#0B0D17]">
       <button
         type="button"
         onClick={toggleTheme}
-        className="absolute right-4 top-4 rounded-full border border-slate-200 bg-white p-1.5 text-slate-500 dark:border-slate-800 dark:bg-[#111623] dark:text-amber-400"
+        className="absolute right-4 top-4 rounded-full border border-[#E6E8F0] bg-white p-1.5 text-[#667085] dark:border-[#242942] dark:bg-[#131626] dark:text-amber-400"
         title="Alternar tema"
       >
         {theme === "dark" ? (
@@ -53,16 +54,15 @@ export function LoginAndBootstrapPage() {
         )}
       </button>
 
-      <div className="w-full max-w-sm rounded-xl border border-slate-200/80 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-[#111623]">
-        <div className="mb-5 flex items-center gap-2">
-          <Snowflake className="h-4 w-4 text-[#5B5CE6]" strokeWidth={1.6} />
-          <span className="text-sm font-bold text-[#5B5CE6] dark:text-indigo-400">gelo.erp</span>
+      <div className="w-full max-w-sm rounded-2xl border border-[#E6E8F0] bg-white p-6 shadow-sm dark:border-[#242942] dark:bg-[#131626]">
+        <div className="mb-5">
+          <VylireLogo variant="full" size="md" showTagline />
         </div>
 
-        <h1 className="text-sm font-semibold text-slate-800 dark:text-slate-100">
-          {needsBootstrap ? "Criar administrador inicial" : "Entrar no sistema"}
+        <h1 className="text-sm font-semibold text-[#17182B] dark:text-white">
+          {needsBootstrap ? "Criar administrador inicial" : "Entrar na plataforma"}
         </h1>
-        <p className="mt-0.5 text-[11px] text-slate-400">
+        <p className="mt-0.5 text-[11px] text-[#667085] dark:text-slate-400">
           {needsBootstrap
             ? "Cadastre a conta principal para iniciar o uso."
             : "Informe seu e-mail e senha cadastrados."}

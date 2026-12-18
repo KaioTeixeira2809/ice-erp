@@ -1,3 +1,4 @@
+import calendar
 import csv
 import io
 from datetime import UTC, date, timedelta
@@ -18,12 +19,15 @@ from app.modules.finance.models import (
     FinancialAccount,
     FinancialTransaction,
 )
+from app.modules.goals.models import Goal
 from app.modules.iam.deps import require_permissions
 from app.modules.inventory.models import InventoryBalance
 from app.modules.investments.models import CapexInvestment
 from app.modules.logistics.models import Delivery
+from app.modules.planning.models import OperationalTask
 from app.modules.production.models import Machine, ProductionBatch
 from app.modules.purchasing.models import Purchase
+from app.modules.quality.models import Occurrence
 from app.modules.sales.models import Order
 
 reports_router = APIRouter(prefix="/reports", tags=["Dashboard, Drill-Down e Exportações"])
@@ -41,16 +45,68 @@ class MixSlice(BaseModel):
     value: Decimal
 
 
+class SalesTrendPoint(BaseModel):
+    date_iso: str
+    label: str
+    sales_total: Decimal
+    cumulative_sales: Decimal
+    auto_daily_goal: Decimal
+    cumulative_goal: Decimal
+
+
+class ExpenseSeriesPoint(BaseModel):
+    label: str
+    realized_paid: Decimal
+    committed: Decimal
+    estimated: Decimal
+
+
+class LossSeriesPoint(BaseModel):
+    label: str
+    lost_qty: Decimal
+    lost_cost: Decimal
+
+
+class CalendarDayMarker(BaseModel):
+    date_iso: str
+    day: int
+    sales_count: int
+    sales_total: Decimal
+    deliveries_count: int
+    tasks_count: int
+    expenses_count: int
+    occurrences_count: int
+
+
+class DaySummaryOut(BaseModel):
+    target_date: date
+    sales_total: Decimal
+    sales_count: int
+    receipts_total: Decimal
+    expenses_total: Decimal
+    production_qty: Decimal
+    deliveries_total: int
+    deliveries_done: int
+    pending_orders_count: int
+    occurrences_count: int
+    highlights: list[str]
+
+
 class DashboardOverviewOut(BaseModel):
     period_start: date
     period_end: date
+    prev_period_start: date
+    prev_period_end: date
     # Comerciais
     revenue_today: Decimal
     revenue_week: Decimal
     revenue_month: Decimal
     revenue_year: Decimal
     revenue_period: Decimal
+    prev_revenue: Decimal
+    revenue_delta_pct: Decimal | None = None
     orders_count: int
+    prev_orders_count: int
     bags_sold: Decimal
     volume_kg_sold: Decimal
     avg_ticket: Decimal
@@ -63,9 +119,24 @@ class DashboardOverviewOut(BaseModel):
     total_to_pay: Decimal
     operating_result_est: Decimal
     contribution_margin: Decimal
-    # Produção & Estoque
+    # OPEX & CAPEX explícitos
+    opex_period: Decimal
+    prev_opex: Decimal
+    opex_delta_pct: Decimal | None = None
+    opex_estimated_period: Decimal
+    opex_estimate_note: str
+    capex_period: Decimal
+    capex_count_period: int
+    capex_count_total: int
+    prev_capex: Decimal
+    capex_delta_pct: Decimal | None = None
+    # Produção, Perdas & Estoque
     produced_units_period: Decimal
     lost_units_period: Decimal
+    losses_cost_period: Decimal
+    losses_pct: Decimal
+    losses_limit_pct: Decimal | None = None
+    prev_lost_units: Decimal
     own_stock_5kg: Decimal
     own_stock_10kg: Decimal
     third_party_stock_total: Decimal
@@ -81,11 +152,24 @@ class DashboardOverviewOut(BaseModel):
     # Estratégico
     total_capex: Decimal
     capex_recovered_pct: Decimal
+    has_sufficient_goal_history: bool
+    auto_daily_goal_avg: Decimal
+    auto_daily_goal_source: str
     # Gráficos
     weekly_series: list[DailyChartPoint]
+    daily_sales_series: list[SalesTrendPoint]
+    expenses_series: list[ExpenseSeriesPoint]
+    losses_series: list[LossSeriesPoint]
+    losses_by_sector: list[MixSlice]
     sales_by_product: list[MixSlice]
     sales_by_customer_type: list[MixSlice]
     expenses_by_category: list[MixSlice]
+
+
+def _pct_delta(curr: Decimal, prev: Decimal) -> Decimal | None:
+    if prev <= Decimal("0.00"):
+        return None
+    return (((curr - prev) / prev) * Decimal("100")).quantize(Decimal("0.1"))
 
 
 @reports_router.get(
@@ -101,12 +185,31 @@ def get_dashboard_overview(
     today = date.today()
     p_end = end_date or today
     p_start = start_date or today.replace(day=1)
+    if p_end < p_start:
+        p_start, p_end = p_end, p_start
+
+    # Calcula período anterior equivalente
+    is_full_month = (
+        p_start.day == 1
+        and p_end.day == calendar.monthrange(p_end.year, p_end.month)[1]
+        and p_start.month == p_end.month
+        and p_start.year == p_end.year
+    )
+    if is_full_month:
+        prev_end = p_start - timedelta(days=1)
+        prev_start = prev_end.replace(day=1)
+    else:
+        span_days = (p_end - p_start).days + 1
+        prev_end = p_start - timedelta(days=1)
+        prev_start = prev_end - timedelta(days=span_days - 1)
+
     week_start = today - timedelta(days=today.weekday())
     month_start = today.replace(day=1)
     year_start = today.replace(month=1, day=1)
 
     valid_orders = list(db.scalars(select(Order).where(Order.status != "cancelado")).all())
     period_orders = [o for o in valid_orders if p_start <= o.created_at.date() <= p_end]
+    prev_orders = [o for o in valid_orders if prev_start <= o.created_at.date() <= prev_end]
 
     rev_today = sum(
         (o.total_amount for o in valid_orders if o.created_at.date() == today), Decimal("0.00")
@@ -122,6 +225,7 @@ def get_dashboard_overview(
         (o.total_amount for o in valid_orders if o.created_at.date() >= year_start), Decimal("0.00")
     )
     rev_period = sum((o.total_amount for o in period_orders), Decimal("0.00"))
+    prev_rev = sum((o.total_amount for o in prev_orders), Decimal("0.00"))
 
     bags_sold = sum((it.quantity for o in period_orders for it in o.items), Decimal("0.000"))
     kg_sold = sum(
@@ -254,14 +358,213 @@ def get_dashboard_overview(
         else Decimal("0.0")
     )
 
-    capex_total = sum(
-        (
-            c.amount
-            for c in db.scalars(
-                select(CapexInvestment).where(CapexInvestment.status == "ativo")
-            ).all()
-        ),
-        Decimal("0.00"),
+    capex_rows = list(
+        db.scalars(select(CapexInvestment).where(CapexInvestment.status == "ativo")).all()
+    )
+    capex_total = sum((c.amount for c in capex_rows), Decimal("0.00"))
+    capex_period_rows = [c for c in capex_rows if p_start <= c.acquired_at <= p_end]
+    capex_prev_rows = [c for c in capex_rows if prev_start <= c.acquired_at <= prev_end]
+    capex_period = sum((c.amount for c in capex_period_rows), Decimal("0.00"))
+    prev_capex = sum((c.amount for c in capex_prev_rows), Decimal("0.00"))
+
+    # OPEX separado de CAPEX (despesas operacionais e contas a pagar)
+    all_payables = list(
+        db.scalars(select(AccountPayable).where(AccountPayable.status != "cancelada")).all()
+    )
+    period_payables = [p for p in all_payables if p_start <= p.due_date <= p_end]
+    prev_payables = [p for p in all_payables if prev_start <= p.due_date <= prev_end]
+    opex_committed_period = sum((p.original_amount for p in period_payables), Decimal("0.00"))
+    opex_prev = sum((p.original_amount for p in prev_payables), Decimal("0.00"))
+
+    total_days_span = max(1, (p_end - p_start).days + 1)
+    elapsed_in_span = (
+        0 if today < p_start else total_days_span if today > p_end else (today - p_start).days + 1
+    )
+    if 0 < elapsed_in_span < total_days_span and paid_period > Decimal("0.00"):
+        run_rate_est = (paid_period / Decimal(elapsed_in_span) * Decimal(total_days_span)).quantize(
+            Decimal("0.01")
+        )
+        opex_estimated = max(opex_committed_period, run_rate_est)
+        opex_est_note = (
+            f"Estimativa combina R$ {paid_period} já pagos em {elapsed_in_span}/{total_days_span} "
+            f"dias com R$ {opex_committed_period} em compromissos lançados para o período."
+        )
+    else:
+        opex_estimated = max(opex_committed_period, paid_period)
+        opex_est_note = "Baseado nas despesas lançadas e liquidadas no período."
+
+    # Perdas (lotes + ocorrências) e detalhamento por setor
+    all_batches = list(db.scalars(select(ProductionBatch)).all())
+    prev_batches = [b for b in all_batches if prev_start <= b.finished_at.date() <= prev_end]
+    prev_lost_units = sum((b.lost_quantity for b in prev_batches), Decimal("0.000"))
+
+    all_occurrences = list(db.scalars(select(Occurrence)).all())
+    period_occs = [o for o in all_occurrences if p_start <= o.occurred_at.date() <= p_end]
+    losses_by_sector_map: dict[str, Decimal] = {}
+    losses_cost_period = Decimal("0.00")
+    for oc in period_occs:
+        if oc.estimated_cost > Decimal("0.00") or oc.affected_quantity > Decimal("0.000"):
+            losses_cost_period += oc.estimated_cost
+            sec = oc.sector or "Outros"
+            losses_by_sector_map[sec] = losses_by_sector_map.get(sec, Decimal("0.00")) + (
+                oc.affected_quantity if oc.affected_quantity > 0 else Decimal("1.000")
+            )
+    if not losses_by_sector_map and lost_units > Decimal("0.000"):
+        losses_by_sector_map["Produção"] = lost_units
+
+    total_prod_base = prod_units + lost_units
+    losses_pct = (
+        (lost_units / total_prod_base * Decimal("100")).quantize(Decimal("0.01"))
+        if total_prod_base > Decimal("0.000")
+        else Decimal("0.00")
+    )
+    loss_goal = db.scalar(select(Goal).where(Goal.metric_key == "loss_pct", Goal.status == "ativa"))
+    losses_limit_pct = loss_goal.target_value if loss_goal else None
+
+    # Meta diária automática inteligente (ponderada por dia da semana quando há histórico)
+    rev_goal = db.scalar(select(Goal).where(Goal.metric_key == "revenue", Goal.status == "ativa"))
+    has_sufficient_goal_history = rev_goal is not None or len(valid_orders) >= 3
+    weekday_totals = [Decimal("0.00")] * 7
+    weekday_counts = [0] * 7
+    for o in valid_orders:
+        wd = o.created_at.weekday()
+        weekday_totals[wd] += o.total_amount
+        weekday_counts[wd] += 1
+
+    if rev_goal is not None:
+        goal_span = max(1, (rev_goal.period_end - rev_goal.period_start).days + 1)
+        period_target_total = (
+            rev_goal.target_value / Decimal(goal_span) * Decimal(total_days_span)
+        ).quantize(Decimal("0.01"))
+        auto_goal_source = (
+            f"Estimativa distribuída da meta '{rev_goal.title}' (ponderada por dia da semana)"
+        )
+    elif len(valid_orders) >= 3:
+        active_days_count = max(1, len({o.created_at.date() for o in valid_orders}))
+        hist_daily_avg = sum((o.total_amount for o in valid_orders), Decimal("0.00")) / Decimal(
+            active_days_count
+        )
+        period_target_total = (hist_daily_avg * Decimal(total_days_span)).quantize(Decimal("0.01"))
+        auto_goal_source = (
+            f"Recomendação automática baseada na média de {len(valid_orders)} venda(s) históricas"
+        )
+    else:
+        period_target_total = Decimal("0.00")
+        auto_goal_source = "Histórico insuficiente (< 3 vendas) e sem meta mensal cadastrada"
+
+    # Pesos por dia da semana para distribuir a meta diária de forma realista
+    raw_weights = [
+        (weekday_totals[w] / weekday_counts[w]) if weekday_counts[w] > 0 else Decimal("1.00")
+        for w in range(7)
+    ]
+    if sum(raw_weights) <= Decimal("0.00"):
+        raw_weights = [Decimal("1.00")] * 7
+
+    span_dates = [p_start + timedelta(days=i) for i in range(total_days_span)]
+    weight_sum = sum((raw_weights[d.weekday()] for d in span_dates), Decimal("0.00"))
+
+    daily_sales_series: list[SalesTrendPoint] = []
+    expenses_series: list[ExpenseSeriesPoint] = []
+    losses_series: list[LossSeriesPoint] = []
+
+    # Limita a 31 pontos agrupando se o período for maior que 31 dias (ex: trimestre/ano)
+    if total_days_span <= 31:
+        cum_sales = Decimal("0.00")
+        cum_goal = Decimal("0.00")
+        for d_day in span_dates:
+            s_day = sum(
+                (o.total_amount for o in period_orders if o.created_at.date() == d_day),
+                Decimal("0.00"),
+            )
+            g_day = (
+                (period_target_total * raw_weights[d_day.weekday()] / weight_sum).quantize(
+                    Decimal("0.01")
+                )
+                if weight_sum > 0 and period_target_total > 0
+                else Decimal("0.00")
+            )
+            cum_sales += s_day
+            cum_goal += g_day
+            daily_sales_series.append(
+                SalesTrendPoint(
+                    date_iso=d_day.isoformat(),
+                    label=d_day.strftime("%d/%m"),
+                    sales_total=s_day,
+                    cumulative_sales=cum_sales,
+                    auto_daily_goal=g_day,
+                    cumulative_goal=cum_goal,
+                )
+            )
+    else:
+        bucket_size = max(7, total_days_span // 12)
+        cum_sales = Decimal("0.00")
+        cum_goal = Decimal("0.00")
+        for start_i in range(0, total_days_span, bucket_size):
+            chunk = span_dates[start_i : start_i + bucket_size]
+            c_start, c_end = chunk[0], chunk[-1]
+            s_chunk = sum(
+                (o.total_amount for o in period_orders if c_start <= o.created_at.date() <= c_end),
+                Decimal("0.00"),
+            )
+            chunk_w = sum((raw_weights[d.weekday()] for d in chunk), Decimal("0.00"))
+            g_chunk = (
+                (period_target_total * chunk_w / weight_sum).quantize(Decimal("0.01"))
+                if weight_sum > 0 and period_target_total > 0
+                else Decimal("0.00")
+            )
+            cum_sales += s_chunk
+            cum_goal += g_chunk
+            daily_sales_series.append(
+                SalesTrendPoint(
+                    date_iso=c_start.isoformat(),
+                    label=c_start.strftime("%d/%m"),
+                    sales_total=s_chunk,
+                    cumulative_sales=cum_sales,
+                    auto_daily_goal=g_chunk,
+                    cumulative_goal=cum_goal,
+                )
+            )
+
+    # Série de Despesas (Realizado vs Lançado/Previsto vs Estimado) & Série de Perdas
+    for pt in daily_sales_series[-10:]:
+        pt_dt = date.fromisoformat(pt.date_iso)
+        paid_d = sum(
+            (
+                t.amount
+                for t in period_txs
+                if t.direction == "outflow" and t.occurred_at.date() == pt_dt
+            ),
+            Decimal("0.00"),
+        )
+        comm_d = sum(
+            (p.original_amount for p in period_payables if p.due_date == pt_dt),
+            Decimal("0.00"),
+        )
+        est_d = (opex_estimated / Decimal(max(1, len(daily_sales_series)))).quantize(
+            Decimal("0.01")
+        )
+        expenses_series.append(
+            ExpenseSeriesPoint(
+                label=pt.label,
+                realized_paid=paid_d,
+                committed=comm_d,
+                estimated=est_d,
+            )
+        )
+        lost_q_d = sum(
+            (b.lost_quantity for b in batches if b.finished_at.date() == pt_dt),
+            Decimal("0.000"),
+        )
+        lost_c_d = sum(
+            (o.estimated_cost for o in period_occs if o.occurred_at.date() == pt_dt),
+            Decimal("0.00"),
+        )
+        losses_series.append(LossSeriesPoint(label=pt.label, lost_qty=lost_q_d, lost_cost=lost_c_d))
+
+    auto_daily_goal_avg = (
+        (period_target_total / Decimal(total_days_span)).quantize(Decimal("0.01"))
+        if total_days_span > 0 and period_target_total > 0
+        else Decimal("0.00")
     )
     all_in = sum((t.amount for t in txs if t.direction == "inflow"), Decimal("0.00"))
     all_out = sum((t.amount for t in txs if t.direction == "outflow"), Decimal("0.00"))
@@ -314,12 +617,17 @@ def get_dashboard_overview(
     return DashboardOverviewOut(
         period_start=p_start,
         period_end=p_end,
+        prev_period_start=prev_start,
+        prev_period_end=prev_end,
         revenue_today=rev_today,
         revenue_week=rev_week,
         revenue_month=rev_month,
         revenue_year=rev_year,
         revenue_period=rev_period,
+        prev_revenue=prev_rev,
+        revenue_delta_pct=_pct_delta(rev_period, prev_rev),
         orders_count=len(period_orders),
+        prev_orders_count=len(prev_orders),
         bags_sold=bags_sold,
         volume_kg_sold=kg_sold,
         avg_ticket=avg_ticket,
@@ -331,8 +639,22 @@ def get_dashboard_overview(
         total_to_pay=to_pay,
         operating_result_est=received_period - paid_period,
         contribution_margin=rev_period - cogs_period,
+        opex_period=opex_committed_period,
+        prev_opex=opex_prev,
+        opex_delta_pct=_pct_delta(opex_committed_period, opex_prev),
+        opex_estimated_period=opex_estimated,
+        opex_estimate_note=opex_est_note,
+        capex_period=capex_period,
+        capex_count_period=len(capex_period_rows),
+        capex_count_total=len(capex_rows),
+        prev_capex=prev_capex,
+        capex_delta_pct=_pct_delta(capex_period, prev_capex),
         produced_units_period=prod_units,
         lost_units_period=lost_units,
+        losses_cost_period=losses_cost_period,
+        losses_pct=losses_pct,
+        losses_limit_pct=losses_limit_pct,
+        prev_lost_units=prev_lost_units,
         own_stock_5kg=stock_5kg,
         own_stock_10kg=stock_10kg,
         third_party_stock_total=third_party_total,
@@ -346,10 +668,139 @@ def get_dashboard_overview(
         avg_transit_minutes=avg_transit,
         total_capex=capex_total,
         capex_recovered_pct=capex_rec_pct,
+        has_sufficient_goal_history=has_sufficient_goal_history,
+        auto_daily_goal_avg=auto_daily_goal_avg,
+        auto_daily_goal_source=auto_goal_source,
         weekly_series=weekly_series,
+        daily_sales_series=daily_sales_series,
+        expenses_series=expenses_series,
+        losses_series=losses_series,
+        losses_by_sector=[MixSlice(label=k, value=v) for k, v in losses_by_sector_map.items()],
         sales_by_product=[MixSlice(label=k, value=v) for k, v in prod_map.items()],
         sales_by_customer_type=[MixSlice(label=k, value=v) for k, v in ctype_map.items()],
         expenses_by_category=[MixSlice(label=k, value=v) for k, v in exp_map.items()],
+    )
+
+
+@reports_router.get(
+    "/calendar-month",
+    response_model=list[CalendarDayMarker],
+    dependencies=[Depends(require_permissions("reports:read"))],
+)
+def get_calendar_month(
+    year: int = Query(ge=2020, le=2100),
+    month: int = Query(ge=1, le=12),
+    db: Session = Depends(get_db),
+) -> list[CalendarDayMarker]:
+    """Retorna marcadores diários (vendas, entregas, despesas, tarefas, ocorrências) do mês."""
+    days_in_month = calendar.monthrange(year, month)[1]
+    m_start = date(year, month, 1)
+    m_end = date(year, month, days_in_month)
+
+    orders = [
+        o
+        for o in db.scalars(select(Order).where(Order.status != "cancelado")).all()
+        if m_start <= o.created_at.date() <= m_end
+    ]
+    deliveries = list(db.scalars(select(Delivery)).all())
+    tasks = [t for t in db.scalars(select(OperationalTask)).all() if m_start <= t.due_date <= m_end]
+    payables = [
+        p
+        for p in db.scalars(
+            select(AccountPayable).where(AccountPayable.status != "cancelada")
+        ).all()
+        if m_start <= p.due_date <= m_end
+    ]
+    occs = [
+        oc
+        for oc in db.scalars(select(Occurrence)).all()
+        if m_start <= oc.occurred_at.date() <= m_end
+    ]
+
+    markers: list[CalendarDayMarker] = []
+    for day in range(1, days_in_month + 1):
+        d_cur = date(year, month, day)
+        day_orders = [o for o in orders if o.created_at.date() == d_cur]
+        day_delivs = [
+            d
+            for d in deliveries
+            if (d.scheduled_at and d.scheduled_at.date() == d_cur)
+            or (d.delivered_at and d.delivered_at.date() == d_cur)
+            or (not d.scheduled_at and not d.delivered_at and d.created_at.date() == d_cur)
+        ]
+        markers.append(
+            CalendarDayMarker(
+                date_iso=d_cur.isoformat(),
+                day=day,
+                sales_count=len(day_orders),
+                sales_total=sum((o.total_amount for o in day_orders), Decimal("0.00")),
+                deliveries_count=len(day_delivs),
+                tasks_count=sum(1 for t in tasks if t.due_date == d_cur),
+                expenses_count=sum(1 for p in payables if p.due_date == d_cur),
+                occurrences_count=sum(1 for oc in occs if oc.occurred_at.date() == d_cur),
+            )
+        )
+    return markers
+
+
+@reports_router.get(
+    "/day-summary",
+    response_model=DaySummaryOut,
+    dependencies=[Depends(require_permissions("reports:read"))],
+)
+def get_day_summary(
+    target_date: date = Query(...),
+    db: Session = Depends(get_db),
+) -> DaySummaryOut:
+    """Resumo completo das operações registradas em uma data específica do calendário."""
+    orders = [
+        o
+        for o in db.scalars(select(Order).where(Order.status != "cancelado")).all()
+        if o.created_at.date() == target_date
+    ]
+    txs = [
+        t
+        for t in db.scalars(select(FinancialTransaction)).all()
+        if t.occurred_at.date() == target_date
+    ]
+    batches = [
+        b for b in db.scalars(select(ProductionBatch)).all() if b.finished_at.date() == target_date
+    ]
+    deliveries = [
+        d
+        for d in db.scalars(select(Delivery)).all()
+        if (d.scheduled_at and d.scheduled_at.date() == target_date)
+        or (d.delivered_at and d.delivered_at.date() == target_date)
+        or (not d.scheduled_at and not d.delivered_at and d.created_at.date() == target_date)
+    ]
+    occs = [
+        oc for oc in db.scalars(select(Occurrence)).all() if oc.occurred_at.date() == target_date
+    ]
+    tasks = [t for t in db.scalars(select(OperationalTask)).all() if t.due_date == target_date]
+
+    highlights: list[str] = []
+    for o in orders[:4]:
+        cname = o.customer.name if o.customer else "Cliente"
+        highlights.append(f"Venda #{o.order_number}: {cname} — R$ {o.total_amount}")
+    for b in batches[:2]:
+        highlights.append(f"Produção {b.batch_code}: {b.approved_quantity} un aprovadas")
+    for t in tasks[:3]:
+        highlights.append(f"Tarefa [{t.category}]: {t.title}")
+    for oc in occs[:2]:
+        highlights.append(f"Ocorrência ({oc.sector}): {oc.description}")
+
+    return DaySummaryOut(
+        target_date=target_date,
+        sales_total=sum((o.total_amount for o in orders), Decimal("0.00")),
+        sales_count=len(orders),
+        receipts_total=sum((t.amount for t in txs if t.direction == "inflow"), Decimal("0.00")),
+        expenses_total=sum((t.amount for t in txs if t.direction == "outflow"), Decimal("0.00")),
+        production_qty=sum((b.approved_quantity for b in batches), Decimal("0.000")),
+        deliveries_total=len(deliveries),
+        deliveries_done=sum(1 for d in deliveries if d.status == "entregue"),
+        pending_orders_count=sum(1 for o in orders if o.status not in ("entregue", "cancelado")),
+        occurrences_count=len(occs),
+        highlights=highlights,
     )
 
 
@@ -454,6 +905,62 @@ def get_metric_drilldown(metric: str, db: Session = Depends(get_db)) -> list[dic
             }
             for p in rows
         ]
+    if metric == "capex":
+        rows = list(
+            db.scalars(
+                select(CapexInvestment).order_by(CapexInvestment.acquired_at.desc()).limit(50)
+            ).all()
+        )
+        return [
+            {
+                "Descrição": c.description,
+                "Categoria": c.category,
+                "Data": c.acquired_at.strftime("%d/%m/%Y"),
+                "Valor": float(c.amount),
+                "Fornecedor": c.supplier_name or "-",
+                "Pagamento": c.payment_method,
+                "Status": c.status,
+            }
+            for c in rows
+        ]
+    if metric == "opex":
+        rows = list(
+            db.scalars(
+                select(AccountPayable)
+                .where(AccountPayable.status != "cancelada")
+                .order_by(AccountPayable.due_date.desc())
+                .limit(50)
+            ).all()
+        )
+        return [
+            {
+                "Favorecido": p.beneficiary_name,
+                "Descrição": p.description,
+                "Centro de Custo": p.cost_center,
+                "Vencimento": p.due_date.strftime("%d/%m/%Y"),
+                "Valor Original": float(p.original_amount),
+                "Pago": float(p.paid_amount),
+                "Status": p.status,
+            }
+            for p in rows
+        ]
+    if metric == "losses":
+        rows = list(
+            db.scalars(select(Occurrence).order_by(Occurrence.occurred_at.desc()).limit(50)).all()
+        )
+        return [
+            {
+                "Tipo": oc.occurrence_type,
+                "Setor": oc.sector,
+                "Produto": oc.product.name if oc.product else "-",
+                "Qtd Afetada": float(oc.affected_quantity),
+                "Custo Estimado": float(oc.estimated_cost),
+                "Descrição": oc.description,
+                "Status": oc.status,
+                "Data": oc.occurred_at.strftime("%d/%m/%Y %H:%M"),
+            }
+            for oc in rows
+        ]
     return []
 
 
@@ -474,18 +981,22 @@ def export_dataset(
 
     if fmt == "csv":
         buf = io.StringIO()
+        buf.write(f"# Vylire — Relatório Gerencial ({dataset})\n")
         writer = csv.DictWriter(buf, fieldnames=headers, delimiter=";")
         writer.writeheader()
         writer.writerows(rows)
         return StreamingResponse(
             iter([buf.getvalue().encode("utf-8-sig")]),
             media_type="text/csv",
-            headers={"Content-Disposition": f"attachment; filename=ice-erp-{dataset}.csv"},
+            headers={"Content-Disposition": f"attachment; filename=vylire-{dataset}.csv"},
         )
 
     wb = Workbook()
     ws = wb.active
-    ws.title = dataset[:30]
+    ws.title = f"Vylire - {dataset}"[:31]
+    ws.append(["Vylire — Gestão Conectada. Decisões Inteligentes."])
+    ws.append([f"Relatório: {dataset}"])
+    ws.append([])
     ws.append(headers)
     for row in rows:
         ws.append([row[h] for h in headers])
@@ -496,7 +1007,7 @@ def export_dataset(
     return StreamingResponse(
         out_stream,
         media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-        headers={"Content-Disposition": f"attachment; filename=ice-erp-{dataset}.xlsx"},
+        headers={"Content-Disposition": f"attachment; filename=vylire-{dataset}.xlsx"},
     )
 
 

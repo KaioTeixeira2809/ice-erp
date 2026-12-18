@@ -2,6 +2,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 
 import { AppShell } from "./components/AppShell";
+import { VylireLogo } from "./components/VylireLogo";
 import { AuthProvider, useAuth } from "./features/auth/AuthContext";
 import { LoginAndBootstrapPage } from "./features/auth/LoginAndBootstrapPage";
 import { FinanceAndCapexPage } from "./features/finance/FinanceAndCapexPage";
@@ -10,6 +11,8 @@ import { LogisticsAndFleetPage } from "./features/logistics/LogisticsAndFleetPag
 import { DashboardPage } from "./features/overview/DashboardPage";
 import { PortalPage } from "./features/portal/PortalPage";
 import { OperacaoWorkspace } from "./features/production/OperacaoWorkspace";
+import { QuickSaleProvider } from "./features/sales/QuickSaleContext";
+import { QuickSaleModal } from "./features/sales/QuickSaleModal";
 import { VendasWorkspace } from "./features/sales/VendasWorkspace";
 import { SistemaWorkspace } from "./features/settings/SistemaWorkspace";
 import { ThemeProvider } from "./features/theme/ThemeContext";
@@ -28,8 +31,9 @@ function InternalShellRoutes() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F3F6FA] text-xs font-medium text-slate-500 dark:bg-[#0B1120] dark:text-slate-400">
-        Carregando sistema...
+      <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-[#F7F8FC] text-xs font-medium text-[#667085] dark:bg-[#0B0D17] dark:text-slate-400">
+        <VylireLogo variant="full" size="md" showTagline />
+        <span className="animate-pulse text-[11px]">Carregando plataforma...</span>
       </div>
     );
   }
@@ -39,18 +43,21 @@ function InternalShellRoutes() {
   }
 
   return (
-    <AppShell>
-      <Routes>
-        <Route path="/" element={<DashboardPage />} />
-        <Route path="/vendas" element={<VendasWorkspace />} />
-        <Route path="/operacao" element={<OperacaoWorkspace />} />
-        <Route path="/entregas" element={<LogisticsAndFleetPage />} />
-        <Route path="/financeiro" element={<FinanceAndCapexPage />} />
-        <Route path="/relatorios" element={<RelatoriosWorkspace />} />
-        <Route path="/sistema" element={<SistemaWorkspace />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </AppShell>
+    <QuickSaleProvider>
+      <AppShell>
+        <Routes>
+          <Route path="/" element={<DashboardPage />} />
+          <Route path="/vendas" element={<VendasWorkspace />} />
+          <Route path="/operacao" element={<OperacaoWorkspace />} />
+          <Route path="/entregas" element={<LogisticsAndFleetPage />} />
+          <Route path="/financeiro" element={<FinanceAndCapexPage />} />
+          <Route path="/relatorios" element={<RelatoriosWorkspace />} />
+          <Route path="/sistema" element={<SistemaWorkspace />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </AppShell>
+      <QuickSaleModal />
+    </QuickSaleProvider>
   );
 }
 

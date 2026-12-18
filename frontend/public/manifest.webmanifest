@@ -1,14 +1,14 @@
 {
-  "name": "ICE ERP — Gestão Integrada",
-  "short_name": "ICE ERP",
-  "description": "Sistema completo de gestão para empresa de fabricação, revenda e distribuição de gelo.",
+  "name": "Vylire — Plataforma de Gestão Integrada",
+  "short_name": "Vylire",
+  "description": "Vylire — Gestão conectada. Decisões inteligentes.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f8fafc",
-  "theme_color": "#0f172a",
+  "background_color": "#F7F8FC",
+  "theme_color": "#5B5CE6",
   "icons": [
     {
-      "src": "/icon.svg",
+      "src": "/vylire-icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
