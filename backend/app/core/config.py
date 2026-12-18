@@ -1,4 +1,5 @@
 from functools import lru_cache
+from typing import Literal
 
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -15,7 +16,7 @@ class Settings(BaseSettings):
     )
 
     app_env: str = "development"
-    app_name: str = "ICE ERP - Gestão Integrada"
+    app_name: str = "Vylire - Gestão Integrada"
     api_v1_prefix: str = "/api/v1"
 
     database_url: str = "sqlite:///./ice_dev.db"
@@ -31,14 +32,26 @@ class Settings(BaseSettings):
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
     app_timezone: str = "America/Sao_Paulo"
     cookie_secure: bool = False
+    cookie_samesite: Literal["lax", "strict", "none"] = "lax"
 
     # Controle de brute force no login
     max_login_attempts: int = 5
     lockout_minutes: int = 15
 
     @property
+    def normalized_database_url(self) -> str:
+        url = self.database_url.strip()
+        if url.startswith("postgres://"):
+            return "postgresql+psycopg://" + url[len("postgres://") :]
+        if url.startswith("postgresql://"):
+            return "postgresql+psycopg://" + url[len("postgresql://") :]
+        return url
+
+    @property
     def cors_origin_list(self) -> list[str]:
-        return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
+        return [
+            origin.strip().rstrip("/") for origin in self.cors_origins.split(",") if origin.strip()
+        ]
 
     @property
     def is_production(self) -> bool:

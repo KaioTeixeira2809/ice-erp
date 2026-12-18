@@ -34,7 +34,14 @@ export class ApiError extends Error {
   }
 }
 
-const API_BASE = import.meta.env.VITE_API_BASE_URL ?? "/api/v1";
+function resolveApiBase(): string {
+  const raw = (import.meta.env.VITE_API_BASE_URL ?? "").trim();
+  if (!raw) return "/api/v1";
+  const cleaned = raw.replace(/\/+$/, "");
+  return cleaned.endsWith("/api/v1") ? cleaned : `${cleaned}/api/v1`;
+}
+
+export const API_BASE = resolveApiBase();
 
 let accessTokenMemory: string | null = null;
 let refreshPromise: Promise<string | null> | null = null;

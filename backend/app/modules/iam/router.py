@@ -68,12 +68,17 @@ def _build_auth_me(user: User) -> AuthMeOut:
 
 def _set_refresh_cookie(response: Response, raw_token: str) -> None:
     settings = get_settings()
+    samesite = (
+        "none"
+        if settings.cookie_secure and settings.cookie_samesite == "none"
+        else settings.cookie_samesite
+    )
     response.set_cookie(
         key=REFRESH_COOKIE_NAME,
         value=raw_token,
         httponly=True,
         secure=settings.cookie_secure,
-        samesite="lax",
+        samesite=samesite,
         max_age=settings.refresh_token_expire_days * 86400,
         path=f"{settings.api_v1_prefix}/auth",
     )
@@ -309,6 +314,10 @@ def logout(
     response.delete_cookie(
         key=REFRESH_COOKIE_NAME,
         path=f"{settings.api_v1_prefix}/auth",
+        secure=settings.cookie_secure,
+        samesite="none"
+        if settings.cookie_secure and settings.cookie_samesite == "none"
+        else settings.cookie_samesite,
     )
 
 

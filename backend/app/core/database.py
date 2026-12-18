@@ -46,17 +46,18 @@ class TimestampMixin:
 
 def _create_engine():
     settings = get_settings()
+    db_url = settings.normalized_database_url
     connect_args = {}
-    if settings.database_url.startswith("sqlite"):
+    if db_url.startswith("sqlite"):
         connect_args["check_same_thread"] = False
 
     eng = create_engine(
-        settings.database_url,
+        db_url,
         pool_pre_ping=True,
         connect_args=connect_args,
     )
 
-    if settings.database_url.startswith("sqlite"):
+    if db_url.startswith("sqlite"):
 
         @event.listens_for(eng, "connect")
         def _set_sqlite_pragma(dbapi_connection, _connection_record):

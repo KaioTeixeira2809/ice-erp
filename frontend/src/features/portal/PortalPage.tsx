@@ -3,6 +3,7 @@ import { ArrowLeft, Moon, ShoppingCart, Sun } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import { VylireLogo } from "../../components/VylireLogo";
+import { API_BASE } from "../../lib/api";
 import { formatBRL, formatDateTimeBR } from "../../lib/format";
 import { useTheme } from "../theme/ThemeContext";
 
@@ -49,8 +50,8 @@ export function PortalPage() {
   const loadPortalData = async (tok: string) => {
     const headers = { Authorization: `Bearer ${tok}` };
     const [catRes, ordRes] = await Promise.all([
-      fetch("/api/v1/portal/catalog", { headers }),
-      fetch("/api/v1/portal/orders", { headers }),
+      fetch(`${API_BASE}/portal/catalog`, { headers }),
+      fetch(`${API_BASE}/portal/orders`, { headers }),
     ]);
     if (catRes.ok) setCatalog((await catRes.json()) as PortalProduct[]);
     if (ordRes.ok) setOrders((await ordRes.json()) as PortalOrder[]);
@@ -59,7 +60,7 @@ export function PortalPage() {
   const handleLogin = async (e: FormEvent) => {
     e.preventDefault();
     setError(null);
-    const res = await fetch("/api/v1/portal/login", {
+    const res = await fetch(`${API_BASE}/portal/login`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email, password }),
@@ -81,7 +82,7 @@ export function PortalPage() {
       .map(([product_id, quantity]) => ({ product_id, quantity }));
     if (items.length === 0) return;
 
-    const res = await fetch("/api/v1/portal/orders", {
+    const res = await fetch(`${API_BASE}/portal/orders`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
