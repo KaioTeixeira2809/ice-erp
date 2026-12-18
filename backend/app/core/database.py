@@ -47,13 +47,13 @@ class TimestampMixin:
 def _create_engine():
     settings = get_settings()
     db_url = settings.normalized_database_url
-    connect_args = {}
-    if db_url.startswith("sqlite"):
-        connect_args["check_same_thread"] = False
+    is_sqlite = db_url.startswith("sqlite")
+    connect_args = {"check_same_thread": False} if is_sqlite else {"connect_timeout": 15}
 
     eng = create_engine(
         db_url,
         pool_pre_ping=True,
+        pool_recycle=240 if not is_sqlite else -1,
         connect_args=connect_args,
     )
 

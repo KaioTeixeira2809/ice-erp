@@ -100,20 +100,46 @@ export async function apiRequest<T>(
     return h;
   };
 
-  let res = await fetch(`${API_BASE}${path}`, {
-    ...rest,
-    credentials: "include",
-    headers: buildHeaders(accessTokenMemory),
-  });
+  const performFetch = async (token: string | null) => {
+    const canRetryTransient =
+      !rest.method || rest.method.toUpperCase() === "GET" || path.startsWith("/auth/");
+    const maxAttempts = canRetryTransient ? 2 : 1;
+
+    for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+      try {
+        const resp = await fetch(`${API_BASE}${path}`, {
+          ...rest,
+          credentials: "include",
+          headers: buildHeaders(token),
+        });
+        if ([502, 503, 504].includes(resp.status) && attempt < maxAttempts) {
+          await new Promise((r) => setTimeout(r, 2500));
+          continue;
+        }
+        return resp;
+      } catch (err) {
+        if (attempt < maxAttempts) {
+          await new Promise((r) => setTimeout(r, 2500));
+          continue;
+        }
+        if (err instanceof TypeError) {
+          throw new ApiError(
+            503,
+            "Não foi possível conectar ao servidor agora (ele pode estar acordando no plano gratuito). Aguarde alguns segundos e tente novamente.",
+          );
+        }
+        throw err;
+      }
+    }
+    throw new ApiError(503, "Servidor temporariamente indisponível.");
+  };
+
+  let res = await performFetch(accessTokenMemory);
 
   if (res.status === 401 && !skipAuthRetry && !path.startsWith("/auth/login")) {
     const renewed = await tryRefreshToken();
     if (renewed) {
-      res = await fetch(`${API_BASE}${path}`, {
-        ...rest,
-        credentials: "include",
-        headers: buildHeaders(renewed),
-      });
+      res = await performFetch(renewed);
     }
   }
 
