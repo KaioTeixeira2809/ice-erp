@@ -154,12 +154,14 @@ export function UsersAndRolesPage() {
           </p>
         </div>
 
-        <div className="inline-flex rounded-xl border border-slate-200 bg-white p-1">
+        <div className="inline-flex rounded-xl border border-slate-200 bg-white p-1 dark:border-[#242942] dark:bg-[#131626]">
           <button
             type="button"
             onClick={() => setTab("users")}
             className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-              tab === "users" ? "bg-[#5B5CE6] text-white" : "text-slate-400 dark:text-slate-300 hover:bg-slate-100"
+              tab === "users"
+                ? "bg-[#5B5CE6] text-white"
+                : "text-slate-500 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
             }`}
           >
             Usuários ({users.length})
@@ -168,7 +170,9 @@ export function UsersAndRolesPage() {
             type="button"
             onClick={() => setTab("employees")}
             className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-              tab === "employees" ? "bg-[#5B5CE6] text-white" : "text-slate-400 dark:text-slate-300 hover:bg-slate-100"
+              tab === "employees"
+                ? "bg-[#5B5CE6] text-white"
+                : "text-slate-500 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
             }`}
           >
             Colaboradores ({employees.length})
@@ -178,7 +182,9 @@ export function UsersAndRolesPage() {
               type="button"
               onClick={() => setTab("roles")}
               className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                tab === "roles" ? "bg-[#5B5CE6] text-white" : "text-slate-400 dark:text-slate-300 hover:bg-slate-100"
+                tab === "roles"
+                  ? "bg-[#5B5CE6] text-white"
+                  : "text-slate-500 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
               }`}
             >
               Perfis RBAC ({roles.length})
@@ -188,7 +194,7 @@ export function UsersAndRolesPage() {
       </div>
 
       {feedback && (
-        <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-800">
+        <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-800 dark:border-emerald-500/35 dark:bg-emerald-500/15 dark:text-emerald-300">
           {feedback}
         </div>
       )}
@@ -291,7 +297,7 @@ export function UsersAndRolesPage() {
                           {u.roles.map((r) => (
                             <span
                               key={r.id}
-                              className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700 dark:text-slate-200"
+                              className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-200"
                             >
                               {r.name}
                             </span>
@@ -302,8 +308,8 @@ export function UsersAndRolesPage() {
                         <span
                           className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
                             u.is_active
-                              ? "bg-emerald-50 text-emerald-700"
-                              : "bg-rose-50 text-rose-700"
+                              ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300"
+                              : "bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300"
                           }`}
                         >
                           {u.is_active ? "Ativo" : "Inativo"}
@@ -315,7 +321,7 @@ export function UsersAndRolesPage() {
                             <button
                               type="button"
                               onClick={() => toggleUserActiveMutation.mutate(u)}
-                              className="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100"
+                              className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-[#242942] dark:bg-[#1B1F34] dark:text-slate-200 dark:hover:bg-slate-800"
                             >
                               {u.is_active ? "Desativar" : "Reativar"}
                             </button>
@@ -359,8 +365,8 @@ export function UsersAndRolesPage() {
                       <span
                         className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
                           emp.is_active
-                            ? "bg-emerald-50 text-emerald-700"
-                            : "bg-slate-100 text-slate-400 dark:text-slate-300"
+                            ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300"
+                            : "bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-300"
                         }`}
                       >
                         {emp.is_active ? "Ativo" : "Inativo"}
@@ -390,7 +396,7 @@ export function UsersAndRolesPage() {
                   <button
                     type="button"
                     onClick={() => openRoleEditor(role)}
-                    className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50"
+                    className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-[#242942] dark:bg-[#1B1F34] dark:text-slate-200 dark:hover:bg-slate-800"
                   >
                     Editar Permissões
                   </button>
@@ -401,7 +407,7 @@ export function UsersAndRolesPage() {
                 {role.permissions.map((perm) => (
                   <span
                     key={perm.id}
-                    className="rounded-md bg-sky-50 px-2 py-0.5 text-[11px] font-medium text-sky-800"
+                    className="rounded-md bg-[#ECECFF] px-2 py-0.5 text-[11px] font-medium text-[#5B5CE6] dark:bg-[#5B5CE6]/20 dark:text-indigo-300"
                   >
                     {perm.code}
                   </span>
@@ -423,8 +429,8 @@ export function UsersAndRolesPage() {
                           onClick={() => togglePerm(p.code)}
                           className={`flex items-center gap-2 rounded-lg border px-2.5 py-1.5 text-left text-xs transition ${
                             checked
-                              ? "border-sky-500 bg-sky-50 text-sky-900"
-                              : "border-slate-200 text-slate-400 dark:text-slate-300 hover:bg-slate-50"
+                              ? "border-[#5B5CE6] bg-[#ECECFF] text-[#17182B] dark:border-[#5B5CE6] dark:bg-[#5B5CE6]/20 dark:text-indigo-200"
+                              : "border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-[#242942] dark:text-slate-300 dark:hover:bg-slate-800/70"
                           }`}
                         >
                           <span

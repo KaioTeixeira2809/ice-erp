@@ -214,7 +214,7 @@ export function FinanceAndCapexPage() {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex rounded-xl border border-slate-200/80 bg-white p-1 dark:border-slate-800 dark:bg-[#111827]">
+        <div className="inline-flex flex-wrap rounded-xl border border-slate-200/80 bg-white p-1 dark:border-[#242942] dark:bg-[#131626]">
           {[
             ["cashflow", "Fluxo & Contas"],
             ["receivables", "A Receber"],
@@ -225,8 +225,10 @@ export function FinanceAndCapexPage() {
               key={key}
               type="button"
               onClick={() => setTab(key as typeof tab)}
-              className={`rounded-xl px-3.5 py-2 text-xs font-semibold ${
-                tab === key ? "bg-[#5B5CE6] text-white" : "text-slate-400 dark:text-slate-400"
+              className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
+                tab === key
+                  ? "bg-[#5B5CE6] text-white"
+                  : "text-slate-500 hover:bg-slate-50 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-800/70 dark:hover:text-slate-200"
               }`}
             >
               {label}
@@ -236,11 +238,11 @@ export function FinanceAndCapexPage() {
 
         {accounts.length > 0 && (
           <div className="flex items-center gap-2 text-xs">
-            <span className="font-semibold text-slate-400 dark:text-slate-400">Conta p/ Baixas:</span>
+            <span className="font-semibold text-slate-500 dark:text-slate-400">Conta p/ Baixas:</span>
             <select
               value={defaultAccountId}
               onChange={(e) => setSelectedAccountId(e.target.value)}
-              className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white px-3 py-1.5 text-xs font-semibold"
+              className="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#17182B] dark:border-[#242942] dark:bg-[#131626] dark:text-slate-100"
             >
               {accounts.map((a) => (
                 <option key={a.id} value={a.id}>
@@ -298,7 +300,7 @@ export function FinanceAndCapexPage() {
                 className="flex items-center justify-between rounded-xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-[#111827]"
               >
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E7EDFF] text-[#5B5CE6]">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#ECECFF] text-[#5B5CE6] dark:bg-[#5B5CE6]/20 dark:text-indigo-300">
                     <Landmark className="h-4 w-4" />
                   </div>
                   <div>
@@ -596,7 +598,7 @@ export function FinanceAndCapexPage() {
                       <td className="px-2.5 py-2">{formatBRL(pr.avg_sale_price)}</td>
                       <td className="px-2.5 py-2 font-bold text-[#10B981]">{pr.margin_pct}%</td>
                       <td className="px-2.5 py-2">
-                        <span className="rounded-full bg-slate-50 px-2.5 py-0.5 text-xs font-semibold text-slate-700 dark:text-slate-100">
+                        <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-200">
                           {pr.confidence_label}
                         </span>
                       </td>

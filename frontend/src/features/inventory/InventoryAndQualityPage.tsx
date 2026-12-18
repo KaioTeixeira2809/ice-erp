@@ -186,7 +186,7 @@ export function InventoryAndQualityPage() {
                       <td className="px-2.5 py-2">
                         <p className="font-bold text-slate-700 dark:text-slate-100">{b.product_name}</p>
                         {b.below_minimum && (
-                          <span className="rounded-full bg-rose-50 px-2 py-0.5 text-[10px] font-bold text-[#F43F5E]">
+                          <span className="rounded-full bg-rose-50 px-2 py-0.5 text-[10px] font-bold text-[#DC4F5D] dark:bg-rose-500/15 dark:text-rose-300">
                             Abaixo do mínimo
                           </span>
                         )}

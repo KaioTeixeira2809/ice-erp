@@ -99,7 +99,7 @@ export function CompanySettingsPage() {
       </div>
 
       {savedMsg && (
-        <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-800">
+        <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-800 dark:border-emerald-500/35 dark:bg-emerald-500/15 dark:text-emerald-300">
           {savedMsg}
         </div>
       )}
@@ -119,7 +119,7 @@ export function CompanySettingsPage() {
               disabled={!canUpdate}
               value={companyName}
               onChange={(e) => setCompanyName(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs disabled:bg-slate-100"
+              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs disabled:bg-slate-100 dark:border-[#242942] dark:disabled:bg-slate-800/60"
             />
           </div>
           <div>
@@ -130,7 +130,7 @@ export function CompanySettingsPage() {
               placeholder="00.000.000/0001-00"
               value={documentNumber}
               onChange={(e) => setDocumentNumber(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs disabled:bg-slate-100"
+              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs disabled:bg-slate-100 dark:border-[#242942] dark:disabled:bg-slate-800/60"
             />
           </div>
         </div>
@@ -148,7 +148,7 @@ export function CompanySettingsPage() {
                 disabled={!canUpdate}
                 value={trigger}
                 onChange={(e) => setTrigger(e.target.value as "on_dispatch" | "on_confirmation")}
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs disabled:bg-slate-100"
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs disabled:bg-slate-100 dark:border-[#242942] dark:disabled:bg-slate-800/60"
               >
                 <option value="on_dispatch">
                   Reservar na confirmação e baixar na expedição/retirada (Recomendado)
@@ -157,7 +157,7 @@ export function CompanySettingsPage() {
               </select>
             </div>
 
-            <label className="flex items-start gap-3 rounded-xl border border-slate-200 p-3">
+            <label className="flex items-start gap-3 rounded-xl border border-slate-200 p-3 dark:border-[#242942]">
               <input
                 type="checkbox"
                 disabled={!canUpdate}
@@ -173,7 +173,7 @@ export function CompanySettingsPage() {
               </span>
             </label>
 
-            <label className="flex items-start gap-3 rounded-xl border border-slate-200 p-3">
+            <label className="flex items-start gap-3 rounded-xl border border-slate-200 p-3 dark:border-[#242942]">
               <input
                 type="checkbox"
                 disabled={!canUpdate}

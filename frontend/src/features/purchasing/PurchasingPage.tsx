@@ -275,8 +275,8 @@ export function PurchasingPage() {
                       <span
                         className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                           pur.status === "recebido"
-                            ? "bg-emerald-50 text-emerald-700"
-                            : "bg-amber-50 text-amber-700"
+                            ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300"
+                            : "bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300"
                         }`}
                       >
                         {pur.status}
@@ -287,7 +287,7 @@ export function PurchasingPage() {
                         <button
                           type="button"
                           onClick={() => receivePurchase.mutate(pur.id)}
-                          className="inline-flex items-center gap-1 rounded-lg bg-[#E7EDFF] px-2.5 py-1 text-xs font-semibold text-[#5B5CE6]"
+                          className="inline-flex items-center gap-1 rounded-lg bg-[#ECECFF] px-2.5 py-1 text-xs font-semibold text-[#5B5CE6] dark:bg-[#5B5CE6]/20 dark:text-indigo-300"
                         >
                           <CheckCircle className="h-3.5 w-3.5" />
                           Receber

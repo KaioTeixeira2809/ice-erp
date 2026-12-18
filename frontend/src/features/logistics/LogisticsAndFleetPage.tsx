@@ -177,7 +177,7 @@ export function LogisticsAndFleetPage() {
                       <span className="text-xs font-semibold text-slate-700 dark:text-slate-100">
                         Pedido #{d.order_number} — {d.customer_name}
                       </span>
-                      <span className="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#5B5CE6]">
+                      <span className="rounded-full border border-[#E6E8F0] bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#5B5CE6] dark:border-[#242942] dark:bg-[#131626] dark:text-indigo-300">
                         {d.status}
                       </span>
                     </div>

@@ -315,12 +315,12 @@ export function CustomersPage() {
                         </p>
                       )}
                       {c.alert_flag === "inadimplente" && (
-                        <span className="rounded-full bg-rose-50 px-2 py-0.5 text-[10px] font-bold text-[#F43F5E]">
+                        <span className="rounded-full bg-rose-50 px-2 py-0.5 text-[10px] font-bold text-[#DC4F5D] dark:bg-rose-500/15 dark:text-rose-300">
                           Título Vencido
                         </span>
                       )}
                       {c.alert_flag === "risco_churn" && (
-                        <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-700">
+                        <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-700 dark:bg-amber-500/15 dark:text-amber-300">
                           Oportunidade Recompra
                         </span>
                       )}

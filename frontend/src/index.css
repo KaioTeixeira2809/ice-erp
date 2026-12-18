@@ -29,6 +29,10 @@
     overflow-x: hidden;
   }
 
+  .dark {
+    color-scheme: dark;
+  }
+
   .dark body {
     background-color: #0b0d17;
     color: #f1f5f9;
@@ -43,12 +47,17 @@
     font-size: 12px;
   }
 
-  .dark input,
+  .dark input:not([type="checkbox"]):not([type="radio"]),
   .dark select,
   .dark textarea {
     background-color: #131626;
     color: #f1f5f9;
     border-color: #242942;
+  }
+
+  .dark select option {
+    background-color: #131626;
+    color: #f1f5f9;
   }
 
   .dark input::placeholder,
