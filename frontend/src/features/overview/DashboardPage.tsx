@@ -1,9 +1,6 @@
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
-  AlertTriangle,
-  ArrowDownRight,
-  ArrowUpRight,
   Calendar as CalendarIcon,
   ChevronLeft,
   ChevronRight,
@@ -11,11 +8,8 @@ import {
   Download,
   Factory,
   Landmark,
-  Package,
   ShoppingBag,
   ShoppingCart,
-  TrendingUp,
-  Truck,
   Wallet,
   X,
   Zap,
@@ -252,38 +246,61 @@ function computePresetRange(preset: PeriodPreset): { start: string; end: string 
   }
 }
 
-function DeltaPill({
-  deltaPct,
-  invertGood = false,
-}: {
-  deltaPct: string | null;
-  invertGood?: boolean;
-}) {
-  if (deltaPct === null || deltaPct === undefined) {
-    return (
-      <span className="rounded-md bg-[#F7F8FC] px-1.5 py-0.5 text-[10px] font-medium text-[#98A2B3] dark:bg-slate-800">
-        Sem base anterior
-      </span>
-    );
-  }
-  const num = Number(deltaPct);
-  const isPositive = num >= 0;
-  const good = invertGood ? num <= 0 : num >= 0;
+type TrafficColor = "green" | "yellow" | "red" | "gray";
+
+interface TrafficStatus {
+  color: TrafficColor;
+  label: string;
+}
+
+const TRAFFIC_STYLES: Record<TrafficColor, { dot: string; ring: string }> = {
+  green: {
+    dot: "bg-[#16A36A]",
+    ring: "ring-4 ring-[#16A36A]/15",
+  },
+  yellow: {
+    dot: "bg-[#D99418]",
+    ring: "ring-4 ring-[#D99418]/15",
+  },
+  red: {
+    dot: "bg-[#DC4F5D]",
+    ring: "ring-4 ring-[#DC4F5D]/15",
+  },
+  gray: {
+    dot: "bg-[#98A2B3]",
+    ring: "ring-4 ring-[#98A2B3]/15",
+  },
+};
+
+function FarolDot({ status }: { status: TrafficStatus }) {
+  const st = TRAFFIC_STYLES[status.color];
   return (
     <span
-      className={`inline-flex items-center gap-0.5 rounded-md px-1.5 py-0.5 text-[10px] font-semibold ${
-        good
-          ? "bg-emerald-50 text-[#16A36A] dark:bg-emerald-500/15 dark:text-emerald-300"
-          : "bg-rose-50 text-[#DC4F5D] dark:bg-rose-500/15 dark:text-rose-300"
-      }`}
+      title={status.label}
+      aria-label={status.label}
+      className="inline-flex items-center gap-1.5"
     >
-      {isPositive ? (
-        <ArrowUpRight className="h-3 w-3" />
-      ) : (
-        <ArrowDownRight className="h-3 w-3" />
-      )}
-      {isPositive ? "+" : ""}
-      {num.toFixed(1)}%
+      <span className={`inline-block h-2.5 w-2.5 rounded-full ${st.dot} ${st.ring}`} />
+    </span>
+  );
+}
+
+function DeltaCaption({
+  deltaPct,
+  fallback,
+}: {
+  deltaPct: string | null;
+  fallback: string;
+}) {
+  if (deltaPct === null || deltaPct === undefined) {
+    return <span className="text-[10px] text-[#98A2B3]">{fallback}</span>;
+  }
+  const num = Number(deltaPct);
+  const sign = num >= 0 ? "+" : "";
+  return (
+    <span className="text-[10px] font-medium text-[#667085] dark:text-slate-400">
+      {sign}
+      {num.toFixed(1)}% vs anterior
     </span>
   );
 }
@@ -400,7 +417,127 @@ export function DashboardPage() {
 
   const activePresetLabel = PRESET_OPTIONS.find((p) => p.id === preset)?.label ?? "Período";
   const totalOwnStock = Number(dash.own_stock_5kg) + Number(dash.own_stock_10kg);
-  const netResultPositive = Number(dash.operating_result_est) >= 0;
+  const revNum = Number(dash.revenue_period);
+  const prevRevNum = Number(dash.prev_revenue);
+  const receivedNum = Number(dash.total_received);
+  const toReceiveNum = Number(dash.total_to_receive);
+  const overdueNum = Number(dash.total_overdue_receivable);
+  const opexNum = Number(dash.opex_period);
+  const opexDelta = dash.opex_delta_pct !== null ? Number(dash.opex_delta_pct) : null;
+  const totalCapexNum = Number(dash.total_capex);
+  const capexRecPct = Number(dash.capex_recovered_pct);
+  const netCashNum = Number(dash.operating_result_est);
+  const producedNum = Number(dash.produced_units_period);
+  const lossPctNum = Number(dash.losses_pct);
+  const lossLimitNum = dash.losses_limit_pct !== null ? Number(dash.losses_limit_pct) : 2.0;
+  const onTimePctNum = Number(dash.deliveries_on_time_pct);
+
+  const farolFaturamento: TrafficStatus =
+    prevRevNum > 0
+      ? Number(dash.revenue_delta_pct) >= 0
+        ? { color: "green", label: "Farol verde: faturamento acima ou igual ao período anterior" }
+        : Number(dash.revenue_delta_pct) >= -10
+          ? { color: "yellow", label: "Farol amarelo: leve recuo de até 10% frente ao período anterior" }
+          : { color: "red", label: "Farol vermelho: queda superior a 10% frente ao período anterior" }
+      : revNum > 0
+        ? { color: "green", label: "Farol verde: vendas registradas no período" }
+        : { color: "gray", label: "Farol cinza: sem vendas e sem base comparativa" };
+
+  const farolQtdVendas: TrafficStatus =
+    dash.prev_orders_count > 0
+      ? dash.orders_count >= dash.prev_orders_count
+        ? { color: "green", label: "Farol verde: volume de pedidos igual ou maior ao anterior" }
+        : dash.orders_count >= dash.prev_orders_count * 0.85
+          ? { color: "yellow", label: "Farol amarelo: leve redução na quantidade de pedidos" }
+          : { color: "red", label: "Farol vermelho: queda relevante na quantidade de pedidos" }
+      : dash.orders_count > 0
+        ? { color: "green", label: "Farol verde: pedidos ativos no período" }
+        : { color: "gray", label: "Farol cinza: sem base comparativa anterior" };
+
+  const expectedReceivableTotal = receivedNum + toReceiveNum;
+  const farolRecebido: TrafficStatus =
+    expectedReceivableTotal > 0
+      ? receivedNum / expectedReceivableTotal >= 0.7
+        ? { color: "green", label: "Farol verde: boa conversão de recebimentos em caixa" }
+        : receivedNum / expectedReceivableTotal >= 0.4
+          ? { color: "yellow", label: "Farol amarelo: parte expressiva ainda a receber" }
+          : { color: "red", label: "Farol vermelho: baixo percentual efetivamente recebido" }
+      : { color: "gray", label: "Farol cinza: sem movimentação a receber" };
+
+  const farolAReceber: TrafficStatus =
+    toReceiveNum === 0 && overdueNum === 0
+      ? { color: "green", label: "Farol verde: nenhum título vencido em aberto" }
+      : overdueNum === 0
+        ? { color: "green", label: "Farol verde: todos os títulos a receber estão em dia" }
+        : overdueNum <= toReceiveNum * 0.25
+          ? { color: "yellow", label: "Farol amarelo: atenção para títulos vencidos" }
+          : { color: "red", label: "Farol vermelho: inadimplência elevada" };
+
+  const farolOpex: TrafficStatus =
+    opexDelta !== null
+      ? opexDelta <= 5
+        ? { color: "green", label: "Farol verde: despesas operacionais sob controle" }
+        : opexDelta <= 20
+          ? { color: "yellow", label: "Farol amarelo: aumento moderado de OPEX" }
+          : { color: "red", label: "Farol vermelho: despesas cresceram acima de 20%" }
+      : opexNum > 0
+        ? { color: "gray", label: "Farol cinza: sem base anterior de OPEX para comparar" }
+        : { color: "green", label: "Farol verde: sem despesas lançadas no período" };
+
+  const farolCapex: TrafficStatus =
+    dash.capex_count_period > 0
+      ? { color: "green", label: "Farol verde: aportes CAPEX registrados no período" }
+      : { color: "gray", label: "Farol cinza: nenhum novo investimento CAPEX neste período" };
+
+  const farolInvestAcum: TrafficStatus =
+    totalCapexNum === 0
+      ? { color: "gray", label: "Farol cinza: nenhum investimento CAPEX cadastrado" }
+      : capexRecPct >= 50
+        ? { color: "green", label: "Farol verde: mais de 50% do investimento recuperado" }
+        : capexRecPct > 0
+          ? { color: "yellow", label: "Farol amarelo: investimento em recuperação gradual" }
+          : { color: "red", label: "Farol vermelho: retorno líquido ainda não iniciou recuperação" };
+
+  const farolResultado: TrafficStatus =
+    receivedNum === 0 && Number(dash.total_paid) === 0
+      ? { color: "gray", label: "Farol cinza: sem movimentação de caixa no período" }
+      : netCashNum > 0
+        ? { color: "green", label: "Farol verde: resultado de caixa positivo" }
+        : netCashNum === 0
+          ? { color: "yellow", label: "Farol amarelo: caixa empatado no período" }
+          : { color: "red", label: "Farol vermelho: saídas superaram as entradas no período" };
+
+  const farolProducao: TrafficStatus =
+    dash.machines_count === 0
+      ? { color: "gray", label: "Farol cinza: cadastre máquinas para acompanhar capacidade" }
+      : producedNum > 0
+        ? { color: "green", label: "Farol verde: produção ativa no período" }
+        : { color: "yellow", label: "Farol amarelo: máquinas cadastradas sem produção no período" };
+
+  const farolEstoque: TrafficStatus =
+    totalOwnStock > 20
+      ? { color: "green", label: "Farol verde: nível de estoque próprio adequado" }
+      : totalOwnStock > 0
+        ? { color: "yellow", label: "Farol amarelo: estoque próprio baixo, avaliar reposição" }
+        : { color: "red", label: "Farol vermelho: estoque próprio zerado" };
+
+  const farolPerdas: TrafficStatus =
+    producedNum === 0 && Number(dash.lost_units_period) === 0
+      ? { color: "gray", label: "Farol cinza: sem base produtiva no período" }
+      : lossPctNum <= lossLimitNum
+        ? { color: "green", label: `Farol verde: perdas dentro do limite (${lossLimitNum}%)` }
+        : lossPctNum <= lossLimitNum * 1.5
+          ? { color: "yellow", label: `Farol amarelo: perdas próximas ou pouco acima do limite (${lossLimitNum}%)` }
+          : { color: "red", label: `Farol vermelho: perdas acima do limite (${lossLimitNum}%)` };
+
+  const farolEntregas: TrafficStatus =
+    dash.deliveries_done === 0 && dash.deliveries_pending === 0
+      ? { color: "gray", label: "Farol cinza: nenhuma entrega programada no período" }
+      : onTimePctNum >= 95
+        ? { color: "green", label: "Farol verde: pontualidade excelente (>= 95%)" }
+        : onTimePctNum >= 85
+          ? { color: "yellow", label: "Farol amarelo: atenção para atrasos (85% a 94,9%)" }
+          : { color: "red", label: "Farol vermelho: pontualidade abaixo de 85%" };
 
   return (
     <div className="space-y-4">
@@ -571,7 +708,7 @@ export function DashboardPage() {
         </div>
       </div>
 
-      {/* Hierarquia de Indicadores: Comercial, Financeiro (CAPEX/OPEX) e Operacional */}
+      {/* Hierarquia de Indicadores com Faróis Discretos (bolinhas) */}
       <div className="space-y-3">
         {/* Comercial */}
         <div>
@@ -579,7 +716,9 @@ export function DashboardPage() {
             <span className="text-[10px] font-bold uppercase tracking-wider text-[#667085] dark:text-slate-400">
               Comercial • {activePresetLabel}
             </span>
-            <span className="text-[10px] text-[#98A2B3]">Clique em um cartão para detalhar</span>
+            <span className="text-[10px] text-[#98A2B3]">
+              Farol de desempenho por indicador • clique para detalhar
+            </span>
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <button
@@ -589,14 +728,15 @@ export function DashboardPage() {
             >
               <div className="flex items-center justify-between text-[11px] text-[#667085]">
                 <span>Faturamento</span>
-                <DeltaPill deltaPct={dash.revenue_delta_pct} />
+                <FarolDot status={farolFaturamento} />
               </div>
               <p className="mt-1.5 text-xl font-bold text-[#17182B] dark:text-white">
                 {formatBRL(dash.revenue_period)}
               </p>
-              <p className="mt-1 text-[10px] text-[#667085] dark:text-slate-400">
-                Anterior: {formatBRL(dash.prev_revenue)} • {formatNumber(dash.bags_sold, 0)} sacos
-              </p>
+              <div className="mt-1 flex items-center justify-between gap-2 text-[10px] text-[#667085] dark:text-slate-400">
+                <span>{formatNumber(dash.bags_sold, 0)} sacos</span>
+                <DeltaCaption deltaPct={dash.revenue_delta_pct} fallback="Sem base anterior" />
+              </div>
             </button>
 
             <button
@@ -606,9 +746,7 @@ export function DashboardPage() {
             >
               <div className="flex items-center justify-between text-[11px] text-[#667085]">
                 <span>Quantidade de vendas</span>
-                <span className="rounded-md bg-[#ECECFF] px-1.5 py-0.5 text-[10px] font-semibold text-[#5B5CE6] dark:bg-[#5B5CE6]/20 dark:text-indigo-300">
-                  {activePresetLabel}
-                </span>
+                <FarolDot status={farolQtdVendas} />
               </div>
               <p className="mt-1.5 text-xl font-bold text-[#17182B] dark:text-white">
                 {dash.orders_count} pedido(s)
@@ -625,11 +763,9 @@ export function DashboardPage() {
             >
               <div className="flex items-center justify-between text-[11px] text-[#667085]">
                 <span>Valor recebido (caixa)</span>
-                <span className="rounded-md bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-[#16A36A] dark:bg-emerald-500/15 dark:text-emerald-300">
-                  Efetivado
-                </span>
+                <FarolDot status={farolRecebido} />
               </div>
-              <p className="mt-1.5 text-xl font-bold text-[#16A36A]">
+              <p className="mt-1.5 text-xl font-bold text-[#17182B] dark:text-white">
                 {formatBRL(dash.total_received)}
               </p>
               <p className="mt-1 text-[10px] text-[#667085] dark:text-slate-400">
@@ -644,17 +780,13 @@ export function DashboardPage() {
             >
               <div className="flex items-center justify-between text-[11px] text-[#667085]">
                 <span>Valores a receber</span>
-                {Number(dash.total_overdue_receivable) > 0 && (
-                  <span className="rounded-md bg-rose-50 px-1.5 py-0.5 text-[10px] font-semibold text-[#DC4F5D] dark:bg-rose-500/15 dark:text-rose-300">
-                    Vencido
-                  </span>
-                )}
+                <FarolDot status={farolAReceber} />
               </div>
               <p className="mt-1.5 text-xl font-bold text-[#17182B] dark:text-white">
                 {formatBRL(dash.total_to_receive)}
               </p>
-              <p className="mt-1 text-[10px] text-[#DC4F5D]">
-                Em atraso: {formatBRL(dash.total_overdue_receivable)}
+              <p className="mt-1 text-[10px] text-[#667085] dark:text-slate-400">
+                Vencido em atraso: {formatBRL(dash.total_overdue_receivable)}
               </p>
             </button>
           </div>
@@ -681,14 +813,15 @@ export function DashboardPage() {
             >
               <div className="flex items-center justify-between text-[11px] text-[#667085]">
                 <span>OPEX do período</span>
-                <DeltaPill deltaPct={dash.opex_delta_pct} invertGood />
+                <FarolDot status={farolOpex} />
               </div>
               <p className="mt-1.5 text-xl font-bold text-[#17182B] dark:text-white">
                 {formatBRL(dash.opex_period)}
               </p>
-              <p className="mt-1 text-[10px] text-[#667085] dark:text-slate-400">
-                Pago: {formatBRL(dash.total_paid)} • Anterior: {formatBRL(dash.prev_opex)}
-              </p>
+              <div className="mt-1 flex items-center justify-between gap-2 text-[10px] text-[#667085] dark:text-slate-400">
+                <span>Pago: {formatBRL(dash.total_paid)}</span>
+                <DeltaCaption deltaPct={dash.opex_delta_pct} fallback="Sem base" />
+              </div>
             </button>
 
             <button
@@ -698,14 +831,13 @@ export function DashboardPage() {
             >
               <div className="flex items-center justify-between text-[11px] text-[#667085]">
                 <span>CAPEX no período</span>
-                <DeltaPill deltaPct={dash.capex_delta_pct} />
+                <FarolDot status={farolCapex} />
               </div>
-              <p className="mt-1.5 text-xl font-bold text-[#5B5CE6] dark:text-indigo-300">
+              <p className="mt-1.5 text-xl font-bold text-[#17182B] dark:text-white">
                 {formatBRL(dash.capex_period)}
               </p>
               <p className="mt-1 text-[10px] text-[#667085] dark:text-slate-400">
-                {dash.capex_count_period} investimento(s) no período • Anterior:{" "}
-                {formatBRL(dash.prev_capex)}
+                {dash.capex_count_period} aporte(s) • Anterior: {formatBRL(dash.prev_capex)}
               </p>
             </button>
 
@@ -715,13 +847,16 @@ export function DashboardPage() {
               className="rounded-xl border border-[#E6E8F0] bg-white p-3.5 text-left transition hover:border-[#5B5CE6] dark:border-[#242942] dark:bg-[#131626]"
             >
               <div className="flex items-center justify-between text-[11px] text-[#667085]">
-                <span>Investimento acumulado</span>
-                <Landmark className="h-3.5 w-3.5 text-[#5B5CE6]" />
+                <span className="inline-flex items-center gap-1">
+                  <Landmark className="h-3 w-3 text-[#667085]" />
+                  Investimento acumulado
+                </span>
+                <FarolDot status={farolInvestAcum} />
               </div>
               <p className="mt-1.5 text-xl font-bold text-[#17182B] dark:text-white">
                 {formatBRL(dash.total_capex)}
               </p>
-              <p className="mt-1 text-[10px] text-[#16A36A]">
+              <p className="mt-1 text-[10px] text-[#667085] dark:text-slate-400">
                 {formatNumber(dash.capex_recovered_pct, 1)}% recuperado ({dash.capex_count_total}{" "}
                 registros)
               </p>
@@ -737,13 +872,9 @@ export function DashboardPage() {
                   Resultado caixa{" "}
                   <FieldHint text="Recebimentos efetivados menos pagamentos efetivados no período." />
                 </span>
-                <TrendingUp className="h-3.5 w-3.5 text-[#667085]" />
+                <FarolDot status={farolResultado} />
               </div>
-              <p
-                className={`mt-1.5 text-xl font-bold ${
-                  netResultPositive ? "text-[#16A36A]" : "text-[#DC4F5D]"
-                }`}
-              >
+              <p className="mt-1.5 text-xl font-bold text-[#17182B] dark:text-white">
                 {formatBRL(dash.operating_result_est)}
               </p>
               <p className="mt-1 text-[10px] text-[#667085] dark:text-slate-400">
@@ -768,14 +899,14 @@ export function DashboardPage() {
             >
               <div className="flex items-center justify-between text-[11px] text-[#667085]">
                 <span>Produção realizada</span>
-                <Factory className="h-3.5 w-3.5 text-[#5B5CE6]" />
+                <FarolDot status={farolProducao} />
               </div>
               <p className="mt-1.5 text-lg font-bold text-[#17182B] dark:text-white">
                 {formatNumber(dash.produced_units_period, 0)} un
               </p>
               <p className="mt-1 text-[10px] text-[#667085] dark:text-slate-400">
-                {dash.machines_count} máquina(s) • Cap. {formatNumber(dash.installed_daily_capacity_kg, 0)}{" "}
-                kg/dia
+                {dash.machines_count} máquina(s) • Cap.{" "}
+                {formatNumber(dash.installed_daily_capacity_kg, 0)} kg/dia
               </p>
             </button>
 
@@ -786,14 +917,15 @@ export function DashboardPage() {
             >
               <div className="flex items-center justify-between text-[11px] text-[#667085]">
                 <span>Estoque disponível</span>
-                <Package className="h-3.5 w-3.5 text-[#16A36A]" />
+                <FarolDot status={farolEstoque} />
               </div>
               <p className="mt-1.5 text-lg font-bold text-[#17182B] dark:text-white">
                 {formatNumber(totalOwnStock, 0)} sacos próprios
               </p>
               <p className="mt-1 text-[10px] text-[#667085] dark:text-slate-400">
-                5kg: {formatNumber(dash.own_stock_5kg, 0)} | 10kg: {formatNumber(dash.own_stock_10kg, 0)} |
-                Revenda: {formatNumber(dash.third_party_stock_total, 0)}
+                5kg: {formatNumber(dash.own_stock_5kg, 0)} | 10kg:{" "}
+                {formatNumber(dash.own_stock_10kg, 0)} | Revenda:{" "}
+                {formatNumber(dash.third_party_stock_total, 0)}
               </p>
             </button>
 
@@ -804,9 +936,9 @@ export function DashboardPage() {
             >
               <div className="flex items-center justify-between text-[11px] text-[#667085]">
                 <span>Perdas registradas</span>
-                <AlertTriangle className="h-3.5 w-3.5 text-[#D99418]" />
+                <FarolDot status={farolPerdas} />
               </div>
-              <p className="mt-1.5 text-lg font-bold text-[#D99418]">
+              <p className="mt-1.5 text-lg font-bold text-[#17182B] dark:text-white">
                 {formatNumber(dash.lost_units_period, 1)} un ({formatNumber(dash.losses_pct, 2)}%)
               </p>
               <p className="mt-1 text-[10px] text-[#667085] dark:text-slate-400">
@@ -821,25 +953,25 @@ export function DashboardPage() {
             >
               <div className="flex items-center justify-between text-[11px] text-[#667085]">
                 <span>Entregas realizadas</span>
-                <Truck className="h-3.5 w-3.5 text-[#5B5CE6]" />
+                <FarolDot status={farolEntregas} />
               </div>
               <p className="mt-1.5 text-lg font-bold text-[#17182B] dark:text-white">
                 {dash.deliveries_done} concluída(s)
               </p>
               <p className="mt-1 text-[10px] text-[#667085] dark:text-slate-400">
-                {dash.deliveries_pending} pendente(s) • {formatNumber(dash.deliveries_on_time_pct, 1)}% no
-                prazo
+                {dash.deliveries_pending} pendente(s) • {formatNumber(dash.deliveries_on_time_pct, 1)}
+                % no prazo
               </p>
             </button>
           </div>
         </div>
       </div>
 
-      {/* Gráficos de Decisão + Calendário Interativo */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-        {/* Coluna Esquerda (8 cols): Gráfico Vendas vs Meta + Gráfico Despesas + Fluxo */}
-        <div className="space-y-4 lg:col-span-8">
-          <div className="rounded-2xl border border-[#E6E8F0] bg-white p-4 dark:border-[#242942] dark:bg-[#131626]">
+      {/* Linha 1 de Gráficos + Calendário Interativo (sem espaços vazios) */}
+      <div className="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-12">
+        {/* Evolução de Vendas x Meta (8 colunas) */}
+        <div className="flex flex-col justify-between rounded-2xl border border-[#E6E8F0] bg-white p-4 dark:border-[#242942] dark:bg-[#131626] lg:col-span-8">
+          <div>
             <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 className="text-xs font-semibold text-[#17182B] dark:text-white">
@@ -869,85 +1001,10 @@ export function DashboardPage() {
               onSelectDate={(iso) => setSelectedDayIso(iso)}
             />
           </div>
-
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <div className="rounded-2xl border border-[#E6E8F0] bg-white p-4 dark:border-[#242942] dark:bg-[#131626]">
-              <div className="mb-2 flex items-center justify-between">
-                <h3 className="text-xs font-semibold text-[#17182B] dark:text-white">
-                  Despesas: Realizadas x Estimadas
-                </h3>
-                <button
-                  type="button"
-                  onClick={() => setDrillMetric({ key: "opex", title: "Despesas OPEX" })}
-                  className="text-[10px] font-medium text-[#5B5CE6] hover:underline"
-                >
-                  Detalhes
-                </button>
-              </div>
-              <ExpensesComparisonChart
-                data={dash.expenses_series.map((e) => ({
-                  label: e.label,
-                  realized_paid: Number(e.realized_paid),
-                  committed: Number(e.committed),
-                  estimated: Number(e.estimated),
-                }))}
-                estimateNote={dash.opex_estimate_note}
-                onBarClick={() => setDrillMetric({ key: "opex", title: "Despesas OPEX" })}
-              />
-            </div>
-
-            <div className="rounded-2xl border border-[#E6E8F0] bg-white p-4 dark:border-[#242942] dark:bg-[#131626]">
-              <div className="mb-2 flex items-center justify-between">
-                <h3 className="text-xs font-semibold text-[#17182B] dark:text-white">
-                  Perdas Operacionais & Origens
-                </h3>
-                <button
-                  type="button"
-                  onClick={() => setDrillMetric({ key: "losses", title: "Perdas e ocorrências" })}
-                  className="text-[10px] font-medium text-[#5B5CE6] hover:underline"
-                >
-                  Detalhes
-                </button>
-              </div>
-              <LossesTrendChart
-                series={dash.losses_series.map((l) => ({
-                  label: l.label,
-                  lost_qty: Number(l.lost_qty),
-                  lost_cost: Number(l.lost_cost),
-                }))}
-                bySector={dash.losses_by_sector.map((s) => ({
-                  label: s.label,
-                  value: Number(s.value),
-                }))}
-                lossPct={Number(dash.losses_pct)}
-                limitPct={dash.losses_limit_pct !== null ? Number(dash.losses_limit_pct) : null}
-                onClickDetail={() =>
-                  setDrillMetric({ key: "losses", title: "Perdas e ocorrências" })
-                }
-              />
-            </div>
-          </div>
-
-          <div className="rounded-2xl border border-[#E6E8F0] bg-white p-4 dark:border-[#242942] dark:bg-[#131626]">
-            <div className="mb-2 flex items-center justify-between">
-              <h3 className="text-xs font-semibold text-[#17182B] dark:text-white">
-                Fluxo de Caixa Realizado (Entradas x Saídas)
-              </h3>
-              <span className="text-[10px] text-[#667085]">Últimos dias</span>
-            </div>
-            <ProcfyDivergingChart
-              data={dash.weekly_series.map((d) => ({
-                label: d.label,
-                inflow: Number(d.inflows),
-                outflow: Number(d.outflows),
-              }))}
-            />
-          </div>
         </div>
 
-        {/* Coluna Direita (4 cols): Calendário Interativo + Resumo do Dia */}
-        <div className="space-y-4 lg:col-span-4">
-          <div className="rounded-2xl border border-[#E6E8F0] bg-white p-4 dark:border-[#242942] dark:bg-[#131626]">
+        {/* Calendário Interativo + Resumo do Dia (4 colunas) */}
+        <div className="flex flex-col justify-between rounded-2xl border border-[#E6E8F0] bg-white p-4 dark:border-[#242942] dark:bg-[#131626] lg:col-span-4">
             <div className="mb-3 flex items-center justify-between">
               <div className="flex items-center gap-1.5">
                 <CalendarIcon className="h-3.5 w-3.5 text-[#5B5CE6]" />
@@ -1114,6 +1171,91 @@ export function DashboardPage() {
                 </div>
               )}
             </div>
+        </div>
+      </div>
+
+      {/* Linha 2 de Gráficos: 3 colunas equilibradas (Despesas | Perdas | Fluxo de Caixa) */}
+      <div className="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-3">
+        <div className="flex flex-col justify-between rounded-2xl border border-[#E6E8F0] bg-white p-4 dark:border-[#242942] dark:bg-[#131626]">
+          <div>
+            <div className="mb-2 flex items-center justify-between">
+              <h3 className="text-xs font-semibold text-[#17182B] dark:text-white">
+                Despesas: Realizadas x Estimadas
+              </h3>
+              <button
+                type="button"
+                onClick={() => setDrillMetric({ key: "opex", title: "Despesas OPEX" })}
+                className="text-[10px] font-medium text-[#5B5CE6] hover:underline"
+              >
+                Detalhes
+              </button>
+            </div>
+            <ExpensesComparisonChart
+              data={dash.expenses_series.map((e) => ({
+                label: e.label,
+                realized_paid: Number(e.realized_paid),
+                committed: Number(e.committed),
+                estimated: Number(e.estimated),
+              }))}
+              estimateNote={dash.opex_estimate_note}
+              onBarClick={() => setDrillMetric({ key: "opex", title: "Despesas OPEX" })}
+            />
+          </div>
+        </div>
+
+        <div className="flex flex-col justify-between rounded-2xl border border-[#E6E8F0] bg-white p-4 dark:border-[#242942] dark:bg-[#131626]">
+          <div>
+            <div className="mb-2 flex items-center justify-between">
+              <h3 className="text-xs font-semibold text-[#17182B] dark:text-white">
+                Perdas Operacionais & Origens
+              </h3>
+              <button
+                type="button"
+                onClick={() => setDrillMetric({ key: "losses", title: "Perdas e ocorrências" })}
+                className="text-[10px] font-medium text-[#5B5CE6] hover:underline"
+              >
+                Detalhes
+              </button>
+            </div>
+            <LossesTrendChart
+              series={dash.losses_series.map((l) => ({
+                label: l.label,
+                lost_qty: Number(l.lost_qty),
+                lost_cost: Number(l.lost_cost),
+              }))}
+              bySector={dash.losses_by_sector.map((s) => ({
+                label: s.label,
+                value: Number(s.value),
+              }))}
+              lossPct={Number(dash.losses_pct)}
+              limitPct={dash.losses_limit_pct !== null ? Number(dash.losses_limit_pct) : null}
+              onClickDetail={() =>
+                setDrillMetric({ key: "losses", title: "Perdas e ocorrências" })
+              }
+            />
+          </div>
+        </div>
+
+        <div className="flex flex-col justify-between rounded-2xl border border-[#E6E8F0] bg-white p-4 dark:border-[#242942] dark:bg-[#131626]">
+          <div>
+            <div className="mb-2 flex items-center justify-between">
+              <h3 className="text-xs font-semibold text-[#17182B] dark:text-white">
+                Fluxo de Caixa Realizado
+              </h3>
+              <Link
+                to="/financeiro"
+                className="text-[10px] font-medium text-[#5B5CE6] hover:underline"
+              >
+                Ver contas →
+              </Link>
+            </div>
+            <ProcfyDivergingChart
+              data={dash.weekly_series.map((d) => ({
+                label: d.label,
+                inflow: Number(d.inflows),
+                outflow: Number(d.outflows),
+              }))}
+            />
           </div>
         </div>
       </div>
