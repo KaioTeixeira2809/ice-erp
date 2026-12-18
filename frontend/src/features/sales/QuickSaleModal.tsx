@@ -222,12 +222,21 @@ export function QuickSaleModal() {
       setErrorMsg(null);
       setCreatedOrder(created);
       void qc.invalidateQueries({ queryKey: ["orders"] });
+      void qc.invalidateQueries({ queryKey: ["recent-orders-dash"] });
       void qc.invalidateQueries({ queryKey: ["dashboard-overview"] });
       void qc.invalidateQueries({ queryKey: ["calendar-month"] });
       void qc.invalidateQueries({ queryKey: ["day-summary"] });
       void qc.invalidateQueries({ queryKey: ["crm-customers"] });
       void qc.invalidateQueries({ queryKey: ["finance-receivables"] });
-      void qc.invalidateQueries({ queryKey: ["finance-cashflow"] });
+      void qc.invalidateQueries({ queryKey: ["cashflow-summary"] });
+      void qc.invalidateQueries({ queryKey: ["finance-accounts"] });
+      void qc.invalidateQueries({ queryKey: ["deliveries"] });
+      void qc.invalidateQueries({ queryKey: ["routes-grouped"] });
+      void qc.invalidateQueries({ queryKey: ["inventory-balances"] });
+      void qc.invalidateQueries({ queryKey: ["inventory-movements"] });
+      void qc.invalidateQueries({ queryKey: ["goals-panel"] });
+      void qc.invalidateQueries({ queryKey: ["intelligence-insights"] });
+      void qc.invalidateQueries({ queryKey: ["notifications-unread"] });
     },
     onError: (err) => {
       setErrorMsg(err instanceof Error ? err.message : "Erro ao registrar venda rápida.");

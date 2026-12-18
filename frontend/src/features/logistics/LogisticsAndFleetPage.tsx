@@ -83,15 +83,32 @@ export function LogisticsAndFleetPage() {
 
   const updateDelivery = useMutation({
     mutationFn: ({ id, status }: { id: string; status: string }) =>
-      apiRequest(`/logistics/deliveries/${id}`, {
+      apiRequest<Delivery>(`/logistics/deliveries/${id}`, {
         method: "PATCH",
         body: JSON.stringify({ status }),
       }),
+    onMutate: async ({ id, status }) => {
+      await qc.cancelQueries({ queryKey: ["deliveries"] });
+      const prev = qc.getQueryData<Delivery[]>(["deliveries"]);
+      qc.setQueryData<Delivery[]>(["deliveries"], (old) =>
+        old ? old.map((d) => (d.id === id ? { ...d, status } : d)) : old,
+      );
+      return { prev };
+    },
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: ["deliveries"] });
       void qc.invalidateQueries({ queryKey: ["routes-grouped"] });
       void qc.invalidateQueries({ queryKey: ["orders"] });
+      void qc.invalidateQueries({ queryKey: ["recent-orders-dash"] });
       void qc.invalidateQueries({ queryKey: ["dashboard-overview"] });
+      void qc.invalidateQueries({ queryKey: ["inventory-balances"] });
+      void qc.invalidateQueries({ queryKey: ["inventory-movements"] });
+      void qc.invalidateQueries({ queryKey: ["goals-panel"] });
+      void qc.invalidateQueries({ queryKey: ["calendar-month"] });
+      void qc.invalidateQueries({ queryKey: ["day-summary"] });
+    },
+    onError: (_err, _vars, ctx) => {
+      if (ctx?.prev) qc.setQueryData(["deliveries"], ctx.prev);
     },
   });
 

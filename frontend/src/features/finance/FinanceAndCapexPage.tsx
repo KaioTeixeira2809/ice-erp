@@ -160,6 +160,13 @@ export function FinanceAndCapexPage() {
       void qc.invalidateQueries({ queryKey: ["finance-accounts"] });
       void qc.invalidateQueries({ queryKey: ["cashflow-summary"] });
       void qc.invalidateQueries({ queryKey: ["dashboard-overview"] });
+      void qc.invalidateQueries({ queryKey: ["orders"] });
+      void qc.invalidateQueries({ queryKey: ["recent-orders-dash"] });
+      void qc.invalidateQueries({ queryKey: ["crm-customers"] });
+      void qc.invalidateQueries({ queryKey: ["strategic-summary"] });
+      void qc.invalidateQueries({ queryKey: ["goals-panel"] });
+      void qc.invalidateQueries({ queryKey: ["calendar-month"] });
+      void qc.invalidateQueries({ queryKey: ["day-summary"] });
     },
   });
 
@@ -174,6 +181,11 @@ export function FinanceAndCapexPage() {
       void qc.invalidateQueries({ queryKey: ["finance-accounts"] });
       void qc.invalidateQueries({ queryKey: ["cashflow-summary"] });
       void qc.invalidateQueries({ queryKey: ["dashboard-overview"] });
+      void qc.invalidateQueries({ queryKey: ["strategic-summary"] });
+      void qc.invalidateQueries({ queryKey: ["goals-panel"] });
+      void qc.invalidateQueries({ queryKey: ["calendar-month"] });
+      void qc.invalidateQueries({ queryKey: ["day-summary"] });
+      void qc.invalidateQueries({ queryKey: ["profitability"] });
     },
   });
 
@@ -195,6 +207,10 @@ export function FinanceAndCapexPage() {
       setPayAmount("");
       void qc.invalidateQueries({ queryKey: ["finance-payables"] });
       void qc.invalidateQueries({ queryKey: ["cashflow-summary"] });
+      void qc.invalidateQueries({ queryKey: ["dashboard-overview"] });
+      void qc.invalidateQueries({ queryKey: ["strategic-summary"] });
+      void qc.invalidateQueries({ queryKey: ["calendar-month"] });
+      void qc.invalidateQueries({ queryKey: ["day-summary"] });
     },
   });
 
@@ -208,6 +224,8 @@ export function FinanceAndCapexPage() {
       setCapDesc("");
       void qc.invalidateQueries({ queryKey: ["strategic-summary"] });
       void qc.invalidateQueries({ queryKey: ["dashboard-overview"] });
+      void qc.invalidateQueries({ queryKey: ["calendar-month"] });
+      void qc.invalidateQueries({ queryKey: ["day-summary"] });
     },
   });
 

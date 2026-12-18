@@ -280,7 +280,21 @@ export function SalesPage() {
       setErrorMsg(null);
       setFeedback(`Pedido #${created.order_number} registrado (${formatBRL(created.total_amount)}).`);
       void qc.invalidateQueries({ queryKey: ["orders"] });
+      void qc.invalidateQueries({ queryKey: ["recent-orders-dash"] });
       void qc.invalidateQueries({ queryKey: ["dashboard-overview"] });
+      void qc.invalidateQueries({ queryKey: ["calendar-month"] });
+      void qc.invalidateQueries({ queryKey: ["day-summary"] });
+      void qc.invalidateQueries({ queryKey: ["deliveries"] });
+      void qc.invalidateQueries({ queryKey: ["routes-grouped"] });
+      void qc.invalidateQueries({ queryKey: ["inventory-balances"] });
+      void qc.invalidateQueries({ queryKey: ["inventory-movements"] });
+      void qc.invalidateQueries({ queryKey: ["crm-customers"] });
+      void qc.invalidateQueries({ queryKey: ["finance-receivables"] });
+      void qc.invalidateQueries({ queryKey: ["cashflow-summary"] });
+      void qc.invalidateQueries({ queryKey: ["finance-accounts"] });
+      void qc.invalidateQueries({ queryKey: ["goals-panel"] });
+      void qc.invalidateQueries({ queryKey: ["intelligence-insights"] });
+      void qc.invalidateQueries({ queryKey: ["notifications-unread"] });
     },
     onError: (err) => {
       setErrorMsg(err instanceof Error ? err.message : "Erro ao registrar venda.");
@@ -293,16 +307,42 @@ export function SalesPage() {
         method: "PATCH",
         body: JSON.stringify({ status }),
       }),
+    onMutate: async ({ id, status }) => {
+      await qc.cancelQueries({ queryKey: ["orders"] });
+      const previousLists = qc.getQueriesData<Order[]>({ queryKey: ["orders"] });
+      qc.setQueriesData<Order[]>({ queryKey: ["orders"] }, (old) =>
+        old ? old.map((o) => (o.id === id ? { ...o, status } : o)) : old,
+      );
+      if (detailOrder && detailOrder.id === id) {
+        setDetailOrder({ ...detailOrder, status });
+      }
+      return { previousLists };
+    },
     onSuccess: (updated) => {
       setErrorMsg(null);
+      qc.setQueriesData<Order[]>({ queryKey: ["orders"] }, (old) =>
+        old ? old.map((o) => (o.id === updated.id ? updated : o)) : old,
+      );
       if (detailOrder && detailOrder.id === updated.id) {
         setDetailOrder(updated);
       }
-      void qc.invalidateQueries({ queryKey: ["orders"] });
       void qc.invalidateQueries({ queryKey: ["order-history", updated.id] });
+      void qc.invalidateQueries({ queryKey: ["recent-orders-dash"] });
       void qc.invalidateQueries({ queryKey: ["dashboard-overview"] });
+      void qc.invalidateQueries({ queryKey: ["deliveries"] });
+      void qc.invalidateQueries({ queryKey: ["routes-grouped"] });
+      void qc.invalidateQueries({ queryKey: ["inventory-balances"] });
+      void qc.invalidateQueries({ queryKey: ["inventory-movements"] });
+      void qc.invalidateQueries({ queryKey: ["goals-panel"] });
+      void qc.invalidateQueries({ queryKey: ["calendar-month"] });
+      void qc.invalidateQueries({ queryKey: ["day-summary"] });
     },
-    onError: (err) => {
+    onError: (err, _vars, ctx) => {
+      if (ctx?.previousLists) {
+        ctx.previousLists.forEach(([key, data]) => {
+          qc.setQueryData(key, data);
+        });
+      }
       setErrorMsg(err instanceof Error ? err.message : "Não foi possível alterar o status.");
     },
   });
@@ -315,12 +355,26 @@ export function SalesPage() {
       }),
     onSuccess: (updated) => {
       setErrorMsg(null);
+      qc.setQueriesData<Order[]>({ queryKey: ["orders"] }, (old) =>
+        old ? old.map((o) => (o.id === updated.id ? updated : o)) : old,
+      );
       if (detailOrder && detailOrder.id === updated.id) {
         setDetailOrder(updated);
       }
       void qc.invalidateQueries({ queryKey: ["orders"] });
+      void qc.invalidateQueries({ queryKey: ["recent-orders-dash"] });
       void qc.invalidateQueries({ queryKey: ["order-history", updated.id] });
       void qc.invalidateQueries({ queryKey: ["dashboard-overview"] });
+      void qc.invalidateQueries({ queryKey: ["deliveries"] });
+      void qc.invalidateQueries({ queryKey: ["routes-grouped"] });
+      void qc.invalidateQueries({ queryKey: ["inventory-balances"] });
+      void qc.invalidateQueries({ queryKey: ["inventory-movements"] });
+      void qc.invalidateQueries({ queryKey: ["finance-receivables"] });
+      void qc.invalidateQueries({ queryKey: ["cashflow-summary"] });
+      void qc.invalidateQueries({ queryKey: ["crm-customers"] });
+      void qc.invalidateQueries({ queryKey: ["goals-panel"] });
+      void qc.invalidateQueries({ queryKey: ["calendar-month"] });
+      void qc.invalidateQueries({ queryKey: ["day-summary"] });
     },
     onError: (err) => {
       setErrorMsg(err instanceof Error ? err.message : "Não foi possível cancelar o pedido.");

@@ -276,11 +276,8 @@ def get_dashboard_overview(
     )
     to_pay = sum((p.original_amount - p.paid_amount for p in open_pays), Decimal("0.00"))
 
-    batches = [
-        b
-        for b in db.scalars(select(ProductionBatch)).all()
-        if p_start <= b.finished_at.date() <= p_end
-    ]
+    all_batches = list(db.scalars(select(ProductionBatch)).all())
+    batches = [b for b in all_batches if p_start <= b.finished_at.date() <= p_end]
     prod_units = sum((b.approved_quantity for b in batches), Decimal("0.000"))
     lost_units = sum((b.lost_quantity for b in batches), Decimal("0.000"))
 
@@ -394,7 +391,6 @@ def get_dashboard_overview(
         opex_est_note = "Baseado nas despesas lançadas e liquidadas no período."
 
     # Perdas (lotes + ocorrências) e detalhamento por setor
-    all_batches = list(db.scalars(select(ProductionBatch)).all())
     prev_batches = [b for b in all_batches if prev_start <= b.finished_at.date() <= prev_end]
     prev_lost_units = sum((b.lost_quantity for b in prev_batches), Decimal("0.000"))
 

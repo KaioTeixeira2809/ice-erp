@@ -651,8 +651,69 @@ def update_order_status(
 
     old_status = order.status
     order.status = payload.status
+    now = datetime.now(UTC)
+
+    if payload.status == "confirmado" and order.stock_state == "none":
+        settings = db.scalar(select(CompanySettings))
+        deduction_trigger = settings.stock_deduction_trigger if settings else "on_dispatch"
+        if deduction_trigger == "on_confirmation" or order.delivery_mode == "pickup":
+            _deduct_order_stock(db, order=order, actor=actor, allow_negative_override=True)
+        elif settings is None or settings.auto_reserve_on_confirmation:
+            for item in order.items:
+                prod = db.scalar(select(Product).where(Product.id == item.product_id))
+                if prod:
+                    reserve_stock(
+                        db,
+                        product=prod,
+                        origin_type=item.origin_type,
+                        quantity=item.quantity,
+                        actor=actor,
+                        allow_negative_override=True,
+                    )
+            order.stock_state = "reserved"
+
     if payload.status in ("saiu_entrega", "entregue") and order.stock_state != "deducted":
         _deduct_order_stock(db, order=order, actor=actor, allow_negative_override=True)
+
+    delivery = db.scalar(select(Delivery).where(Delivery.order_id == order.id))
+    if order.delivery_mode == "delivery":
+        if delivery is None:
+            delivery = Delivery(
+                order_id=order.id,
+                address=order.delivery_address,
+                region=order.customer.neighborhood if order.customer else None,
+                scheduled_at=order.expected_delivery_at,
+                status="pendente",
+            )
+            db.add(delivery)
+        if payload.status in ("recebido", "aguardando_confirmacao", "confirmado"):
+            delivery.status = "pendente"
+        elif payload.status == "em_preparacao":
+            delivery.status = "em_preparacao"
+            delivery.prep_started_at = delivery.prep_started_at or now
+        elif payload.status == "pronto":
+            delivery.status = "pronto"
+            delivery.prep_started_at = delivery.prep_started_at or now
+        elif payload.status == "saiu_entrega":
+            delivery.status = "saiu_entrega"
+            delivery.prep_started_at = delivery.prep_started_at or delivery.created_at or now
+            delivery.dispatched_at = delivery.dispatched_at or now
+        elif payload.status == "entregue":
+            delivery.status = "entregue"
+            delivery.prep_started_at = delivery.prep_started_at or delivery.created_at or now
+            delivery.dispatched_at = delivery.dispatched_at or now
+            delivery.delivered_at = delivery.delivered_at or now
+            if delivery.scheduled_at:
+                sched = (
+                    delivery.scheduled_at
+                    if delivery.scheduled_at.tzinfo
+                    else delivery.scheduled_at.replace(tzinfo=UTC)
+                )
+                delivery.is_on_time = delivery.delivered_at <= sched
+            else:
+                delivery.is_on_time = True
+        elif payload.status == "reprogramado":
+            delivery.status = "reprogramado"
 
     record_audit_log(
         db,
@@ -665,8 +726,7 @@ def update_order_status(
         ip_address=get_client_ip(request),
     )
     db.commit()
-    db.refresh(order)
-    return _serialize_order(order, db=db)
+    return _serialize_order(order, delivery=delivery, db=db)
 
 
 @sales_router.post("/orders/{order_id}/cancel", response_model=OrderOut)

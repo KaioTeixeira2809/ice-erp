@@ -93,6 +93,13 @@ export function PurchasingPage() {
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: ["purchases"] });
       void qc.invalidateQueries({ queryKey: ["dashboard-overview"] });
+      void qc.invalidateQueries({ queryKey: ["inventory-balances"] });
+      void qc.invalidateQueries({ queryKey: ["inventory-movements"] });
+      void qc.invalidateQueries({ queryKey: ["finance-payables"] });
+      void qc.invalidateQueries({ queryKey: ["cashflow-summary"] });
+      void qc.invalidateQueries({ queryKey: ["profitability"] });
+      void qc.invalidateQueries({ queryKey: ["calendar-month"] });
+      void qc.invalidateQueries({ queryKey: ["day-summary"] });
     },
   });
 
@@ -102,6 +109,13 @@ export function PurchasingPage() {
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: ["purchases"] });
       void qc.invalidateQueries({ queryKey: ["dashboard-overview"] });
+      void qc.invalidateQueries({ queryKey: ["inventory-balances"] });
+      void qc.invalidateQueries({ queryKey: ["inventory-movements"] });
+      void qc.invalidateQueries({ queryKey: ["finance-payables"] });
+      void qc.invalidateQueries({ queryKey: ["cashflow-summary"] });
+      void qc.invalidateQueries({ queryKey: ["profitability"] });
+      void qc.invalidateQueries({ queryKey: ["calendar-month"] });
+      void qc.invalidateQueries({ queryKey: ["day-summary"] });
     },
   });
 

@@ -104,6 +104,11 @@ export function InventoryAndQualityPage() {
       setAdjReason("");
       void qc.invalidateQueries({ queryKey: ["inventory-balances"] });
       void qc.invalidateQueries({ queryKey: ["inventory-movements"] });
+      void qc.invalidateQueries({ queryKey: ["dashboard-overview"] });
+      void qc.invalidateQueries({ queryKey: ["goals-panel"] });
+      void qc.invalidateQueries({ queryKey: ["calendar-month"] });
+      void qc.invalidateQueries({ queryKey: ["day-summary"] });
+      void qc.invalidateQueries({ queryKey: ["notifications-unread"] });
     },
   });
 
@@ -122,6 +127,11 @@ export function InventoryAndQualityPage() {
     onSuccess: () => {
       setOccDesc("");
       void qc.invalidateQueries({ queryKey: ["quality-occurrences"] });
+      void qc.invalidateQueries({ queryKey: ["dashboard-overview"] });
+      void qc.invalidateQueries({ queryKey: ["calendar-month"] });
+      void qc.invalidateQueries({ queryKey: ["day-summary"] });
+      void qc.invalidateQueries({ queryKey: ["intelligence-insights"] });
+      void qc.invalidateQueries({ queryKey: ["notifications-unread"] });
     },
   });
 

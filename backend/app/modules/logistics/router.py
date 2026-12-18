@@ -269,6 +269,7 @@ def update_delivery(
     if payload.status is not None:
         delivery.status = payload.status
         order: Order | None = delivery.order
+        old_order_status = order.status if order else None
         if payload.status == "em_preparacao":
             delivery.prep_started_at = delivery.prep_started_at or now
             if order and order.status != "cancelado":
@@ -321,6 +322,18 @@ def update_delivery(
                 delivery.is_on_time = True
             if order and order.status != "cancelado":
                 order.status = "entregue"
+
+        if order and old_order_status != order.status:
+            record_audit_log(
+                db,
+                actor_user_id=actor.id,
+                entity_type="order",
+                entity_id=order.id,
+                action="logistics_sync",
+                old_values={"status": old_order_status},
+                new_values={"status": order.status},
+                ip_address=get_client_ip(request),
+            )
 
     record_audit_log(
         db,

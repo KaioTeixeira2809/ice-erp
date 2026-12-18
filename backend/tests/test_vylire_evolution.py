@@ -185,6 +185,20 @@ def test_sales_payment_statuses_filters_and_history(client: TestClient) -> None:
     assert hist.status_code == 200
     assert len(hist.json()) >= 2
 
+    # Mover pedido delivery no Kanban sincroniza automaticamente a Entrega em Logística
+    for step in ("em_preparacao", "saiu_entrega", "entregue"):
+        resp_step = client.patch(
+            f"/api/v1/sales/orders/{o_pending['id']}/status",
+            headers=headers,
+            json={"status": step},
+        )
+        assert resp_step.status_code == 200
+        assert resp_step.json()["delivery_status"] == step
+    delivs = client.get("/api/v1/logistics/deliveries", headers=headers).json()
+    deliv_pending = next(d for d in delivs if d["order_id"] == o_pending["id"])
+    assert deliv_pending["status"] == "entregue"
+    assert deliv_pending["delivered_at"] is not None
+
 
 def test_dashboard_capex_opex_series_and_calendar(client: TestClient) -> None:
     headers = _auth_headers(client)
