@@ -39,7 +39,7 @@ export function LoginAndBootstrapPage() {
   };
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center bg-[#F5F7FA] p-4 dark:bg-[#0B1120]">
+    <div className="relative flex min-h-screen items-center justify-center bg-[#F3F6FA] p-4 dark:bg-[#0B1120]">
       <button
         type="button"
         onClick={toggleTheme}
@@ -49,8 +49,8 @@ export function LoginAndBootstrapPage() {
         {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
       </button>
 
-      <div className="grid w-full max-w-3xl overflow-hidden rounded-2xl border border-[#E6EFF5] bg-white shadow-lg dark:border-slate-800 dark:bg-[#111827] md:grid-cols-5">
-        <div className="flex flex-col justify-between bg-gradient-to-br from-[#4C49ED] to-[#0A06F4] p-6 text-white md:col-span-2">
+      <div className="grid w-full max-w-3xl overflow-hidden rounded-xl border border-slate-200 bg-white shadow-md dark:border-slate-800 dark:bg-[#111827] md:grid-cols-5">
+        <div className="flex flex-col justify-between bg-[#17479E] p-6 text-white dark:bg-[#0F172A] md:col-span-2">
           <div className="flex items-center gap-2.5">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/20">
               <Snowflake className="h-5 w-5 text-white" />
@@ -146,7 +146,7 @@ export function LoginAndBootstrapPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full rounded-lg bg-gradient-to-r from-[#4C49ED] to-[#1814F3] py-2.5 text-xs font-semibold text-white transition hover:opacity-95 disabled:opacity-50"
+              className="w-full rounded-lg bg-[#17479E] py-2.5 text-xs font-semibold text-white transition hover:bg-blue-800 disabled:opacity-50 dark:bg-blue-600 dark:hover:bg-blue-500"
             >
               {submitting
                 ? "Processando..."

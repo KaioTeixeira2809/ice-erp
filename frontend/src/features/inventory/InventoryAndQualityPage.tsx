@@ -133,7 +133,7 @@ export function InventoryAndQualityPage() {
             type="button"
             onClick={() => setTab("balances")}
             className={`rounded-xl px-4 py-2 text-xs font-semibold ${
-              tab === "balances" ? "bg-[#1814F3] text-white" : "text-[#718EBF] dark:text-slate-400"
+              tab === "balances" ? "bg-[#17479E] text-white" : "text-[#718EBF] dark:text-slate-400"
             }`}
           >
             Saldos por Origem ({balances.length})
@@ -142,7 +142,7 @@ export function InventoryAndQualityPage() {
             type="button"
             onClick={() => setTab("movements")}
             className={`rounded-xl px-4 py-2 text-xs font-semibold ${
-              tab === "movements" ? "bg-[#1814F3] text-white" : "text-[#718EBF] dark:text-slate-400"
+              tab === "movements" ? "bg-[#17479E] text-white" : "text-[#718EBF] dark:text-slate-400"
             }`}
           >
             Kardex / Movimentações
@@ -152,7 +152,7 @@ export function InventoryAndQualityPage() {
               type="button"
               onClick={() => setTab("quality")}
               className={`rounded-xl px-4 py-2 text-xs font-semibold ${
-                tab === "quality" ? "bg-[#1814F3] text-white" : "text-[#718EBF] dark:text-slate-400"
+                tab === "quality" ? "bg-[#17479E] text-white" : "text-[#718EBF] dark:text-slate-400"
               }`}
             >
               Qualidade & Perdas
@@ -281,7 +281,7 @@ export function InventoryAndQualityPage() {
                 />
                 <button
                   type="submit"
-                  className="rounded-xl bg-[#1814F3] px-4 py-2 text-xs font-semibold text-white"
+                  className="rounded-xl bg-[#17479E] px-4 py-2 text-xs font-semibold text-white"
                 >
                   Aplicar Ajuste
                 </button>

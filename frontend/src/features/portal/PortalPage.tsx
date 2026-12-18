@@ -100,7 +100,7 @@ export function PortalPage() {
     <div className="min-h-screen bg-[#F5F7FA] text-[#343C6A] dark:bg-[#0B1120] dark:text-slate-100">
       <header className="flex h-14 items-center justify-between border-b border-[#E6EFF5] bg-white px-4 dark:border-slate-800 dark:bg-[#111827] sm:px-6">
         <div className="flex items-center gap-2">
-          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-[#4C49ED] to-[#0A06F4] text-white">
+          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#17479E] dark:bg-blue-900 text-white">
             <Snowflake className="h-4 w-4" />
           </div>
           <span className="text-sm font-extrabold">Portal de Pedidos</span>
@@ -153,7 +153,7 @@ export function PortalPage() {
             />
             <button
               type="submit"
-              className="w-full rounded-lg bg-[#1814F3] py-2 text-xs font-semibold text-white"
+              className="w-full rounded-lg bg-[#17479E] py-2 text-xs font-semibold text-white"
             >
               Entrar no Portal
             </button>
@@ -229,7 +229,7 @@ export function PortalPage() {
               <button
                 type="button"
                 onClick={() => void handleSubmitOrder()}
-                className="mt-3 rounded-lg bg-[#1814F3] px-4 py-2 text-xs font-semibold text-white"
+                className="mt-3 rounded-lg bg-[#17479E] px-4 py-2 text-xs font-semibold text-white"
               >
                 Enviar Pedido
               </button>

@@ -219,7 +219,7 @@ export function ProductionAndMachinesPage() {
             <button
               type="submit"
               disabled={createBatch.isPending}
-              className="rounded-xl bg-[#1814F3] px-4 py-2 text-xs font-semibold text-white"
+              className="rounded-xl bg-[#17479E] px-4 py-2 text-xs font-semibold text-white"
             >
               Lançar Produção Concluída
             </button>

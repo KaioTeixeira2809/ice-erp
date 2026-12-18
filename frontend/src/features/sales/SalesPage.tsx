@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Plus, RefreshCw, MessageCircle, XCircle, Trash2 } from "lucide-react";
 
+import { FieldHint } from "../../components/FieldHint";
 import { apiRequest } from "../../lib/api";
 import { buildWhatsAppUrl, formatBRL, formatDateTimeBR, formatNumber } from "../../lib/format";
 import { useAuth } from "../auth/AuthContext";
@@ -243,7 +244,10 @@ export function SalesPage() {
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-semibold text-[#718EBF] dark:text-slate-400">Modalidade</label>
+              <label className="mb-1 block text-xs font-semibold text-[#718EBF] dark:text-slate-400">
+                Modalidade
+                <FieldHint text="Define a tabela de preço automática (Varejo, Atacado, Distribuição) e segmenta a rentabilidade por tipo de venda." />
+              </label>
               <select
                 value={saleType}
                 onChange={(e) => setSaleType(e.target.value)}
@@ -282,7 +286,10 @@ export function SalesPage() {
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-semibold text-[#718EBF] dark:text-slate-400">Pagamento</label>
+              <label className="mb-1 block text-xs font-semibold text-[#718EBF] dark:text-slate-400">
+                Pagamento
+                <FieldHint text="À vista ou A prazo. Vendas a prazo geram Contas a Receber e não entram no saldo de caixa até o recebimento." />
+              </label>
               <div className="grid grid-cols-2 gap-2">
                 <select
                   value={paymentCondition}
@@ -443,7 +450,7 @@ export function SalesPage() {
             <button
               type="submit"
               disabled={createOrder.isPending}
-              className="rounded-xl bg-[#1814F3] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:opacity-95 disabled:opacity-50"
+              className="rounded-xl bg-[#17479E] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:opacity-95 disabled:opacity-50"
             >
               {createOrder.isPending ? "Salvando..." : "Confirmar Venda"}
             </button>

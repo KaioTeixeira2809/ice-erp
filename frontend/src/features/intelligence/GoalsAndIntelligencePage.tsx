@@ -177,7 +177,7 @@ export function GoalsAndIntelligencePage() {
           <button
             type="submit"
             disabled={askAssistant.isPending}
-            className="rounded-lg bg-[#1814F3] px-3.5 py-1.5 text-xs font-semibold text-white"
+            className="rounded-lg bg-[#17479E] px-3.5 py-1.5 text-xs font-semibold text-white"
           >
             Analisar
           </button>
@@ -267,7 +267,7 @@ export function GoalsAndIntelligencePage() {
       <div className="grid gap-4 lg:grid-cols-2">
         <div className="rounded-2xl border border-[#E6EFF5] bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
           <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#343C6A] dark:text-white">
-            <Brain className="h-4 w-4 text-[#1814F3]" />
+            <Brain className="h-4 w-4 text-[#17479E]" />
             Inteligência Gerencial ({insights.length})
           </div>
           <div className="space-y-2">
@@ -365,7 +365,7 @@ export function GoalsAndIntelligencePage() {
               />
               <button
                 type="submit"
-                className="rounded-lg bg-[#1814F3] px-3 py-1.5 text-xs font-semibold text-white"
+                className="rounded-lg bg-[#17479E] px-3 py-1.5 text-xs font-semibold text-white"
               >
                 Criar Meta
               </button>

@@ -1,7 +1,8 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Save } from "lucide-react";
+import { Database, Save } from "lucide-react";
 
+import { FieldHint } from "../../components/FieldHint";
 import { apiRequest } from "../../lib/api";
 import { useAuth } from "../auth/AuthContext";
 
@@ -60,6 +61,21 @@ export function CompanySettingsPage() {
     onSuccess: () => {
       setSavedMsg("Configurações salvas e registradas na trilha de auditoria.");
       void queryClient.invalidateQueries({ queryKey: ["company-settings"] });
+    },
+  });
+
+  const seedDemoMutation = useMutation({
+    mutationFn: () =>
+      apiRequest<{ status: string; orders_created: number }>("/settings/seed-demo", {
+        method: "POST",
+      }),
+    onSuccess: (res) => {
+      setSavedMsg(
+        res.status === "seeded"
+          ? `Dados de demonstração carregados (${res.orders_created} vendas, clientes, máquinas e financeiro).`
+          : "O sistema já possui movimentações cadastradas.",
+      );
+      void queryClient.invalidateQueries();
     },
   });
 
@@ -126,6 +142,7 @@ export function CompanySettingsPage() {
             <div>
               <label className="mb-1 block text-xs font-semibold text-[#343C6A] dark:text-slate-200">
                 Momento da Baixa Física de Estoque
+                <FieldHint text="Define se o gelo sai do saldo físico assim que o pedido é confirmado ou somente ao sair para entrega." />
               </label>
               <select
                 disabled={!canUpdate}
@@ -176,13 +193,22 @@ export function CompanySettingsPage() {
         </div>
 
         {canUpdate && (
-          <div className="flex justify-end pt-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
+            <button
+              type="button"
+              onClick={() => seedDemoMutation.mutate()}
+              disabled={seedDemoMutation.isPending}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+            >
+              <Database className="h-3.5 w-3.5" />
+              Carregar Dados Fictícios
+            </button>
             <button
               type="submit"
               disabled={mutation.isPending}
-              className="inline-flex items-center gap-2 rounded-xl bg-sky-600 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-700 disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#17479E] px-4 py-2 text-xs font-semibold text-white hover:bg-blue-800 disabled:opacity-50 dark:bg-blue-600"
             >
-              <Save className="h-4 w-4" />
+              <Save className="h-3.5 w-3.5" />
               {mutation.isPending ? "Salvando..." : "Salvar Configurações"}
             </button>
           </div>

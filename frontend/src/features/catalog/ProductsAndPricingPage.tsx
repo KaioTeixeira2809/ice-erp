@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Calculator, PlusCircle } from "lucide-react";
 
+import { FieldHint } from "../../components/FieldHint";
 import { apiRequest } from "../../lib/api";
 import { formatBRL, formatNumber } from "../../lib/format";
 import { useAuth } from "../auth/AuthContext";
@@ -170,7 +171,7 @@ export function ProductsAndPricingPage() {
             />
             <button
               type="submit"
-              className="rounded-xl bg-[#1814F3] px-4 py-2 text-sm font-semibold text-white"
+              className="rounded-xl bg-[#17479E] px-4 py-2 text-sm font-semibold text-white"
             >
               Cadastrar Produto
             </button>
@@ -185,6 +186,7 @@ export function ProductsAndPricingPage() {
           <div className="flex items-center gap-2 text-sm font-bold text-[#343C6A] dark:text-slate-100">
             <Calculator className="h-4 w-4 text-[#16DBAA]" />
             Simulador de Formação de Preço
+            <FieldHint text="Calcula o preço ideal cobrindo custos diretos, rateio indireto, taxas e margem desejada sem alterar a tabela atual." />
           </div>
           <p className="text-xs text-[#718EBF] dark:text-slate-400">
             Simula preço recomendado e margem sem alterar automaticamente os preços vigentes.
@@ -271,7 +273,7 @@ export function ProductsAndPricingPage() {
             <div className="rounded-xl bg-[#F5F7FA] p-2.5 dark:bg-slate-800/70 text-xs">
               <div className="flex flex-wrap gap-4 font-bold text-[#343C6A] dark:text-slate-100">
                 <span>Custo Total: {formatBRL(simResult.total_estimated_cost)}</span>
-                <span className="text-[#1814F3]">
+                <span className="text-[#17479E]">
                   Recomendado: {formatBRL(simResult.recommended_price)}
                 </span>
                 <span className="text-[#16DBAA]">
@@ -310,7 +312,7 @@ export function ProductsAndPricingPage() {
                   <td className="px-2.5 py-2 text-xs text-[#718EBF] dark:text-slate-400">{p.item_type}</td>
                   <td className="px-2.5 py-2 text-xs">{formatNumber(p.weight_kg, 1)} kg</td>
                   <td className="px-2.5 py-2 font-medium">{formatBRL(p.estimated_cost)}</td>
-                  <td className="px-2.5 py-2 font-bold text-[#1814F3]">{formatBRL(p.default_price)}</td>
+                  <td className="px-2.5 py-2 font-bold text-[#17479E]">{formatBRL(p.default_price)}</td>
                   <td className="px-2.5 py-2 text-xs text-[#718EBF] dark:text-slate-400">
                     {p.wholesale_price ? formatBRL(p.wholesale_price) : "—"} /{" "}
                     {p.distributor_price ? formatBRL(p.distributor_price) : "—"}

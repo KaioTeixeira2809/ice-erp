@@ -164,7 +164,7 @@ export function ImportAndReconciliationPage() {
                   <button
                     type="button"
                     onClick={() => commitImport.mutate()}
-                    className="rounded-lg bg-[#1814F3] px-3 py-1 font-semibold text-white"
+                    className="rounded-lg bg-[#17479E] px-3 py-1 font-semibold text-white"
                   >
                     Importar Válidas
                   </button>
@@ -247,7 +247,7 @@ export function ImportAndReconciliationPage() {
                       <button
                         type="button"
                         onClick={() => commitBankLine.mutate(ln)}
-                        className="rounded bg-[#1814F3] px-2 py-1 text-[10px] font-semibold text-white"
+                        className="rounded bg-[#17479E] px-2 py-1 text-[10px] font-semibold text-white"
                       >
                         Lançar
                       </button>

@@ -213,7 +213,7 @@ export function FinanceAndCapexPage() {
               type="button"
               onClick={() => setTab(key as typeof tab)}
               className={`rounded-xl px-3.5 py-2 text-xs font-semibold ${
-                tab === key ? "bg-[#1814F3] text-white" : "text-[#718EBF] dark:text-slate-400"
+                tab === key ? "bg-[#17479E] text-white" : "text-[#718EBF] dark:text-slate-400"
               }`}
             >
               {label}
@@ -242,7 +242,7 @@ export function FinanceAndCapexPage() {
       {tab === "cashflow" && summary && (
         <div className="space-y-4">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-[22px] bg-gradient-to-br from-[#4C49ED] to-[#0A06F4] p-5 text-white">
+            <div className="rounded-[22px] bg-[#17479E] dark:bg-blue-900 p-5 text-white">
               <p className="text-xs text-white/80">Saldo Realizado Disponível</p>
               <p className="mt-1 text-lg font-bold">{formatBRL(summary.total_available_balance)}</p>
               <p className="mt-1 text-[11px] text-white/75">
@@ -411,7 +411,7 @@ export function FinanceAndCapexPage() {
               </div>
               <button
                 type="submit"
-                className="rounded-xl bg-[#1814F3] px-4 py-2 text-xs font-semibold text-white"
+                className="rounded-xl bg-[#17479E] px-4 py-2 text-xs font-semibold text-white"
               >
                 Lançar Conta
               </button>
@@ -497,7 +497,7 @@ export function FinanceAndCapexPage() {
               </div>
               <div className="rounded-2xl border border-[#E6EFF5] bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
                 <p className="text-xs text-[#718EBF] dark:text-slate-400">ROI Acumulado</p>
-                <p className="mt-1 text-xl font-bold text-[#1814F3]">
+                <p className="mt-1 text-xl font-bold text-[#17479E]">
                   {formatNumber(strategic.roi_pct, 1)}%
                 </p>
                 <p className="mt-1 text-[11px] text-[#718EBF] dark:text-slate-400">
@@ -542,7 +542,7 @@ export function FinanceAndCapexPage() {
               />
               <button
                 type="submit"
-                className="rounded-xl bg-[#1814F3] px-4 py-2 text-xs font-semibold text-white"
+                className="rounded-xl bg-[#17479E] px-4 py-2 text-xs font-semibold text-white"
               >
                 Registrar Investimento CAPEX
               </button>

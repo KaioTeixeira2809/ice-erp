@@ -2,12 +2,17 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
+  html {
+    font-size: clamp(13px, 0.85vw + 4px, 16px);
+  }
+
   body {
     font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
-    background-color: #f5f7fa;
-    color: #343c6a;
-    font-size: 13px;
+    background-color: #f3f6fa;
+    color: #1e293b;
+    font-variant-numeric: tabular-nums;
     transition: background-color 150ms ease, color 150ms ease;
+    overflow-x: hidden;
   }
 
   .dark body {
@@ -15,12 +20,20 @@
     color: #e2e8f0;
   }
 
+  input,
+  select,
+  textarea {
+    background-color: #ffffff;
+    color: #1e293b;
+    border-color: #cbd5e1;
+  }
+
   .dark input,
   .dark select,
   .dark textarea {
     background-color: #0f172a;
     color: #f1f5f9;
-    border-color: #1e293b;
+    border-color: #334155;
   }
 
   .dark input::placeholder,

@@ -146,3 +146,21 @@ def test_spreadsheet_import_reconciliation_abc_and_assistant(client: TestClient)
     )
     assert ans.status_code == 200
     assert ans.json()["mode"] == "deterministic_read_only"
+
+
+def test_demo_seed_is_idempotent_and_populates_dashboard(client: TestClient) -> None:
+    headers = _admin_headers(client)
+
+    first = client.post("/api/v1/settings/seed-demo", headers=headers)
+    assert first.status_code == 200
+    assert first.json()["status"] == "seeded"
+    assert first.json()["orders_created"] == 7
+
+    second = client.post("/api/v1/settings/seed-demo", headers=headers)
+    assert second.status_code == 200
+    assert second.json()["status"] == "already_populated"
+
+    dash = client.get("/api/v1/reports/dashboard", headers=headers)
+    assert dash.status_code == 200
+    assert dash.json()["orders_count"] == 7
+    assert Decimal(dash.json()["total_capex"]) == Decimal("30000.00")

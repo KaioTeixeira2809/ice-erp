@@ -6,6 +6,7 @@ from app.core.audit import record_audit_log
 from app.core.database import get_db
 from app.modules.iam.deps import get_client_ip, require_permissions
 from app.modules.iam.models import User
+from app.modules.settings.demo_seed import seed_demo_dataset
 from app.modules.settings.models import CompanySettings
 from app.modules.settings.schemas import CompanySettingsOut, CompanySettingsUpdateIn
 
@@ -71,3 +72,12 @@ def update_company_settings(
     db.commit()
     db.refresh(company)
     return company
+
+
+@settings_router.post("/seed-demo")
+def trigger_demo_seed(
+    db: Session = Depends(get_db),
+    actor: User = Depends(require_permissions("settings:update")),
+) -> dict[str, int | str]:
+    """Popula dados fictícios realistas caso o banco ainda esteja sem movimentações."""
+    return seed_demo_dataset(db, actor=actor)

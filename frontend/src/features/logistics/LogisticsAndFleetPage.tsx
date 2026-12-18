@@ -208,7 +208,7 @@ export function LogisticsAndFleetPage() {
                       <button
                         type="button"
                         onClick={() => updateDelivery.mutate({ id: d.id, status: btn.next })}
-                        className="rounded-xl bg-[#1814F3] px-3.5 py-2 text-xs font-semibold text-white"
+                        className="rounded-xl bg-[#17479E] px-3.5 py-2 text-xs font-semibold text-white"
                       >
                         {btn.label}
                       </button>
@@ -265,7 +265,7 @@ export function LogisticsAndFleetPage() {
               </div>
               <button
                 type="submit"
-                className="rounded-xl bg-[#1814F3] px-4 py-2 text-xs font-semibold text-white"
+                className="rounded-xl bg-[#17479E] px-4 py-2 text-xs font-semibold text-white"
               >
                 Salvar Veículo
               </button>
