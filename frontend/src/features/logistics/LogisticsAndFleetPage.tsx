@@ -142,10 +142,10 @@ export function LogisticsAndFleetPage() {
   return (
     <div className="space-y-4">
       {/* Fila de Entregas (Operação 1 toque no celular) */}
-      <div className="rounded-2xl border border-[#E6EFF5] bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
+      <div className="rounded-xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-sm font-bold text-[#343C6A] dark:text-white">
-            <Truck className="h-4 w-4 text-[#2D60FF]" />
+          <div className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-white">
+            <Truck className="h-4 w-4 text-[#5B5CE6]" />
             Fila de Entregas (Preparação x Deslocamento)
           </div>
           {routeGroups.length > 0 && (
@@ -153,7 +153,7 @@ export function LogisticsAndFleetPage() {
               {routeGroups.map((g) => (
                 <span
                   key={g.region}
-                  className="rounded-lg bg-[#F5F7FA] px-2 py-0.5 font-semibold text-[#343C6A] dark:bg-slate-800 dark:text-slate-200"
+                  className="rounded-lg bg-slate-50 px-2 py-0.5 font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-200"
                 >
                   {g.region}: {g.count}
                 </span>
@@ -162,7 +162,7 @@ export function LogisticsAndFleetPage() {
           )}
         </div>
         {deliveries.length === 0 ? (
-          <p className="text-xs text-[#718EBF] dark:text-slate-400">Nenhuma entrega vinculada a pedidos ainda.</p>
+          <p className="text-xs text-slate-400 dark:text-slate-400">Nenhuma entrega vinculada a pedidos ainda.</p>
         ) : (
           <div className="grid gap-3 md:grid-cols-2">
             {deliveries.map((d) => {
@@ -170,23 +170,23 @@ export function LogisticsAndFleetPage() {
               return (
                 <div
                   key={d.id}
-                  className="flex flex-col justify-between gap-3 rounded-xl border border-[#E6EFF5] bg-[#F5F7FA]/70 p-3 dark:border-slate-800 dark:bg-slate-800/60"
+                  className="flex flex-col justify-between gap-3 rounded-xl border border-slate-200/80 bg-slate-50/70 p-3 dark:border-slate-800 dark:bg-slate-800/60"
                 >
                   <div>
                     <div className="flex items-center justify-between">
-                      <span className="text-sm font-bold text-[#343C6A] dark:text-slate-100">
+                      <span className="text-xs font-semibold text-slate-700 dark:text-slate-100">
                         Pedido #{d.order_number} — {d.customer_name}
                       </span>
-                      <span className="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#2D60FF]">
+                      <span className="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#5B5CE6]">
                         {d.status}
                       </span>
                     </div>
-                    <p className="mt-1 flex items-center gap-1 text-xs text-[#718EBF] dark:text-slate-400">
+                    <p className="mt-1 flex items-center gap-1 text-xs text-slate-400 dark:text-slate-400">
                       <MapPin className="h-3.5 w-3.5 shrink-0" />
                       {d.address ?? "Endereço não informado"} {d.region ? `(${d.region})` : ""}
                     </p>
                     {(d.prep_minutes !== null || d.transit_minutes !== null) && (
-                      <p className="mt-1 text-[11px] text-[#718EBF] dark:text-slate-400">
+                      <p className="mt-1 text-[11px] text-slate-400 dark:text-slate-400">
                         Preparação: {d.prep_minutes ?? 0} min • Deslocamento:{" "}
                         {d.transit_minutes ?? 0} min
                       </p>
@@ -199,7 +199,7 @@ export function LogisticsAndFleetPage() {
                         href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.address)}`}
                         target="_blank"
                         rel="noreferrer"
-                        className="text-xs font-semibold text-[#2D60FF] hover:underline"
+                        className="text-xs font-semibold text-[#5B5CE6] hover:underline"
                       >
                         Abrir no Maps
                       </a>
@@ -208,7 +208,7 @@ export function LogisticsAndFleetPage() {
                       <button
                         type="button"
                         onClick={() => updateDelivery.mutate({ id: d.id, status: btn.next })}
-                        className="rounded-xl bg-[#17479E] px-3.5 py-2 text-xs font-semibold text-white"
+                        className="rounded-xl bg-[#5B5CE6] px-3.5 py-2 text-xs font-semibold text-white"
                       >
                         {btn.label}
                       </button>
@@ -230,42 +230,42 @@ export function LogisticsAndFleetPage() {
                 e.preventDefault();
                 createVehicle.mutate();
               }}
-              className="space-y-3 rounded-2xl border border-[#E6EFF5] bg-white p-4 dark:border-slate-800 dark:bg-[#111827]"
+              className="space-y-3 rounded-xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-[#111827]"
             >
-              <h2 className="text-sm font-bold text-[#343C6A] dark:text-slate-100">Cadastrar Veículo Próprio</h2>
+              <h2 className="text-xs font-semibold text-slate-700 dark:text-slate-100">Cadastrar Veículo Próprio</h2>
               <div className="grid gap-3 sm:grid-cols-2">
                 <input
                   required
                   placeholder="Apelido (ex: Fiorino Branca)"
                   value={vName}
                   onChange={(e) => setVName(e.target.value)}
-                  className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+                  className="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
                 />
                 <input
                   required
                   placeholder="Modelo"
                   value={vModel}
                   onChange={(e) => setVModel(e.target.value)}
-                  className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+                  className="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
                 />
                 <input
                   required
                   placeholder="Placa"
                   value={vPlate}
                   onChange={(e) => setVPlate(e.target.value)}
-                  className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+                  className="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
                 />
                 <input
                   type="number"
                   placeholder="KM Atual"
                   value={vKm}
                   onChange={(e) => setVKm(e.target.value)}
-                  className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+                  className="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
                 />
               </div>
               <button
                 type="submit"
-                className="rounded-xl bg-[#17479E] px-4 py-2 text-xs font-semibold text-white"
+                className="rounded-xl bg-[#5B5CE6] px-3 py-1.5 text-[11px] font-medium text-white"
               >
                 Salvar Veículo
               </button>
@@ -274,12 +274,12 @@ export function LogisticsAndFleetPage() {
                 {vehicles.map((v) => (
                   <div
                     key={v.id}
-                    className="flex justify-between rounded-lg bg-[#F5F7FA] px-3 py-1.5 dark:bg-slate-800/70"
+                    className="flex justify-between rounded-lg bg-slate-50 px-3 py-1.5 dark:bg-slate-800/70"
                   >
                     <span className="font-semibold">
                       {v.name} ({v.plate})
                     </span>
-                    <span className="text-[#718EBF] dark:text-slate-400">{formatNumber(v.current_km)} km</span>
+                    <span className="text-slate-400 dark:text-slate-400">{formatNumber(v.current_km)} km</span>
                   </div>
                 ))}
               </div>
@@ -292,10 +292,10 @@ export function LogisticsAndFleetPage() {
                 e.preventDefault();
                 createExpense.mutate();
               }}
-              className="space-y-3 rounded-2xl border border-[#E6EFF5] bg-white p-4 dark:border-slate-800 dark:bg-[#111827]"
+              className="space-y-3 rounded-xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-[#111827]"
             >
-              <div className="flex items-center gap-2 text-sm font-bold text-[#343C6A] dark:text-slate-100">
-                <Fuel className="h-4 w-4 text-[#16DBAA]" />
+              <div className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-100">
+                <Fuel className="h-4 w-4 text-[#10B981]" />
                 Abastecimento e Manutenção de Veículo
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
@@ -303,7 +303,7 @@ export function LogisticsAndFleetPage() {
                   required
                   value={expVehicleId}
                   onChange={(e) => setExpVehicleId(e.target.value)}
-                  className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+                  className="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
                 >
                   <option value="">Veículo...</option>
                   {vehicles.map((v) => (
@@ -315,7 +315,7 @@ export function LogisticsAndFleetPage() {
                 <select
                   value={expType}
                   onChange={(e) => setExpType(e.target.value)}
-                  className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+                  className="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
                 >
                   <option value="abastecimento">Combustível</option>
                   <option value="oleo">Troca de Óleo</option>
@@ -328,7 +328,7 @@ export function LogisticsAndFleetPage() {
                   placeholder="Odômetro (KM)"
                   value={expKm}
                   onChange={(e) => setExpKm(e.target.value)}
-                  className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+                  className="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
                 />
                 <input
                   type="number"
@@ -336,12 +336,12 @@ export function LogisticsAndFleetPage() {
                   placeholder="Valor (R$)"
                   value={expCost}
                   onChange={(e) => setExpCost(e.target.value)}
-                  className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+                  className="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
                 />
               </div>
               <button
                 type="submit"
-                className="rounded-xl bg-[#16DBAA] px-4 py-2 text-xs font-semibold text-white"
+                className="rounded-xl bg-[#10B981] px-3 py-1.5 text-[11px] font-medium text-white"
               >
                 Lançar Custo Frota
               </button>
@@ -350,12 +350,12 @@ export function LogisticsAndFleetPage() {
                 {expenses.slice(0, 5).map((ex) => (
                   <div
                     key={ex.id}
-                    className="flex justify-between rounded-lg bg-[#F5F7FA] px-3 py-1.5 dark:bg-slate-800/70"
+                    className="flex justify-between rounded-lg bg-slate-50 px-3 py-1.5 dark:bg-slate-800/70"
                   >
                     <span>
                       {ex.log_type} ({formatNumber(ex.odometer_km)} km)
                     </span>
-                    <span className="font-bold text-[#FE5C73]">{formatBRL(ex.cost_amount)}</span>
+                    <span className="font-bold text-[#F43F5E]">{formatBRL(ex.cost_amount)}</span>
                   </div>
                 ))}
               </div>

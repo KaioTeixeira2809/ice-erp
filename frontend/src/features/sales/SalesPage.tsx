@@ -203,12 +203,12 @@ export function SalesPage() {
       {canCreate && (
         <form
           onSubmit={handleSubmit}
-          className="rounded-2xl border border-[#E6EFF5] bg-white p-4 dark:border-slate-800 dark:bg-[#111827] shadow-xs"
+          className="rounded-xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-[#111827] shadow-xs"
         >
           <div className="mb-4 flex items-center justify-between">
             <div>
-              <h2 className="text-base font-bold text-[#343C6A] dark:text-slate-100">Registrar Nova Venda / Pedido</h2>
-              <p className="text-xs text-[#718EBF] dark:text-slate-400">
+              <h2 className="text-xs font-semibold uppercase tracking-wide text-slate-700 dark:text-slate-100">Registrar Nova Venda / Pedido</h2>
+              <p className="text-xs text-slate-400 dark:text-slate-400">
                 Atualiza automaticamente estoque, entrega e contas a receber/caixa.
               </p>
             </div>
@@ -220,19 +220,19 @@ export function SalesPage() {
             </div>
           )}
           {errorMsg && (
-            <div className="mb-4 rounded-xl bg-rose-50 px-4 py-2.5 text-xs font-semibold text-[#FE5C73]">
+            <div className="mb-4 rounded-xl bg-rose-50 px-4 py-2.5 text-xs font-semibold text-[#F43F5E]">
               {errorMsg}
             </div>
           )}
 
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <div>
-              <label className="mb-1 block text-xs font-semibold text-[#718EBF] dark:text-slate-400">Cliente *</label>
+              <label className="mb-1 block text-xs font-semibold text-slate-400 dark:text-slate-400">Cliente *</label>
               <select
                 required
                 value={customerId}
                 onChange={(e) => setCustomerId(e.target.value)}
-                className="w-full rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm text-[#343C6A] dark:text-slate-100"
+                className="w-full rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs text-slate-700 dark:text-slate-100"
               >
                 <option value="">Selecione um cliente...</option>
                 {customers.map((c) => (
@@ -244,14 +244,14 @@ export function SalesPage() {
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-semibold text-[#718EBF] dark:text-slate-400">
+              <label className="mb-1 block text-xs font-semibold text-slate-400 dark:text-slate-400">
                 Modalidade
                 <FieldHint text="Define a tabela de preço automática (Varejo, Atacado, Distribuição) e segmenta a rentabilidade por tipo de venda." />
               </label>
               <select
                 value={saleType}
                 onChange={(e) => setSaleType(e.target.value)}
-                className="w-full rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+                className="w-full rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
               >
                 <option value="varejo">Varejo</option>
                 <option value="atacado">Atacado</option>
@@ -263,12 +263,12 @@ export function SalesPage() {
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-semibold text-[#718EBF] dark:text-slate-400">Canal / Entrega</label>
+              <label className="mb-1 block text-xs font-semibold text-slate-400 dark:text-slate-400">Canal / Entrega</label>
               <div className="grid grid-cols-2 gap-2">
                 <select
                   value={channel}
                   onChange={(e) => setChannel(e.target.value)}
-                  className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-2 py-2 text-xs"
+                  className="rounded-xl border border-slate-200 dark:border-slate-700 px-2 py-2 text-xs"
                 >
                   <option value="balcao">Balcão</option>
                   <option value="whatsapp">WhatsApp</option>
@@ -277,7 +277,7 @@ export function SalesPage() {
                 <select
                   value={deliveryMode}
                   onChange={(e) => setDeliveryMode(e.target.value)}
-                  className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-2 py-2 text-xs"
+                  className="rounded-xl border border-slate-200 dark:border-slate-700 px-2 py-2 text-xs"
                 >
                   <option value="delivery">Entrega</option>
                   <option value="pickup">Retirada</option>
@@ -286,7 +286,7 @@ export function SalesPage() {
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-semibold text-[#718EBF] dark:text-slate-400">
+              <label className="mb-1 block text-xs font-semibold text-slate-400 dark:text-slate-400">
                 Pagamento
                 <FieldHint text="À vista ou A prazo. Vendas a prazo geram Contas a Receber e não entram no saldo de caixa até o recebimento." />
               </label>
@@ -297,7 +297,7 @@ export function SalesPage() {
                     setPaymentCondition(e.target.value);
                     if (e.target.value === "a_prazo") setPaidNow(false);
                   }}
-                  className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-2 py-2 text-xs"
+                  className="rounded-xl border border-slate-200 dark:border-slate-700 px-2 py-2 text-xs"
                 >
                   <option value="a_vista">À Vista</option>
                   <option value="a_prazo">A Prazo</option>
@@ -306,7 +306,7 @@ export function SalesPage() {
                 <select
                   value={paymentMethod}
                   onChange={(e) => setPaymentMethod(e.target.value)}
-                  className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-2 py-2 text-xs"
+                  className="rounded-xl border border-slate-200 dark:border-slate-700 px-2 py-2 text-xs"
                 >
                   <option value="pix">Pix</option>
                   <option value="dinheiro">Dinheiro</option>
@@ -321,7 +321,7 @@ export function SalesPage() {
           {/* Itens do pedido */}
           <div className="mt-4 space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase text-[#718EBF] dark:text-slate-400">Produtos</span>
+              <span className="text-xs font-bold uppercase text-slate-400 dark:text-slate-400">Produtos</span>
               <button
                 type="button"
                 onClick={() =>
@@ -330,7 +330,7 @@ export function SalesPage() {
                     { product_id: "", origin_type: "own_production", quantity: "5" },
                   ])
                 }
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#2D60FF]"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#5B5CE6]"
               >
                 <Plus className="h-3.5 w-3.5" />
                 Adicionar item
@@ -347,7 +347,7 @@ export function SalesPage() {
                       prev.map((l, i) => (i === idx ? { ...l, product_id: e.target.value } : l)),
                     )
                   }
-                  className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm sm:col-span-5"
+                  className="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs sm:col-span-5"
                 >
                   <option value="">Escolha o produto (5kg, 10kg...)</option>
                   {products.map((p) => (
@@ -364,7 +364,7 @@ export function SalesPage() {
                       prev.map((l, i) => (i === idx ? { ...l, origin_type: e.target.value } : l)),
                     )
                   }
-                  className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm sm:col-span-3"
+                  className="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs sm:col-span-3"
                 >
                   <option value="own_production">Produção Própria</option>
                   <option value="third_party">Revenda Terceiros</option>
@@ -382,14 +382,14 @@ export function SalesPage() {
                     )
                   }
                   placeholder="Qtd"
-                  className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm sm:col-span-3"
+                  className="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs sm:col-span-3"
                 />
 
                 {lines.length > 1 && (
                   <button
                     type="button"
                     onClick={() => setLines((prev) => prev.filter((_, i) => i !== idx))}
-                    className="flex items-center justify-center rounded-xl border border-rose-200 text-[#FE5C73] sm:col-span-1"
+                    className="flex items-center justify-center rounded-xl border border-rose-200 text-[#F43F5E] sm:col-span-1"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
@@ -400,7 +400,7 @@ export function SalesPage() {
 
           <div className="mt-4 flex flex-wrap items-center justify-between gap-4 border-t border-[#F2F4F7] pt-4">
             <div className="flex flex-wrap items-center gap-4 text-xs">
-              <label className="flex items-center gap-2 font-medium text-[#343C6A] dark:text-slate-100">
+              <label className="flex items-center gap-2 font-medium text-slate-700 dark:text-slate-100">
                 <input
                   type="checkbox"
                   checked={paidNow}
@@ -413,7 +413,7 @@ export function SalesPage() {
                 <select
                   value={accountId}
                   onChange={(e) => setAccountId(e.target.value)}
-                  className="rounded-lg border border-[#DFEAF2] dark:border-slate-700 px-2.5 py-1.5 text-xs"
+                  className="rounded-lg border border-slate-200 dark:border-slate-700 px-2.5 py-1.5 text-xs"
                 >
                   <option value="">Conta padrão</option>
                   {accounts.map((a) => (
@@ -431,12 +431,12 @@ export function SalesPage() {
                   max={12}
                   value={installments}
                   onChange={(e) => setInstallments(Number(e.target.value))}
-                  className="w-20 rounded-lg border border-[#DFEAF2] dark:border-slate-700 px-2 py-1 text-xs"
+                  className="w-20 rounded-lg border border-slate-200 dark:border-slate-700 px-2 py-1 text-xs"
                 />
               )}
 
               {hasPermission("inventory:allow_negative_override") && (
-                <label className="flex items-center gap-1.5 text-[#718EBF] dark:text-slate-400">
+                <label className="flex items-center gap-1.5 text-slate-400 dark:text-slate-400">
                   <input
                     type="checkbox"
                     checked={allowOverride}
@@ -450,7 +450,7 @@ export function SalesPage() {
             <button
               type="submit"
               disabled={createOrder.isPending}
-              className="rounded-xl bg-[#17479E] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:opacity-95 disabled:opacity-50"
+              className="rounded-xl bg-[#5B5CE6] px-3.5 py-1.5 text-xs font-medium text-white shadow-sm transition hover:opacity-95 disabled:opacity-50"
             >
               {createOrder.isPending ? "Salvando..." : "Confirmar Venda"}
             </button>
@@ -459,13 +459,13 @@ export function SalesPage() {
       )}
 
       {/* Lista de Pedidos */}
-      <div className="rounded-2xl border border-[#E6EFF5] bg-white p-4 dark:border-slate-800 dark:bg-[#111827] shadow-xs">
+      <div className="rounded-xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-[#111827] shadow-xs">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-base font-bold text-[#343C6A] dark:text-slate-100">Pedidos e Vendas ({orders.length})</h2>
+          <h2 className="text-xs font-semibold uppercase tracking-wide text-slate-700 dark:text-slate-100">Pedidos e Vendas ({orders.length})</h2>
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-1.5 text-xs"
+            className="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-1.5 text-xs"
           >
             <option value="">Todos os status</option>
             {[...ORDER_STATUSES, "cancelado"].map((s) => (
@@ -477,8 +477,8 @@ export function SalesPage() {
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs sm:text-sm">
-            <thead className="border-b border-[#E6EFF5] text-[11px] uppercase text-[#718EBF] dark:border-slate-800 dark:text-slate-400">
+          <table className="w-full text-left text-xs sm:text-xs">
+            <thead className="border-b border-slate-200/80 text-[11px] uppercase text-slate-400 dark:border-slate-800 dark:text-slate-400">
               <tr>
                 <th className="px-2.5 py-2">Pedido</th>
                 <th className="px-2.5 py-2">Cliente</th>
@@ -488,7 +488,7 @@ export function SalesPage() {
                 <th className="px-2.5 py-2 text-right">Ações</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#F2F4F7] dark:divide-slate-800">
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               {orders.map((ord) => {
                 const cust = customers.find((c) => c.id === ord.customer_id);
                 const waUrl = buildWhatsAppUrl(
@@ -498,16 +498,16 @@ export function SalesPage() {
                 return (
                   <tr key={ord.id}>
                     <td className="px-2.5 py-2">
-                      <p className="font-bold text-[#343C6A] dark:text-slate-100">#{ord.order_number}</p>
-                      <p className="text-[11px] text-[#718EBF] dark:text-slate-400">{formatDateTimeBR(ord.created_at)}</p>
+                      <p className="font-bold text-slate-700 dark:text-slate-100">#{ord.order_number}</p>
+                      <p className="text-[11px] text-slate-400 dark:text-slate-400">{formatDateTimeBR(ord.created_at)}</p>
                     </td>
                     <td className="px-2.5 py-2">
-                      <p className="font-semibold text-[#343C6A] dark:text-slate-100">{ord.customer_name}</p>
-                      <p className="text-[11px] text-[#718EBF] dark:text-slate-400">
+                      <p className="font-semibold text-slate-700 dark:text-slate-100">{ord.customer_name}</p>
+                      <p className="text-[11px] text-slate-400 dark:text-slate-400">
                         {ord.sale_type} • {ord.delivery_mode === "pickup" ? "Retirada" : "Entrega"}
                       </p>
                     </td>
-                    <td className="px-2.5 py-2 text-xs text-[#718EBF] dark:text-slate-400">
+                    <td className="px-2.5 py-2 text-xs text-slate-400 dark:text-slate-400">
                       {ord.items.map((it) => (
                         <div key={it.id}>
                           {formatNumber(it.quantity)}x ({it.origin_type === "third_party" ? "Revenda" : "Próprio"})
@@ -516,7 +516,7 @@ export function SalesPage() {
                     </td>
                     <td className="px-2.5 py-2">
                       {ord.status === "cancelado" ? (
-                        <span className="rounded-full bg-rose-50 px-2.5 py-1 text-xs font-semibold text-[#FE5C73]">
+                        <span className="rounded-full bg-rose-50 px-2.5 py-1 text-xs font-semibold text-[#F43F5E]">
                           cancelado
                         </span>
                       ) : canUpdate ? (
@@ -525,7 +525,7 @@ export function SalesPage() {
                           onChange={(e) =>
                             updateStatus.mutate({ id: ord.id, status: e.target.value })
                           }
-                          className="rounded-lg border border-[#DFEAF2] dark:border-slate-700 bg-[#F5F7FA] px-2 py-1 text-xs font-semibold text-[#343C6A] dark:text-slate-100"
+                          className="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 px-2 py-1 text-xs font-semibold text-slate-700 dark:text-slate-100"
                         >
                           {ORDER_STATUSES.map((s) => (
                             <option key={s} value={s}>
@@ -537,7 +537,7 @@ export function SalesPage() {
                         <span>{ord.status}</span>
                       )}
                     </td>
-                    <td className="px-2.5 py-2 font-bold text-[#343C6A] dark:text-slate-100">
+                    <td className="px-2.5 py-2 font-bold text-slate-700 dark:text-slate-100">
                       {formatBRL(ord.total_amount)}
                     </td>
                     <td className="px-2.5 py-2 text-right">
@@ -547,7 +547,7 @@ export function SalesPage() {
                             type="button"
                             title="Repetir pedido"
                             onClick={() => handleRepeatOrder(ord)}
-                            className="rounded-lg bg-[#F5F7FA] p-1.5 text-[#2D60FF] hover:bg-blue-50"
+                            className="rounded-lg bg-slate-50 p-1.5 text-[#5B5CE6] hover:bg-blue-50"
                           >
                             <RefreshCw className="h-3.5 w-3.5" />
                           </button>
@@ -573,7 +573,7 @@ export function SalesPage() {
                                 cancelOrder.mutate({ id: ord.id, reason: reason.trim() });
                               }
                             }}
-                            className="rounded-lg bg-rose-50 p-1.5 text-[#FE5C73] hover:bg-rose-100"
+                            className="rounded-lg bg-rose-50 p-1.5 text-[#F43F5E] hover:bg-rose-100"
                           >
                             <XCircle className="h-3.5 w-3.5" />
                           </button>

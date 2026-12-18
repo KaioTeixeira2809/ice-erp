@@ -124,19 +124,19 @@ export function ImportAndReconciliationPage() {
     <div className="space-y-4">
       <div className="grid gap-4 lg:grid-cols-2">
         {/* Importação de Planilhas */}
-        <div className="space-y-3 rounded-2xl border border-[#E6EFF5] bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#343C6A] dark:text-white">
-            <FileSpreadsheet className="h-4 w-4 text-[#2D60FF]" />
+        <div className="space-y-3 rounded-xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-white">
+            <FileSpreadsheet className="h-4 w-4 text-[#5B5CE6]" />
             Importar Planilha (CSV / Excel) com Validação
           </div>
-          <p className="text-[11px] text-[#718EBF] dark:text-slate-400">
+          <p className="text-[11px] text-slate-400 dark:text-slate-400">
             Clientes (colunas: nome, tipo, whatsapp, bairro) ou Produtos (sku, nome, preco, peso_kg).
           </p>
           <div className="flex flex-wrap items-center gap-2">
             <select
               value={target}
               onChange={(e) => setTarget(e.target.value as "customers" | "products")}
-              className="rounded-lg border border-[#DFEAF2] px-2.5 py-1.5 text-xs"
+              className="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs"
             >
               <option value="customers">Clientes</option>
               <option value="products">Produtos</option>
@@ -157,14 +157,14 @@ export function ImportAndReconciliationPage() {
             <div className="space-y-2 text-xs">
               <div className="flex items-center justify-between">
                 <span>
-                  Válidas: <strong className="text-[#16DBAA]">{preview.valid_rows}</strong> •
-                  Inválidas: <strong className="text-[#FE5C73]">{preview.invalid_rows}</strong>
+                  Válidas: <strong className="text-[#10B981]">{preview.valid_rows}</strong> •
+                  Inválidas: <strong className="text-[#F43F5E]">{preview.invalid_rows}</strong>
                 </span>
                 {preview.valid_rows > 0 && (
                   <button
                     type="button"
                     onClick={() => commitImport.mutate()}
-                    className="rounded-lg bg-[#17479E] px-3 py-1 font-semibold text-white"
+                    className="rounded-lg bg-[#5B5CE6] px-3 py-1 font-semibold text-white"
                   >
                     Importar Válidas
                   </button>
@@ -174,15 +174,15 @@ export function ImportAndReconciliationPage() {
                 {preview.rows.map((r) => (
                   <div
                     key={r.row_number}
-                    className="flex items-center justify-between rounded-lg bg-[#F5F7FA] px-2.5 py-1.5 text-[11px] dark:bg-slate-800"
+                    className="flex items-center justify-between rounded-lg bg-slate-50 px-2.5 py-1.5 text-[11px] dark:bg-slate-800"
                   >
                     <span className="truncate">
                       L{r.row_number}: {JSON.stringify(r.data)}
                     </span>
                     {r.valid ? (
-                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#16DBAA]" />
+                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#10B981]" />
                     ) : (
-                      <span className="flex items-center gap-1 text-[#FE5C73]">
+                      <span className="flex items-center gap-1 text-[#F43F5E]">
                         <XCircle className="h-3.5 w-3.5 shrink-0" />
                         {r.error}
                       </span>
@@ -195,16 +195,16 @@ export function ImportAndReconciliationPage() {
         </div>
 
         {/* Conciliação Bancária OFX / CSV */}
-        <div className="space-y-3 rounded-2xl border border-[#E6EFF5] bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#343C6A] dark:text-white">
-            <Landmark className="h-4 w-4 text-[#16DBAA]" />
+        <div className="space-y-3 rounded-xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-white">
+            <Landmark className="h-4 w-4 text-[#10B981]" />
             Conciliação de Extrato Bancário (OFX / CSV)
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <select
               value={bankAccId || accounts[0]?.id || ""}
               onChange={(e) => setBankAccId(e.target.value)}
-              className="rounded-lg border border-[#DFEAF2] px-2.5 py-1.5 text-xs"
+              className="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs"
             >
               {accounts.map((a) => (
                 <option key={a.id} value={a.id}>
@@ -224,20 +224,20 @@ export function ImportAndReconciliationPage() {
               {bankLines.map((ln) => (
                 <div
                   key={ln.line_no}
-                  className="flex items-center justify-between gap-2 rounded-lg bg-[#F5F7FA] px-3 py-2 dark:bg-slate-800"
+                  className="flex items-center justify-between gap-2 rounded-lg bg-slate-50 px-3 py-2 dark:bg-slate-800"
                 >
                   <div className="min-w-0">
                     <p className="truncate font-semibold">
                       {ln.tx_date} • {ln.description}
                     </p>
-                    <p className="text-[11px] text-[#718EBF] dark:text-slate-400">
+                    <p className="text-[11px] text-slate-400 dark:text-slate-400">
                       {ln.matched_description ?? "Não encontrado no caixa interno"}
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
                     <span
                       className={`font-bold ${
-                        ln.direction === "inflow" ? "text-[#16DBAA]" : "text-[#FE5C73]"
+                        ln.direction === "inflow" ? "text-[#10B981]" : "text-[#F43F5E]"
                       }`}
                     >
                       {ln.direction === "inflow" ? "+" : "-"}
@@ -247,12 +247,12 @@ export function ImportAndReconciliationPage() {
                       <button
                         type="button"
                         onClick={() => commitBankLine.mutate(ln)}
-                        className="rounded bg-[#17479E] px-2 py-1 text-[10px] font-semibold text-white"
+                        className="rounded bg-[#5B5CE6] px-2 py-1 text-[10px] font-semibold text-white"
                       >
                         Lançar
                       </button>
                     ) : (
-                      <span className="text-[10px] font-bold text-[#16DBAA]">OK</span>
+                      <span className="text-[10px] font-bold text-[#10B981]">OK</span>
                     )}
                   </div>
                 </div>

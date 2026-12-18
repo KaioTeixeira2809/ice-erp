@@ -120,13 +120,13 @@ export function ProductionAndMachinesPage() {
               e.preventDefault();
               createBatch.mutate();
             }}
-            className="space-y-3 rounded-2xl border border-[#E6EFF5] bg-white p-4 dark:border-slate-800 dark:bg-[#111827]"
+            className="space-y-3 rounded-xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-[#111827]"
           >
-            <div className="flex items-center gap-2 text-sm font-bold text-[#343C6A] dark:text-slate-100">
-              <Factory className="h-4 w-4 text-[#2D60FF]" />
+            <div className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-100">
+              <Factory className="h-4 w-4 text-[#5B5CE6]" />
               Registrar Lote de Produção Própria
             </div>
-            <p className="text-xs text-[#718EBF] dark:text-slate-400">
+            <p className="text-xs text-slate-400 dark:text-slate-400">
               Alimenta estoque como Produção Própria, baixa insumos e registra perdas automaticamente.
             </p>
             <div className="grid gap-3 sm:grid-cols-2">
@@ -134,7 +134,7 @@ export function ProductionAndMachinesPage() {
                 required
                 value={productId}
                 onChange={(e) => setProductId(e.target.value)}
-                className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+                className="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
               >
                 <option value="">Produto acabado *</option>
                 {iceProducts.map((p) => (
@@ -146,7 +146,7 @@ export function ProductionAndMachinesPage() {
               <select
                 value={machineId}
                 onChange={(e) => setMachineId(e.target.value)}
-                className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+                className="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
               >
                 <option value="">Máquina (opcional)</option>
                 {machines.map((m) => (
@@ -165,7 +165,7 @@ export function ProductionAndMachinesPage() {
                   setProduced(e.target.value);
                   setApproved(String(Math.max(0, Number(e.target.value) - Number(lost))));
                 }}
-                className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+                className="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
               />
               <div className="grid grid-cols-2 gap-2">
                 <input
@@ -174,7 +174,7 @@ export function ProductionAndMachinesPage() {
                   placeholder="Aprovado"
                   value={approved}
                   onChange={(e) => setApproved(e.target.value)}
-                  className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-2.5 py-2 text-sm"
+                  className="rounded-xl border border-slate-200 dark:border-slate-700 px-2.5 py-2 text-xs"
                 />
                 <input
                   type="number"
@@ -182,13 +182,13 @@ export function ProductionAndMachinesPage() {
                   placeholder="Perda"
                   value={lost}
                   onChange={(e) => setLost(e.target.value)}
-                  className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-2.5 py-2 text-sm"
+                  className="rounded-xl border border-slate-200 dark:border-slate-700 px-2.5 py-2 text-xs"
                 />
               </div>
               <select
                 value={supplyId}
                 onChange={(e) => setSupplyId(e.target.value)}
-                className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+                className="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
               >
                 <option value="">Embalagem consumida (opcional)</option>
                 {supplyProducts.map((s) => (
@@ -204,7 +204,7 @@ export function ProductionAndMachinesPage() {
                   placeholder="Qtd emb."
                   value={supplyQty}
                   onChange={(e) => setSupplyQty(e.target.value)}
-                  className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-2.5 py-2 text-sm"
+                  className="rounded-xl border border-slate-200 dark:border-slate-700 px-2.5 py-2 text-xs"
                 />
                 <input
                   type="number"
@@ -212,14 +212,14 @@ export function ProductionAndMachinesPage() {
                   placeholder="Custo unit."
                   value={unitCost}
                   onChange={(e) => setUnitCost(e.target.value)}
-                  className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-2.5 py-2 text-sm"
+                  className="rounded-xl border border-slate-200 dark:border-slate-700 px-2.5 py-2 text-xs"
                 />
               </div>
             </div>
             <button
               type="submit"
               disabled={createBatch.isPending}
-              className="rounded-xl bg-[#17479E] px-4 py-2 text-xs font-semibold text-white"
+              className="rounded-xl bg-[#5B5CE6] px-3 py-1.5 text-[11px] font-medium text-white"
             >
               Lançar Produção Concluída
             </button>
@@ -232,13 +232,13 @@ export function ProductionAndMachinesPage() {
               e.preventDefault();
               createMachine.mutate();
             }}
-            className="space-y-3 rounded-2xl border border-[#E6EFF5] bg-white p-4 dark:border-slate-800 dark:bg-[#111827]"
+            className="space-y-3 rounded-xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-[#111827]"
           >
-            <div className="flex items-center gap-2 text-sm font-bold text-[#343C6A] dark:text-slate-100">
-              <PlusCircle className="h-4 w-4 text-[#16DBAA]" />
+            <div className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-100">
+              <PlusCircle className="h-4 w-4 text-[#10B981]" />
               Cadastrar Máquina / Equipamento
             </div>
-            <p className="text-xs text-[#718EBF] dark:text-slate-400">
+            <p className="text-xs text-slate-400 dark:text-slate-400">
               Informe os parâmetros reais levantados para calcular a capacidade instalada.
             </p>
             <input
@@ -246,7 +246,7 @@ export function ProductionAndMachinesPage() {
               placeholder="Identificação (ex: Máquina Cubo 01)"
               value={mName}
               onChange={(e) => setMName(e.target.value)}
-              className="w-full rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+              className="w-full rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
             />
             <div className="grid gap-3 sm:grid-cols-2">
               <input
@@ -254,25 +254,25 @@ export function ProductionAndMachinesPage() {
                 placeholder="Capacidade nominal (kg/dia)"
                 value={mCap}
                 onChange={(e) => setMCap(e.target.value)}
-                className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+                className="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
               />
               <input
                 type="number"
                 placeholder="Valor investido (R$)"
                 value={mValue}
                 onChange={(e) => setMValue(e.target.value)}
-                className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+                className="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
               />
             </div>
             <button
               type="submit"
-              className="rounded-xl bg-[#16DBAA] px-4 py-2 text-xs font-semibold text-white"
+              className="rounded-xl bg-[#10B981] px-3 py-1.5 text-[11px] font-medium text-white"
             >
               Salvar Equipamento
             </button>
 
             <div className="pt-2">
-              <p className="mb-2 flex items-center gap-1.5 text-xs font-bold text-[#718EBF] dark:text-slate-400">
+              <p className="mb-2 flex items-center gap-1.5 text-xs font-bold text-slate-400 dark:text-slate-400">
                 <Wrench className="h-3.5 w-3.5" />
                 Máquinas Cadastradas ({machines.length})
               </p>
@@ -280,10 +280,10 @@ export function ProductionAndMachinesPage() {
                 {machines.map((m) => (
                   <div
                     key={m.id}
-                    className="flex items-center justify-between rounded-lg bg-[#F5F7FA] px-3 py-1.5 dark:bg-slate-800/70"
+                    className="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-1.5 dark:bg-slate-800/70"
                   >
-                    <span className="font-semibold text-[#343C6A] dark:text-slate-100">{m.name}</span>
-                    <span className="text-[#718EBF] dark:text-slate-400">
+                    <span className="font-semibold text-slate-700 dark:text-slate-100">{m.name}</span>
+                    <span className="text-slate-400 dark:text-slate-400">
                       {m.nominal_capacity_kg_day ? `${formatNumber(m.nominal_capacity_kg_day)} kg/dia` : "Cap. a levantar"} •{" "}
                       {formatBRL(m.investment_value)}
                     </span>
@@ -296,11 +296,11 @@ export function ProductionAndMachinesPage() {
       </div>
 
       {/* Lotes Recentes */}
-      <div className="rounded-2xl border border-[#E6EFF5] bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
-        <h2 className="mb-4 text-base font-bold text-[#343C6A] dark:text-slate-100">Lotes de Produção ({batches.length})</h2>
+      <div className="rounded-xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
+        <h2 className="mb-4 text-xs font-semibold uppercase tracking-wide text-slate-700 dark:text-slate-100">Lotes de Produção ({batches.length})</h2>
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs sm:text-sm">
-            <thead className="border-b border-[#E6EFF5] text-[11px] uppercase text-[#718EBF] dark:border-slate-800 dark:text-slate-400">
+          <table className="w-full text-left text-xs sm:text-xs">
+            <thead className="border-b border-slate-200/80 text-[11px] uppercase text-slate-400 dark:border-slate-800 dark:text-slate-400">
               <tr>
                 <th className="px-2.5 py-2">Lote</th>
                 <th className="px-2.5 py-2">Produto</th>
@@ -310,21 +310,21 @@ export function ProductionAndMachinesPage() {
                 <th className="px-2.5 py-2">Data</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#F2F4F7] dark:divide-slate-800">
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               {batches.map((b) => {
                 const prod = products.find((p) => p.id === b.product_id);
                 return (
                   <tr key={b.id}>
-                    <td className="px-2.5 py-2 font-mono text-xs font-bold text-[#2D60FF]">
+                    <td className="px-2.5 py-2 font-mono text-xs font-bold text-[#5B5CE6]">
                       {b.batch_code}
                     </td>
                     <td className="px-2.5 py-2 font-semibold">{prod?.name ?? "—"}</td>
                     <td className="px-2.5 py-2">{formatNumber(b.produced_quantity)}</td>
-                    <td className="px-2.5 py-2 font-bold text-[#16DBAA]">
+                    <td className="px-2.5 py-2 font-bold text-[#10B981]">
                       {formatNumber(b.approved_quantity)}
                     </td>
-                    <td className="px-2.5 py-2 text-[#FE5C73]">{formatNumber(b.lost_quantity)}</td>
-                    <td className="px-2.5 py-2 text-xs text-[#718EBF] dark:text-slate-400">
+                    <td className="px-2.5 py-2 text-[#F43F5E]">{formatNumber(b.lost_quantity)}</td>
+                    <td className="px-2.5 py-2 text-xs text-slate-400 dark:text-slate-400">
                       {formatDateTimeBR(b.finished_at)}
                     </td>
                   </tr>

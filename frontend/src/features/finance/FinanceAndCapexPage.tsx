@@ -201,7 +201,7 @@ export function FinanceAndCapexPage() {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex rounded-xl border border-[#E6EFF5] bg-white p-1 dark:border-slate-800 dark:bg-[#111827]">
+        <div className="inline-flex rounded-xl border border-slate-200/80 bg-white p-1 dark:border-slate-800 dark:bg-[#111827]">
           {[
             ["cashflow", "Fluxo & Contas"],
             ["receivables", "A Receber"],
@@ -213,7 +213,7 @@ export function FinanceAndCapexPage() {
               type="button"
               onClick={() => setTab(key as typeof tab)}
               className={`rounded-xl px-3.5 py-2 text-xs font-semibold ${
-                tab === key ? "bg-[#17479E] text-white" : "text-[#718EBF] dark:text-slate-400"
+                tab === key ? "bg-[#5B5CE6] text-white" : "text-slate-400 dark:text-slate-400"
               }`}
             >
               {label}
@@ -223,11 +223,11 @@ export function FinanceAndCapexPage() {
 
         {accounts.length > 0 && (
           <div className="flex items-center gap-2 text-xs">
-            <span className="font-semibold text-[#718EBF] dark:text-slate-400">Conta p/ Baixas:</span>
+            <span className="font-semibold text-slate-400 dark:text-slate-400">Conta p/ Baixas:</span>
             <select
               value={defaultAccountId}
               onChange={(e) => setSelectedAccountId(e.target.value)}
-              className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 bg-white px-3 py-1.5 text-xs font-semibold"
+              className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white px-3 py-1.5 text-xs font-semibold"
             >
               {accounts.map((a) => (
                 <option key={a.id} value={a.id}>
@@ -242,37 +242,37 @@ export function FinanceAndCapexPage() {
       {tab === "cashflow" && summary && (
         <div className="space-y-4">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-[22px] bg-[#17479E] dark:bg-blue-900 p-5 text-white">
+            <div className="rounded-[22px] bg-[#5B5CE6] dark:bg-blue-900 p-5 text-white">
               <p className="text-xs text-white/80">Saldo Realizado Disponível</p>
-              <p className="mt-1 text-lg font-bold">{formatBRL(summary.total_available_balance)}</p>
+              <p className="mt-1 text-xs font-semibold">{formatBRL(summary.total_available_balance)}</p>
               <p className="mt-1 text-[11px] text-white/75">
                 Projeção futura: {formatBRL(summary.projected_balance)}
               </p>
             </div>
-            <div className="rounded-2xl border border-[#E6EFF5] bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
-              <p className="text-xs text-[#718EBF] dark:text-slate-400">Entradas Realizadas</p>
-              <p className="mt-1 text-xl font-bold text-[#16DBAA]">
+            <div className="rounded-xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
+              <p className="text-xs text-slate-400 dark:text-slate-400">Entradas Realizadas</p>
+              <p className="mt-1 text-xl font-bold text-[#10B981]">
                 {formatBRL(summary.realized_inflows)}
               </p>
-              <p className="mt-1 text-[11px] text-[#718EBF] dark:text-slate-400">
+              <p className="mt-1 text-[11px] text-slate-400 dark:text-slate-400">
                 A receber: {formatBRL(summary.open_receivables)}
               </p>
             </div>
-            <div className="rounded-2xl border border-[#E6EFF5] bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
-              <p className="text-xs text-[#718EBF] dark:text-slate-400">Saídas Realizadas</p>
-              <p className="mt-1 text-xl font-bold text-[#FE5C73]">
+            <div className="rounded-xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
+              <p className="text-xs text-slate-400 dark:text-slate-400">Saídas Realizadas</p>
+              <p className="mt-1 text-xl font-bold text-[#F43F5E]">
                 {formatBRL(summary.realized_outflows)}
               </p>
-              <p className="mt-1 text-[11px] text-[#718EBF] dark:text-slate-400">
+              <p className="mt-1 text-[11px] text-slate-400 dark:text-slate-400">
                 A pagar: {formatBRL(summary.open_payables)}
               </p>
             </div>
-            <div className="rounded-2xl border border-[#E6EFF5] bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
-              <p className="text-xs text-[#718EBF] dark:text-slate-400">Inadimplência Vencida</p>
-              <p className="mt-1 text-xl font-bold text-[#FE5C73]">
+            <div className="rounded-xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
+              <p className="text-xs text-slate-400 dark:text-slate-400">Inadimplência Vencida</p>
+              <p className="mt-1 text-xl font-bold text-[#F43F5E]">
                 {formatBRL(summary.overdue_receivables)}
               </p>
-              <p className="mt-1 text-[11px] text-[#718EBF] dark:text-slate-400">
+              <p className="mt-1 text-[11px] text-slate-400 dark:text-slate-400">
                 Pagar vencido: {formatBRL(summary.overdue_payables)}
               </p>
             </div>
@@ -282,18 +282,18 @@ export function FinanceAndCapexPage() {
             {accounts.map((a) => (
               <div
                 key={a.id}
-                className="flex items-center justify-between rounded-2xl border border-[#E6EFF5] bg-white p-4 dark:border-slate-800 dark:bg-[#111827]"
+                className="flex items-center justify-between rounded-xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-[#111827]"
               >
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E7EDFF] text-[#2D60FF]">
-                    <Landmark className="h-5 w-5" />
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E7EDFF] text-[#5B5CE6]">
+                    <Landmark className="h-4 w-4" />
                   </div>
                   <div>
-                    <p className="text-sm font-bold text-[#343C6A] dark:text-slate-100">{a.name}</p>
-                    <p className="text-xs text-[#718EBF] dark:text-slate-400">{a.account_type}</p>
+                    <p className="text-xs font-semibold text-slate-700 dark:text-slate-100">{a.name}</p>
+                    <p className="text-xs text-slate-400 dark:text-slate-400">{a.account_type}</p>
                   </div>
                 </div>
-                <p className="text-lg font-bold text-[#343C6A] dark:text-slate-100">{formatBRL(a.current_balance)}</p>
+                <p className="text-xs font-semibold text-slate-700 dark:text-slate-100">{formatBRL(a.current_balance)}</p>
               </div>
             ))}
           </div>
@@ -301,14 +301,14 @@ export function FinanceAndCapexPage() {
       )}
 
       {tab === "receivables" && (
-        <div className="rounded-2xl border border-[#E6EFF5] bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
-          <h2 className="mb-4 flex items-center gap-2 text-base font-bold text-[#343C6A] dark:text-slate-100">
-            <Wallet className="h-5 w-5 text-[#16DBAA]" />
+        <div className="rounded-xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
+          <h2 className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-700 dark:text-slate-100">
+            <Wallet className="h-4 w-4 text-[#10B981]" />
             Contas a Receber
           </h2>
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs sm:text-sm">
-              <thead className="border-b border-[#E6EFF5] text-[11px] uppercase text-[#718EBF] dark:border-slate-800 dark:text-slate-400">
+            <table className="w-full text-left text-xs sm:text-xs">
+              <thead className="border-b border-slate-200/80 text-[11px] uppercase text-slate-400 dark:border-slate-800 dark:text-slate-400">
                 <tr>
                   <th className="px-2.5 py-2">Descrição / Cliente</th>
                   <th className="px-2.5 py-2">Vencimento</th>
@@ -317,12 +317,12 @@ export function FinanceAndCapexPage() {
                   {canManage && <th className="px-2.5 py-2 text-right">Baixar</th>}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#F2F4F7] dark:divide-slate-800">
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                 {receivables.map((r) => (
                   <tr key={r.id}>
                     <td className="px-2.5 py-2">
-                      <p className="font-semibold text-[#343C6A] dark:text-slate-100">{r.description}</p>
-                      <p className="text-xs text-[#718EBF] dark:text-slate-400">{r.customer_name ?? "—"}</p>
+                      <p className="font-semibold text-slate-700 dark:text-slate-100">{r.description}</p>
+                      <p className="text-xs text-slate-400 dark:text-slate-400">{r.customer_name ?? "—"}</p>
                     </td>
                     <td className="px-2.5 py-2 text-xs">{formatDateBR(r.due_date)}</td>
                     <td className="px-2.5 py-2 font-bold">{formatBRL(r.remaining_amount)}</td>
@@ -341,7 +341,7 @@ export function FinanceAndCapexPage() {
                                 settleRec.mutate({ id: r.id, amount: val });
                               }
                             }}
-                            className="rounded-lg bg-[#16DBAA] px-3 py-1.5 text-xs font-semibold text-white"
+                            className="rounded-lg bg-[#10B981] px-3 py-1.5 text-xs font-semibold text-white"
                           >
                             Receber
                           </button>
@@ -364,26 +364,26 @@ export function FinanceAndCapexPage() {
                 e.preventDefault();
                 createPayable.mutate();
               }}
-              className="grid gap-3 rounded-2xl border border-[#E6EFF5] bg-white p-4 dark:border-slate-800 dark:bg-[#111827] sm:grid-cols-5"
+              className="grid gap-3 rounded-xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-[#111827] sm:grid-cols-5"
             >
               <input
                 required
                 placeholder="Favorecido (ex: CEMIG)"
                 value={payBenef}
                 onChange={(e) => setPayBenef(e.target.value)}
-                className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+                className="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
               />
               <input
                 required
                 placeholder="Descrição da despesa"
                 value={payDesc}
                 onChange={(e) => setPayDesc(e.target.value)}
-                className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+                className="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
               />
               <select
                 value={payCatId}
                 onChange={(e) => setPayCatId(e.target.value)}
-                className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+                className="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
               >
                 <option value="">Categoria...</option>
                 {categories.map((c) => (
@@ -397,7 +397,7 @@ export function FinanceAndCapexPage() {
                   type="date"
                   value={payDue}
                   onChange={(e) => setPayDue(e.target.value)}
-                  className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-2 py-2 text-xs"
+                  className="rounded-xl border border-slate-200 dark:border-slate-700 px-2 py-2 text-xs"
                 />
                 <input
                   type="number"
@@ -406,23 +406,23 @@ export function FinanceAndCapexPage() {
                   placeholder="Valor"
                   value={payAmount}
                   onChange={(e) => setPayAmount(e.target.value)}
-                  className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-2 py-2 text-sm"
+                  className="rounded-xl border border-slate-200 dark:border-slate-700 px-2 py-2 text-xs"
                 />
               </div>
               <button
                 type="submit"
-                className="rounded-xl bg-[#17479E] px-4 py-2 text-xs font-semibold text-white"
+                className="rounded-xl bg-[#5B5CE6] px-3 py-1.5 text-[11px] font-medium text-white"
               >
                 Lançar Conta
               </button>
             </form>
           )}
 
-          <div className="rounded-2xl border border-[#E6EFF5] bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
-            <h2 className="mb-4 text-base font-bold text-[#343C6A] dark:text-slate-100">Contas a Pagar</h2>
+          <div className="rounded-xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
+            <h2 className="mb-4 text-xs font-semibold uppercase tracking-wide text-slate-700 dark:text-slate-100">Contas a Pagar</h2>
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs sm:text-sm">
-                <thead className="border-b border-[#E6EFF5] text-[11px] uppercase text-[#718EBF] dark:border-slate-800 dark:text-slate-400">
+              <table className="w-full text-left text-xs sm:text-xs">
+                <thead className="border-b border-slate-200/80 text-[11px] uppercase text-slate-400 dark:border-slate-800 dark:text-slate-400">
                   <tr>
                     <th className="px-2.5 py-2">Favorecido / Descrição</th>
                     <th className="px-2.5 py-2">Categoria</th>
@@ -432,16 +432,16 @@ export function FinanceAndCapexPage() {
                     {canManage && <th className="px-2.5 py-2 text-right">Pagar</th>}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#F2F4F7] dark:divide-slate-800">
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                   {payables.map((p) => (
                     <tr key={p.id}>
                       <td className="px-2.5 py-2">
                         <p className="font-semibold">{p.beneficiary_name}</p>
-                        <p className="text-xs text-[#718EBF] dark:text-slate-400">{p.description}</p>
+                        <p className="text-xs text-slate-400 dark:text-slate-400">{p.description}</p>
                       </td>
-                      <td className="px-2.5 py-2 text-xs text-[#718EBF] dark:text-slate-400">{p.category_name ?? "—"}</td>
+                      <td className="px-2.5 py-2 text-xs text-slate-400 dark:text-slate-400">{p.category_name ?? "—"}</td>
                       <td className="px-2.5 py-2 text-xs">{formatDateBR(p.due_date)}</td>
-                      <td className="px-2.5 py-2 font-bold text-[#FE5C73]">
+                      <td className="px-2.5 py-2 font-bold text-[#F43F5E]">
                         {formatBRL(p.remaining_amount)}
                       </td>
                       <td className="px-2.5 py-2">{p.status}</td>
@@ -459,7 +459,7 @@ export function FinanceAndCapexPage() {
                                   settlePay.mutate({ id: p.id, amount: val });
                                 }
                               }}
-                              className="rounded-lg bg-[#FE5C73] px-3 py-1.5 text-xs font-semibold text-white"
+                              className="rounded-lg bg-[#F43F5E] px-3 py-1.5 text-xs font-semibold text-white"
                             >
                               Pagar
                             </button>
@@ -479,37 +479,37 @@ export function FinanceAndCapexPage() {
         <div className="space-y-4">
           {strategic && (
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              <div className="rounded-2xl border border-[#E6EFF5] bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
-                <p className="text-xs text-[#718EBF] dark:text-slate-400">CAPEX Total Investido</p>
-                <p className="mt-1 text-xl font-bold text-[#343C6A] dark:text-slate-100">
+              <div className="rounded-xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
+                <p className="text-xs text-slate-400 dark:text-slate-400">CAPEX Total Investido</p>
+                <p className="mt-1 text-xl font-bold text-slate-700 dark:text-slate-100">
                   {formatBRL(strategic.total_capex)}
                 </p>
-                <p className="mt-1 text-[11px] text-[#718EBF] dark:text-slate-400">
+                <p className="mt-1 text-[11px] text-slate-400 dark:text-slate-400">
                   Depreciação/mês: {formatBRL(strategic.monthly_depreciation)}
                 </p>
               </div>
-              <div className="rounded-2xl border border-[#E6EFF5] bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
-                <p className="text-xs text-[#718EBF] dark:text-slate-400">Payback ({strategic.recovery_pct}%)</p>
-                <p className="mt-1 text-xl font-bold text-[#16DBAA]">
+              <div className="rounded-xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
+                <p className="text-xs text-slate-400 dark:text-slate-400">Payback ({strategic.recovery_pct}%)</p>
+                <p className="mt-1 text-xl font-bold text-[#10B981]">
                   Falta {formatBRL(strategic.remaining_to_recover)}
                 </p>
-                <p className="mt-1 text-[11px] text-[#718EBF] dark:text-slate-400">{strategic.payback_status}</p>
+                <p className="mt-1 text-[11px] text-slate-400 dark:text-slate-400">{strategic.payback_status}</p>
               </div>
-              <div className="rounded-2xl border border-[#E6EFF5] bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
-                <p className="text-xs text-[#718EBF] dark:text-slate-400">ROI Acumulado</p>
-                <p className="mt-1 text-xl font-bold text-[#17479E]">
+              <div className="rounded-xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
+                <p className="text-xs text-slate-400 dark:text-slate-400">ROI Acumulado</p>
+                <p className="mt-1 text-xl font-bold text-[#5B5CE6]">
                   {formatNumber(strategic.roi_pct, 1)}%
                 </p>
-                <p className="mt-1 text-[11px] text-[#718EBF] dark:text-slate-400">
+                <p className="mt-1 text-[11px] text-slate-400 dark:text-slate-400">
                   Caixa líquido: {formatBRL(strategic.cumulative_net_cash_return)}
                 </p>
               </div>
-              <div className="rounded-2xl border border-[#E6EFF5] bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
-                <p className="text-xs text-[#718EBF] dark:text-slate-400">Ponto de Equilíbrio</p>
-                <p className="mt-1 text-xl font-bold text-[#343C6A] dark:text-slate-100">
+              <div className="rounded-xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
+                <p className="text-xs text-slate-400 dark:text-slate-400">Ponto de Equilíbrio</p>
+                <p className="mt-1 text-xl font-bold text-slate-700 dark:text-slate-100">
                   {strategic.break_even_revenue ? formatBRL(strategic.break_even_revenue) : "Aguardando base"}
                 </p>
-                <p className="mt-1 text-[11px] text-[#718EBF] dark:text-slate-400">
+                <p className="mt-1 text-[11px] text-slate-400 dark:text-slate-400">
                   Custos fixos: {formatBRL(strategic.fixed_costs_period)}
                 </p>
               </div>
@@ -522,15 +522,15 @@ export function FinanceAndCapexPage() {
                 e.preventDefault();
                 createCapex.mutate();
               }}
-              className="flex flex-wrap items-center gap-3 rounded-2xl border border-[#E6EFF5] bg-white p-4 dark:border-slate-800 dark:bg-[#111827]"
+              className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-[#111827]"
             >
-              <TrendingUp className="h-5 w-5 text-[#2D60FF]" />
+              <TrendingUp className="h-4 w-4 text-[#5B5CE6]" />
               <input
                 required
                 placeholder="Descrição CAPEX (ex: Máquinas e Estrutura Inicial)"
                 value={capDesc}
                 onChange={(e) => setCapDesc(e.target.value)}
-                className="min-w-64 flex-1 rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+                className="min-w-64 flex-1 rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
               />
               <input
                 type="number"
@@ -538,11 +538,11 @@ export function FinanceAndCapexPage() {
                 required
                 value={capAmount}
                 onChange={(e) => setCapAmount(e.target.value)}
-                className="w-36 rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+                className="w-36 rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
               />
               <button
                 type="submit"
-                className="rounded-xl bg-[#17479E] px-4 py-2 text-xs font-semibold text-white"
+                className="rounded-xl bg-[#5B5CE6] px-3 py-1.5 text-[11px] font-medium text-white"
               >
                 Registrar Investimento CAPEX
               </button>
@@ -550,13 +550,13 @@ export function FinanceAndCapexPage() {
           )}
 
           {/* Comparativo Custo Próprio vs Revenda */}
-          <div className="rounded-2xl border border-[#E6EFF5] bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
-            <h2 className="mb-3 text-base font-bold text-[#343C6A] dark:text-slate-100">
+          <div className="rounded-xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
+            <h2 className="mb-3 text-xs font-semibold uppercase tracking-wide text-slate-700 dark:text-slate-100">
               Rentabilidade por Produto (Próprio vs Revenda)
             </h2>
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs sm:text-sm">
-                <thead className="border-b border-[#E6EFF5] text-[11px] uppercase text-[#718EBF] dark:border-slate-800 dark:text-slate-400">
+              <table className="w-full text-left text-xs sm:text-xs">
+                <thead className="border-b border-slate-200/80 text-[11px] uppercase text-slate-400 dark:border-slate-800 dark:text-slate-400">
                   <tr>
                     <th className="px-2.5 py-2">Produto</th>
                     <th className="px-2.5 py-2">Custo Próprio</th>
@@ -566,7 +566,7 @@ export function FinanceAndCapexPage() {
                     <th className="px-2.5 py-2">Qualidade do Dado</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#F2F4F7] dark:divide-slate-800">
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                   {profitability.map((pr) => (
                     <tr key={pr.product_id}>
                       <td className="px-2.5 py-2 font-bold">{pr.product_name}</td>
@@ -577,9 +577,9 @@ export function FinanceAndCapexPage() {
                         {pr.third_party_unit_cost ? formatBRL(pr.third_party_unit_cost) : "—"}
                       </td>
                       <td className="px-2.5 py-2">{formatBRL(pr.avg_sale_price)}</td>
-                      <td className="px-2.5 py-2 font-bold text-[#16DBAA]">{pr.margin_pct}%</td>
+                      <td className="px-2.5 py-2 font-bold text-[#10B981]">{pr.margin_pct}%</td>
                       <td className="px-2.5 py-2">
-                        <span className="rounded-full bg-[#F5F7FA] px-2.5 py-0.5 text-xs font-semibold text-[#343C6A] dark:text-slate-100">
+                        <span className="rounded-full bg-slate-50 px-2.5 py-0.5 text-xs font-semibold text-slate-700 dark:text-slate-100">
                           {pr.confidence_label}
                         </span>
                       </td>

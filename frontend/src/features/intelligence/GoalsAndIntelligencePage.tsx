@@ -79,7 +79,7 @@ interface AssistantAnswer {
 const LIGHT_STYLES: Record<string, string> = {
   green: "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-900",
   yellow: "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-900",
-  red: "bg-rose-50 text-[#FE5C73] border-rose-200 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-900",
+  red: "bg-rose-50 text-[#F43F5E] border-rose-200 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-900",
   gray: "bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700",
 };
 
@@ -155,8 +155,8 @@ export function GoalsAndIntelligencePage() {
   return (
     <div className="space-y-4">
       {/* Assistente Analítico Read-Only */}
-      <div className="rounded-2xl border border-[#E6EFF5] bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
-        <div className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#2D60FF] dark:text-sky-400">
+      <div className="rounded-xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
+        <div className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#5B5CE6] dark:text-sky-400">
           <MessageSquare className="h-4 w-4" />
           Pergunte sobre sua Operação (Somente Leitura sobre Dados Reais)
         </div>
@@ -172,20 +172,20 @@ export function GoalsAndIntelligencePage() {
             placeholder="Ex: Qual custo de produção vs revenda? / O que preciso produzir? / Resumo do mês"
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
-            className="min-w-60 flex-1 rounded-lg border border-[#DFEAF2] px-3 py-1.5 text-xs"
+            className="min-w-60 flex-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs"
           />
           <button
             type="submit"
             disabled={askAssistant.isPending}
-            className="rounded-lg bg-[#17479E] px-3.5 py-1.5 text-xs font-semibold text-white"
+            className="rounded-lg bg-[#5B5CE6] px-3.5 py-1.5 text-xs font-semibold text-white"
           >
             Analisar
           </button>
         </form>
         {assistantAns && (
-          <div className="mt-3 rounded-xl bg-[#F5F7FA] p-3 text-xs dark:bg-slate-800/70">
-            <p className="font-semibold text-[#343C6A] dark:text-white">{assistantAns.answer}</p>
-            <ul className="mt-1.5 list-disc space-y-0.5 pl-4 text-[11px] text-[#718EBF] dark:text-slate-400">
+          <div className="mt-3 rounded-xl bg-slate-50 p-3 text-xs dark:bg-slate-800/70">
+            <p className="font-semibold text-slate-700 dark:text-white">{assistantAns.answer}</p>
+            <ul className="mt-1.5 list-disc space-y-0.5 pl-4 text-[11px] text-slate-400 dark:text-slate-400">
               {assistantAns.facts.map((f, i) => (
                 <li key={i}>{f}</li>
               ))}
@@ -196,14 +196,14 @@ export function GoalsAndIntelligencePage() {
 
       {/* Análises Avançadas: Curva ABC & Ciclo Financeiro */}
       {advanced && (
-        <div className="rounded-2xl border border-[#E6EFF5] bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
+        <div className="rounded-xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#343C6A] dark:text-white">
-              <BarChart3 className="h-4 w-4 text-[#2D60FF]" />
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-white">
+              <BarChart3 className="h-4 w-4 text-[#5B5CE6]" />
               Análises Avançadas — Curva ABC & Previsão de Demanda
             </div>
-            <span className="text-[11px] text-[#718EBF] dark:text-slate-400">
-              Previsão 30d: <strong className="text-[#16DBAA]">{advanced.demand_forecast_next_30d_units} un</strong> •
+            <span className="text-[11px] text-slate-400 dark:text-slate-400">
+              Previsão 30d: <strong className="text-[#10B981]">{advanced.demand_forecast_next_30d_units} un</strong> •
               Concentração Top 3 Clientes:{" "}
               <strong>{advanced.top3_customer_concentration_pct}%</strong> • Ciclo:{" "}
               <strong>{advanced.financial_cycle_days}d</strong>
@@ -211,17 +211,17 @@ export function GoalsAndIntelligencePage() {
           </div>
           <div className="grid gap-4 md:grid-cols-2">
             <div>
-              <p className="mb-1.5 text-[11px] font-bold text-[#718EBF] dark:text-slate-400">
+              <p className="mb-1.5 text-[11px] font-bold text-slate-400 dark:text-slate-400">
                 Curva ABC de Clientes
               </p>
               <div className="space-y-1 text-xs">
                 {advanced.abc_customers.slice(0, 5).map((c) => (
                   <div
                     key={c.label}
-                    className="flex items-center justify-between rounded-lg bg-[#F5F7FA] px-3 py-1.5 dark:bg-slate-800/70"
+                    className="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-1.5 dark:bg-slate-800/70"
                   >
                     <span className="truncate font-medium">
-                      <span className="mr-1.5 rounded bg-[#2D60FF]/15 px-1.5 py-0.5 text-[10px] font-bold text-[#2D60FF] dark:text-sky-400">
+                      <span className="mr-1.5 rounded bg-[#5B5CE6]/15 px-1.5 py-0.5 text-[10px] font-bold text-[#5B5CE6] dark:text-sky-400">
                         {c.abc_class}
                       </span>
                       {c.label}
@@ -232,22 +232,22 @@ export function GoalsAndIntelligencePage() {
                   </div>
                 ))}
                 {advanced.abc_customers.length === 0 && (
-                  <p className="text-[11px] text-[#718EBF]">Sem vendas para compor ABC.</p>
+                  <p className="text-[11px] text-slate-400">Sem vendas para compor ABC.</p>
                 )}
               </div>
             </div>
             <div>
-              <p className="mb-1.5 text-[11px] font-bold text-[#718EBF] dark:text-slate-400">
+              <p className="mb-1.5 text-[11px] font-bold text-slate-400 dark:text-slate-400">
                 Curva ABC de Produtos
               </p>
               <div className="space-y-1 text-xs">
                 {advanced.abc_products.slice(0, 5).map((p) => (
                   <div
                     key={p.label}
-                    className="flex items-center justify-between rounded-lg bg-[#F5F7FA] px-3 py-1.5 dark:bg-slate-800/70"
+                    className="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-1.5 dark:bg-slate-800/70"
                   >
                     <span className="truncate font-medium">
-                      <span className="mr-1.5 rounded bg-[#16DBAA]/20 px-1.5 py-0.5 text-[10px] font-bold text-[#16DBAA]">
+                      <span className="mr-1.5 rounded bg-[#10B981]/20 px-1.5 py-0.5 text-[10px] font-bold text-[#10B981]">
                         {p.abc_class}
                       </span>
                       {p.label}
@@ -265,26 +265,26 @@ export function GoalsAndIntelligencePage() {
 
       {/* Diagnósticos + Planejamento */}
       <div className="grid gap-4 lg:grid-cols-2">
-        <div className="rounded-2xl border border-[#E6EFF5] bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
-          <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#343C6A] dark:text-white">
-            <Brain className="h-4 w-4 text-[#17479E]" />
+        <div className="rounded-xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
+          <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-white">
+            <Brain className="h-4 w-4 text-[#5B5CE6]" />
             Inteligência Gerencial ({insights.length})
           </div>
           <div className="space-y-2">
             {insights.map((ins) => (
               <div
                 key={ins.id}
-                className="rounded-xl border border-[#E6EFF5] bg-[#F5F7FA]/70 p-3 text-xs dark:border-slate-800 dark:bg-slate-800/60"
+                className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3 text-xs dark:border-slate-800 dark:bg-slate-800/60"
               >
                 <div className="flex items-start justify-between gap-2">
                   <span className="font-bold">{ins.identified}</span>
-                  <span className="rounded px-1.5 py-0.5 text-[10px] font-bold uppercase text-[#FE5C73]">
+                  <span className="rounded px-1.5 py-0.5 text-[10px] font-bold uppercase text-[#F43F5E]">
                     {ins.priority}
                   </span>
                 </div>
-                <p className="mt-1 text-[11px] text-[#718EBF] dark:text-slate-400">
+                <p className="mt-1 text-[11px] text-slate-400 dark:text-slate-400">
                   {ins.supporting_data} →{" "}
-                  <strong className="text-[#2D60FF] dark:text-sky-400">
+                  <strong className="text-[#5B5CE6] dark:text-sky-400">
                     {ins.recommended_action}
                   </strong>
                 </p>
@@ -293,22 +293,22 @@ export function GoalsAndIntelligencePage() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#E6EFF5] bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
-          <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#343C6A] dark:text-white">
-            <CalendarClock className="h-4 w-4 text-[#16DBAA]" />
+        <div className="rounded-xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
+          <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-white">
+            <CalendarClock className="h-4 w-4 text-[#10B981]" />
             Planejamento Automático
           </div>
           {planning.length === 0 ? (
-            <p className="text-xs text-[#718EBF]">Sem pendências operacionais.</p>
+            <p className="text-xs text-slate-400">Sem pendências operacionais.</p>
           ) : (
             <div className="space-y-2">
               {planning.map((pl, idx) => (
                 <div
                   key={idx}
-                  className="rounded-xl bg-[#F5F7FA] p-3 text-xs dark:bg-slate-800/60"
+                  className="rounded-xl bg-slate-50 p-3 text-xs dark:bg-slate-800/60"
                 >
                   <p className="font-bold">{pl.title}</p>
-                  <p className="text-[11px] text-[#718EBF] dark:text-slate-400">{pl.rationale}</p>
+                  <p className="text-[11px] text-slate-400 dark:text-slate-400">{pl.rationale}</p>
                 </div>
               ))}
             </div>
@@ -318,9 +318,9 @@ export function GoalsAndIntelligencePage() {
 
       {/* Metas e Faróis */}
       {hasPermission("goals:read") && (
-        <div className="space-y-3 rounded-2xl border border-[#E6EFF5] bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#343C6A] dark:text-white">
-            <Target className="h-4 w-4 text-[#2D60FF]" />
+        <div className="space-y-3 rounded-xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-white">
+            <Target className="h-4 w-4 text-[#5B5CE6]" />
             Metas e Faróis Proporcionais
           </div>
 
@@ -342,12 +342,12 @@ export function GoalsAndIntelligencePage() {
                 placeholder="Nome da meta"
                 value={gTitle}
                 onChange={(e) => setGTitle(e.target.value)}
-                className="rounded-lg border border-[#DFEAF2] px-2.5 py-1.5 text-xs"
+                className="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs"
               />
               <select
                 value={gMetric}
                 onChange={(e) => setGMetric(e.target.value)}
-                className="rounded-lg border border-[#DFEAF2] px-2.5 py-1.5 text-xs"
+                className="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs"
               >
                 <option value="revenue">Faturamento (R$)</option>
                 <option value="bags_sold">Sacos Vendidos</option>
@@ -361,11 +361,11 @@ export function GoalsAndIntelligencePage() {
                 required
                 value={gTarget}
                 onChange={(e) => setGTarget(e.target.value)}
-                className="rounded-lg border border-[#DFEAF2] px-2.5 py-1.5 text-xs"
+                className="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs"
               />
               <button
                 type="submit"
-                className="rounded-lg bg-[#17479E] px-3 py-1.5 text-xs font-semibold text-white"
+                className="rounded-lg bg-[#5B5CE6] px-3 py-1.5 text-xs font-semibold text-white"
               >
                 Criar Meta
               </button>
@@ -381,10 +381,10 @@ export function GoalsAndIntelligencePage() {
                 >
                   <div>
                     <p className="font-bold flex items-center gap-1">
-                      <Sparkles className="h-3.5 w-3.5 text-[#2D60FF]" />
+                      <Sparkles className="h-3.5 w-3.5 text-[#5B5CE6]" />
                       {s.title}
                     </p>
-                    <p className="text-[11px] text-[#718EBF] dark:text-slate-400">{s.rationale}</p>
+                    <p className="text-[11px] text-slate-400 dark:text-slate-400">{s.rationale}</p>
                   </div>
                   <button
                     type="button"
@@ -396,7 +396,7 @@ export function GoalsAndIntelligencePage() {
                         unit: s.unit,
                       })
                     }
-                    className="shrink-0 rounded-lg bg-[#16DBAA] px-2.5 py-1 text-[11px] font-semibold text-white"
+                    className="shrink-0 rounded-lg bg-[#10B981] px-2.5 py-1 text-[11px] font-semibold text-white"
                   >
                     Aceitar
                   </button>
@@ -426,7 +426,7 @@ export function GoalsAndIntelligencePage() {
       )}
 
       {/* Exportações */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#E6EFF5] bg-white px-4 py-3 dark:border-slate-800 dark:bg-[#111827]">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200/80 bg-white px-4 py-3 dark:border-slate-800 dark:bg-[#111827]">
         <span className="text-xs font-bold">Exportar Relatórios (Excel)</span>
         <div className="flex flex-wrap gap-1.5">
           {[
@@ -443,7 +443,7 @@ export function GoalsAndIntelligencePage() {
               onClick={() =>
                 void downloadAuthenticatedFile(`/reports/export/${ds}?fmt=xlsx`, `ice-erp-${ds}.xlsx`)
               }
-              className="inline-flex items-center gap-1 rounded-lg bg-[#F5F7FA] px-2.5 py-1 text-[11px] font-semibold hover:bg-blue-50 hover:text-[#2D60FF] dark:bg-slate-800"
+              className="inline-flex items-center gap-1 rounded-lg bg-slate-50 px-2.5 py-1 text-[11px] font-semibold hover:bg-blue-50 hover:text-[#5B5CE6] dark:bg-slate-800"
             >
               <Download className="h-3 w-3" />
               {lbl}

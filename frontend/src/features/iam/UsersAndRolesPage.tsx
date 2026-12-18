@@ -148,8 +148,8 @@ export function UsersAndRolesPage() {
     <div className="space-y-4">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-lg font-bold text-[#343C6A] dark:text-slate-100">Usuários, Perfis e Equipe</h1>
-          <p className="text-sm text-[#718EBF] dark:text-slate-400">
+          <h1 className="text-xs font-semibold text-slate-700 dark:text-slate-100">Usuários, Perfis e Equipe</h1>
+          <p className="text-xs text-slate-400 dark:text-slate-400">
             Controle de acessos configurável por perfil e cadastro operacional de colaboradores.
           </p>
         </div>
@@ -159,7 +159,7 @@ export function UsersAndRolesPage() {
             type="button"
             onClick={() => setTab("users")}
             className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-              tab === "users" ? "bg-sky-600 text-white" : "text-[#718EBF] dark:text-slate-300 hover:bg-slate-100"
+              tab === "users" ? "bg-[#5B5CE6] text-white" : "text-slate-400 dark:text-slate-300 hover:bg-slate-100"
             }`}
           >
             Usuários ({users.length})
@@ -168,7 +168,7 @@ export function UsersAndRolesPage() {
             type="button"
             onClick={() => setTab("employees")}
             className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-              tab === "employees" ? "bg-sky-600 text-white" : "text-[#718EBF] dark:text-slate-300 hover:bg-slate-100"
+              tab === "employees" ? "bg-[#5B5CE6] text-white" : "text-slate-400 dark:text-slate-300 hover:bg-slate-100"
             }`}
           >
             Colaboradores ({employees.length})
@@ -178,7 +178,7 @@ export function UsersAndRolesPage() {
               type="button"
               onClick={() => setTab("roles")}
               className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                tab === "roles" ? "bg-sky-600 text-white" : "text-[#718EBF] dark:text-slate-300 hover:bg-slate-100"
+                tab === "roles" ? "bg-[#5B5CE6] text-white" : "text-slate-400 dark:text-slate-300 hover:bg-slate-100"
               }`}
             >
               Perfis RBAC ({roles.length})
@@ -188,7 +188,7 @@ export function UsersAndRolesPage() {
       </div>
 
       {feedback && (
-        <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
+        <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-800">
           {feedback}
         </div>
       )}
@@ -198,10 +198,10 @@ export function UsersAndRolesPage() {
           {canManageUsers && (
             <form
               onSubmit={handleCreateUser}
-              className="space-y-3 rounded-2xl border border-[#E6EFF5] bg-white p-4 dark:border-slate-800 dark:bg-[#111827] shadow-xs"
+              className="space-y-3 rounded-xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-[#111827] shadow-xs"
             >
-              <div className="flex items-center gap-2 text-sm font-bold text-[#343C6A] dark:text-slate-100">
-                <UserPlus className="h-4 w-4 text-sky-600" />
+              <div className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-100">
+                <UserPlus className="h-4 w-4 text-[#5B5CE6]" />
                 Novo Usuário
               </div>
               <input
@@ -210,7 +210,7 @@ export function UsersAndRolesPage() {
                 placeholder="Nome completo"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"
               />
               <input
                 type="email"
@@ -218,7 +218,7 @@ export function UsersAndRolesPage() {
                 placeholder="E-mail de acesso"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"
               />
               <input
                 type="password"
@@ -227,7 +227,7 @@ export function UsersAndRolesPage() {
                 placeholder="Senha inicial (mín. 8)"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"
               />
               <input
                 type="text"
@@ -235,12 +235,12 @@ export function UsersAndRolesPage() {
                 placeholder="Função (ex: Entregador, Produção)"
                 value={jobTitle}
                 onChange={(e) => setJobTitle(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"
               />
               <select
                 value={selectedRoleId}
                 onChange={(e) => setSelectedRoleId(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"
               >
                 <option value="">Selecione um perfil...</option>
                 {roles.map((r) => (
@@ -259,7 +259,7 @@ export function UsersAndRolesPage() {
               <button
                 type="submit"
                 disabled={createUserMutation.isPending}
-                className="w-full rounded-xl bg-sky-600 py-2 text-sm font-semibold text-white hover:bg-sky-700 disabled:opacity-50"
+                className="w-full rounded-xl bg-[#5B5CE6] py-2 text-xs font-semibold text-white hover:bg-indigo-600 disabled:opacity-50"
               >
                 {createUserMutation.isPending ? "Salvando..." : "Cadastrar Usuário"}
               </button>
@@ -267,11 +267,11 @@ export function UsersAndRolesPage() {
           )}
 
           <div
-            className={`${canManageUsers ? "lg:col-span-2" : "lg:col-span-3"} overflow-hidden rounded-2xl border border-[#E6EFF5] bg-white shadow-xs dark:border-slate-800 dark:bg-[#111827]`}
+            className={`${canManageUsers ? "lg:col-span-2" : "lg:col-span-3"} overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-xs dark:border-slate-800 dark:bg-[#111827]`}
           >
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm">
-                <thead className="border-b border-[#E6EFF5] dark:border-slate-800 bg-[#F5F7FA] text-[11px] uppercase text-[#718EBF] dark:bg-slate-800/70 dark:text-slate-400">
+              <table className="w-full text-left text-xs">
+                <thead className="border-b border-slate-200/80 dark:border-slate-800 bg-slate-50 text-[11px] uppercase text-slate-400 dark:bg-slate-800/70 dark:text-slate-400">
                   <tr>
                     <th className="px-3 py-2">Usuário</th>
                     <th className="px-3 py-2">Perfis</th>
@@ -283,15 +283,15 @@ export function UsersAndRolesPage() {
                   {users.map((u) => (
                     <tr key={u.id}>
                       <td className="px-3 py-2">
-                        <p className="font-semibold text-[#343C6A] dark:text-slate-100">{u.full_name}</p>
-                        <p className="text-xs text-[#718EBF] dark:text-slate-400">{u.email}</p>
+                        <p className="font-semibold text-slate-700 dark:text-slate-100">{u.full_name}</p>
+                        <p className="text-xs text-slate-400 dark:text-slate-400">{u.email}</p>
                       </td>
                       <td className="px-3 py-2">
                         <div className="flex flex-wrap gap-1">
                           {u.roles.map((r) => (
                             <span
                               key={r.id}
-                              className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-[#343C6A] dark:text-slate-200"
+                              className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700 dark:text-slate-200"
                             >
                               {r.name}
                             </span>
@@ -315,7 +315,7 @@ export function UsersAndRolesPage() {
                             <button
                               type="button"
                               onClick={() => toggleUserActiveMutation.mutate(u)}
-                              className="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-medium text-[#343C6A] dark:text-slate-200 hover:bg-slate-100"
+                              className="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100"
                             >
                               {u.is_active ? "Desativar" : "Reativar"}
                             </button>
@@ -332,14 +332,14 @@ export function UsersAndRolesPage() {
       )}
 
       {tab === "employees" && (
-        <div className="overflow-hidden rounded-2xl border border-[#E6EFF5] bg-white shadow-xs dark:border-slate-800 dark:bg-[#111827]">
-          <div className="flex items-center gap-2 border-b border-[#E6EFF5] dark:border-slate-800 px-5 py-4">
-            <UsersIcon className="h-4 w-4 text-sky-600" />
-            <h2 className="text-sm font-bold text-[#343C6A] dark:text-slate-100">Quadro de Colaboradores</h2>
+        <div className="overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-xs dark:border-slate-800 dark:bg-[#111827]">
+          <div className="flex items-center gap-2 border-b border-slate-200/80 dark:border-slate-800 px-5 py-4">
+            <UsersIcon className="h-4 w-4 text-[#5B5CE6]" />
+            <h2 className="text-xs font-semibold text-slate-700 dark:text-slate-100">Quadro de Colaboradores</h2>
           </div>
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead className="border-b border-[#E6EFF5] dark:border-slate-800 bg-[#F5F7FA] text-[11px] uppercase text-[#718EBF] dark:bg-slate-800/70 dark:text-slate-400">
+            <table className="w-full text-left text-xs">
+              <thead className="border-b border-slate-200/80 dark:border-slate-800 bg-slate-50 text-[11px] uppercase text-slate-400 dark:bg-slate-800/70 dark:text-slate-400">
                 <tr>
                   <th className="px-3 py-2">Nome</th>
                   <th className="px-3 py-2">Função</th>
@@ -350,9 +350,9 @@ export function UsersAndRolesPage() {
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                 {employees.map((emp) => (
                   <tr key={emp.id}>
-                    <td className="px-3 py-2 font-medium text-[#343C6A] dark:text-slate-100">{emp.full_name}</td>
-                    <td className="px-3 py-2 text-[#718EBF] dark:text-slate-300">{emp.job_title}</td>
-                    <td className="px-3 py-2 text-xs text-[#718EBF] dark:text-slate-400">
+                    <td className="px-3 py-2 font-medium text-slate-700 dark:text-slate-100">{emp.full_name}</td>
+                    <td className="px-3 py-2 text-slate-400 dark:text-slate-300">{emp.job_title}</td>
+                    <td className="px-3 py-2 text-xs text-slate-400 dark:text-slate-400">
                       {emp.email || emp.phone || "—"}
                     </td>
                     <td className="px-3 py-2">
@@ -360,7 +360,7 @@ export function UsersAndRolesPage() {
                         className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
                           emp.is_active
                             ? "bg-emerald-50 text-emerald-700"
-                            : "bg-slate-100 text-[#718EBF] dark:text-slate-300"
+                            : "bg-slate-100 text-slate-400 dark:text-slate-300"
                         }`}
                       >
                         {emp.is_active ? "Ativo" : "Inativo"}
@@ -377,20 +377,20 @@ export function UsersAndRolesPage() {
       {tab === "roles" && canReadRoles && (
         <div className="grid gap-4 lg:grid-cols-2">
           {roles.map((role) => (
-            <div key={role.id} className="rounded-2xl border border-[#E6EFF5] bg-white p-4 dark:border-slate-800 dark:bg-[#111827] shadow-xs">
+            <div key={role.id} className="rounded-xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-[#111827] shadow-xs">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <div className="flex items-center gap-2">
-                    <Shield className="h-4 w-4 text-sky-600" />
-                    <h3 className="font-bold text-[#343C6A] dark:text-slate-100">{role.name}</h3>
+                    <Shield className="h-4 w-4 text-[#5B5CE6]" />
+                    <h3 className="font-bold text-slate-700 dark:text-slate-100">{role.name}</h3>
                   </div>
-                  <p className="mt-1 text-xs text-[#718EBF] dark:text-slate-400">{role.description}</p>
+                  <p className="mt-1 text-xs text-slate-400 dark:text-slate-400">{role.description}</p>
                 </div>
                 {canManageRoles && (
                   <button
                     type="button"
                     onClick={() => openRoleEditor(role)}
-                    className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-[#343C6A] dark:text-slate-200 hover:bg-slate-50"
+                    className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50"
                   >
                     Editar Permissões
                   </button>
@@ -409,8 +409,8 @@ export function UsersAndRolesPage() {
               </div>
 
               {editingRoleId === role.id && (
-                <div className="mt-4 border-t border-[#E6EFF5] dark:border-slate-800 pt-4">
-                  <p className="mb-2 text-xs font-bold uppercase text-[#718EBF] dark:text-slate-400">
+                <div className="mt-4 border-t border-slate-200/80 dark:border-slate-800 pt-4">
+                  <p className="mb-2 text-xs font-bold uppercase text-slate-400 dark:text-slate-400">
                     Selecionar Permissões
                   </p>
                   <div className="grid max-h-60 gap-1.5 overflow-y-auto sm:grid-cols-2">
@@ -424,13 +424,13 @@ export function UsersAndRolesPage() {
                           className={`flex items-center gap-2 rounded-lg border px-2.5 py-1.5 text-left text-xs transition ${
                             checked
                               ? "border-sky-500 bg-sky-50 text-sky-900"
-                              : "border-slate-200 text-[#718EBF] dark:text-slate-300 hover:bg-slate-50"
+                              : "border-slate-200 text-slate-400 dark:text-slate-300 hover:bg-slate-50"
                           }`}
                         >
                           <span
                             className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border ${
                               checked
-                                ? "border-sky-600 bg-sky-600 text-white"
+                                ? "border-sky-600 bg-[#5B5CE6] text-white"
                                 : "border-slate-300"
                             }`}
                           >
@@ -445,7 +445,7 @@ export function UsersAndRolesPage() {
                     <button
                       type="button"
                       onClick={() => setEditingRoleId(null)}
-                      className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-[#718EBF] dark:text-slate-300"
+                      className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-400 dark:text-slate-300"
                     >
                       Cancelar
                     </button>
@@ -453,7 +453,7 @@ export function UsersAndRolesPage() {
                       type="button"
                       onClick={() => saveRolePermsMutation.mutate()}
                       disabled={saveRolePermsMutation.isPending}
-                      className="rounded-lg bg-sky-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-sky-700"
+                      className="rounded-lg bg-[#5B5CE6] px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-600"
                     >
                       Salvar Permissões
                     </button>

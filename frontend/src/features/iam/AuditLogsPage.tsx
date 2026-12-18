@@ -32,8 +32,8 @@ export function AuditLogsPage() {
     <div className="space-y-4">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-lg font-bold text-[#343C6A] dark:text-slate-100">Trilha de Auditoria</h1>
-          <p className="text-sm text-[#718EBF] dark:text-slate-400">
+          <h1 className="text-xs font-semibold text-slate-700 dark:text-slate-100">Trilha de Auditoria</h1>
+          <p className="text-xs text-slate-400 dark:text-slate-400">
             Histórico imutável de acessos, alterações de permissões e regras da empresa.
           </p>
         </div>
@@ -41,7 +41,7 @@ export function AuditLogsPage() {
         <select
           value={entityFilter}
           onChange={(e) => setEntityFilter(e.target.value)}
-          className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+          className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs"
         >
           <option value="">Todas as entidades</option>
           <option value="auth">Autenticação</option>
@@ -52,18 +52,18 @@ export function AuditLogsPage() {
         </select>
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-[#E6EFF5] bg-white shadow-xs dark:border-slate-800 dark:bg-[#111827]">
+      <div className="overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-xs dark:border-slate-800 dark:bg-[#111827]">
         {isLoading ? (
-          <p className="p-6 text-sm text-[#718EBF] dark:text-slate-400">Carregando registros...</p>
+          <p className="p-6 text-xs text-slate-400 dark:text-slate-400">Carregando registros...</p>
         ) : logs.length === 0 ? (
-          <div className="flex items-center gap-2 p-6 text-sm text-[#718EBF] dark:text-slate-400">
+          <div className="flex items-center gap-2 p-6 text-xs text-slate-400 dark:text-slate-400">
             <FileSearch className="h-4 w-4" />
             Nenhum evento encontrado para o filtro atual.
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs sm:text-sm">
-              <thead className="border-b border-[#E6EFF5] dark:border-slate-800 bg-[#F5F7FA] text-[11px] uppercase text-[#718EBF] dark:bg-slate-800/70 dark:text-slate-400">
+            <table className="w-full text-left text-xs sm:text-xs">
+              <thead className="border-b border-slate-200/80 dark:border-slate-800 bg-slate-50 text-[11px] uppercase text-slate-400 dark:bg-slate-800/70 dark:text-slate-400">
                 <tr>
                   <th className="px-3 py-2">Data / Hora</th>
                   <th className="px-3 py-2">Entidade</th>
@@ -74,10 +74,10 @@ export function AuditLogsPage() {
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                 {logs.map((log) => (
                   <tr key={log.id} className="align-top">
-                    <td className="whitespace-nowrap px-3 py-2 text-xs text-[#718EBF] dark:text-slate-400">
+                    <td className="whitespace-nowrap px-3 py-2 text-xs text-slate-400 dark:text-slate-400">
                       {new Date(log.created_at).toLocaleString("pt-BR")}
                     </td>
-                    <td className="px-3 py-2 font-mono text-xs text-[#343C6A] dark:text-slate-200">
+                    <td className="px-3 py-2 font-mono text-xs text-slate-700 dark:text-slate-200">
                       {log.entity_type}
                     </td>
                     <td className="px-3 py-2">
@@ -85,7 +85,7 @@ export function AuditLogsPage() {
                         {log.action}
                       </span>
                     </td>
-                    <td className="px-3 py-2 font-mono text-[11px] text-[#718EBF] dark:text-slate-300">
+                    <td className="px-3 py-2 font-mono text-[11px] text-slate-400 dark:text-slate-300">
                       {log.old_values && (
                         <div className="text-rose-700">
                           Antes: {JSON.stringify(log.old_values)}

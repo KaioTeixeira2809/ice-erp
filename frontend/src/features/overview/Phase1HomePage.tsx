@@ -64,7 +64,7 @@ export function Phase1HomePage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:flex-row sm:items-center">
+      <div className="flex flex-col justify-between gap-4 rounded-xl border border-slate-200 bg-white p-6 shadow-xs sm:flex-row sm:items-center">
         <div>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700">
             <CheckCircle2 className="h-3.5 w-3.5" />
@@ -73,7 +73,7 @@ export function Phase1HomePage() {
           <h1 className="mt-2 text-2xl font-bold text-slate-900">
             {settings?.company_name ?? "ICE ERP"} — Bem-vindo, {user?.full_name}
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-xs text-slate-500">
             Estrutura modular, segurança, permissões e auditoria prontas para receber os módulos
             operacionais.
           </p>
@@ -83,7 +83,7 @@ export function Phase1HomePage() {
           {hasPermission("users:read") && (
             <Link
               to="/admin/equipe"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-sky-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-sky-700"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#5B5CE6] px-3 py-1.5 text-xs font-medium text-white transition hover:bg-indigo-600"
             >
               Gerenciar Equipe
               <ArrowRight className="h-4 w-4" />
@@ -92,7 +92,7 @@ export function Phase1HomePage() {
           {canReadSettings && (
             <Link
               to="/admin/configuracoes"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50"
             >
               Configurações
             </Link>
@@ -102,12 +102,12 @@ export function Phase1HomePage() {
 
       {/* Cards de Status */}
       <div className="grid gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
-            <Shield className="h-4 w-4 text-sky-600" />
+            <Shield className="h-4 w-4 text-[#5B5CE6]" />
             Seu Acesso
           </div>
-          <p className="mt-2 text-lg font-bold text-slate-900">
+          <p className="mt-2 text-xs font-semibold text-slate-900">
             {user?.is_superuser ? "Administrador Geral" : user?.roles.map((r) => r.name).join(", ") || "Sem perfil"}
           </p>
           <p className="mt-1 text-xs text-slate-500">
@@ -115,12 +115,12 @@ export function Phase1HomePage() {
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
-            <Sliders className="h-4 w-4 text-sky-600" />
+            <Sliders className="h-4 w-4 text-[#5B5CE6]" />
             Regra de Baixa de Estoque
           </div>
-          <p className="mt-2 text-lg font-bold text-slate-900">
+          <p className="mt-2 text-xs font-semibold text-slate-900">
             {settings?.stock_deduction_trigger === "on_confirmation"
               ? "Na Confirmação da Venda"
               : "Reserva + Baixa na Expedição"}
@@ -132,12 +132,12 @@ export function Phase1HomePage() {
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
-            <Layers className="h-4 w-4 text-sky-600" />
+            <Layers className="h-4 w-4 text-[#5B5CE6]" />
             Arquitetura Modular
           </div>
-          <p className="mt-2 text-lg font-bold text-slate-900">6 Fases Mapeadas</p>
+          <p className="mt-2 text-xs font-semibold text-slate-900">6 Fases Mapeadas</p>
           <p className="mt-1 text-xs text-slate-500">
             100% do escopo preservado sem descarte de funcionalidades
           </p>
@@ -145,8 +145,8 @@ export function Phase1HomePage() {
       </div>
 
       {/* Mapa de Fases */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-        <h2 className="text-base font-bold text-slate-900">Roteiro de Implantação Modular</h2>
+      <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs">
+        <h2 className="text-xs font-semibold uppercase tracking-wide text-slate-900">Roteiro de Implantação Modular</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {PHASES.map((item) => (
             <div

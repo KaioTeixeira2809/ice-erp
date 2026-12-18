@@ -39,123 +39,112 @@ export function LoginAndBootstrapPage() {
   };
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center bg-[#F3F6FA] p-4 dark:bg-[#0B1120]">
+    <div className="relative flex min-h-screen items-center justify-center bg-[#F7F8FC] p-4 dark:bg-[#0B0F1A]">
       <button
         type="button"
         onClick={toggleTheme}
-        className="absolute right-4 top-4 rounded-full bg-white p-2 text-[#718EBF] shadow-xs dark:bg-slate-800 dark:text-amber-400"
+        className="absolute right-4 top-4 rounded-full border border-slate-200 bg-white p-1.5 text-slate-500 dark:border-slate-800 dark:bg-[#111623] dark:text-amber-400"
         title="Alternar tema"
       >
-        {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+        {theme === "dark" ? (
+          <Sun className="h-3.5 w-3.5" strokeWidth={1.5} />
+        ) : (
+          <Moon className="h-3.5 w-3.5" strokeWidth={1.5} />
+        )}
       </button>
 
-      <div className="grid w-full max-w-3xl overflow-hidden rounded-xl border border-slate-200 bg-white shadow-md dark:border-slate-800 dark:bg-[#111827] md:grid-cols-5">
-        <div className="flex flex-col justify-between bg-[#17479E] p-6 text-white dark:bg-[#0F172A] md:col-span-2">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/20">
-              <Snowflake className="h-5 w-5 text-white" />
-            </div>
-            <span className="text-lg font-extrabold tracking-tight">IceDash.</span>
-          </div>
-          <div className="my-6 space-y-2">
-            <h2 className="text-lg font-bold leading-snug">
-              Gestão enxuta e integrada para sua empresa de gelo.
-            </h2>
-            <p className="text-[11px] leading-relaxed text-white/80">
-              Vendas, produção, revenda, estoque, entregas, financeiro real e ROI em um só painel.
-            </p>
-          </div>
-          <p className="text-[11px] text-white/75">Alimentação única entre módulos.</p>
+      <div className="w-full max-w-sm rounded-xl border border-slate-200/80 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-[#111623]">
+        <div className="mb-5 flex items-center gap-2">
+          <Snowflake className="h-4 w-4 text-[#5B5CE6]" strokeWidth={1.6} />
+          <span className="text-sm font-bold text-[#5B5CE6] dark:text-indigo-400">gelo.erp</span>
         </div>
 
-        <div className="p-6 md:col-span-3">
-          <h1 className="text-base font-bold text-[#343C6A] dark:text-white">
-            {needsBootstrap ? "Criar Administrador Inicial" : "Acessar Plataforma"}
-          </h1>
-          <p className="mt-0.5 text-xs text-[#718EBF] dark:text-slate-400">
-            {needsBootstrap
-              ? "Configure a conta do proprietário para liberar o sistema."
-              : "Entre com seu e-mail e senha corporativos."}
-          </p>
+        <h1 className="text-sm font-semibold text-slate-800 dark:text-slate-100">
+          {needsBootstrap ? "Criar administrador inicial" : "Entrar no sistema"}
+        </h1>
+        <p className="mt-0.5 text-[11px] text-slate-400">
+          {needsBootstrap
+            ? "Cadastre a conta principal para iniciar o uso."
+            : "Informe seu e-mail e senha cadastrados."}
+        </p>
 
-          {error && (
-            <div className="mt-3 rounded-lg border border-rose-200 bg-rose-50 p-2.5 text-xs font-medium text-[#FE5C73] dark:border-rose-900 dark:bg-rose-950/50">
-              {error}
-            </div>
+        {error && (
+          <div className="mt-3 rounded-lg border border-rose-200 bg-rose-50 p-2 text-[11px] text-rose-600 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-300">
+            {error}
+          </div>
+        )}
+
+        <form onSubmit={handleSubmit} className="mt-4 space-y-2.5">
+          {needsBootstrap && (
+            <>
+              <div className="relative">
+                <Building2 className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-slate-400" strokeWidth={1.5} />
+                <input
+                  type="text"
+                  placeholder="Nome da Empresa"
+                  value={companyName}
+                  onChange={(e) => setCompanyName(e.target.value)}
+                  className="w-full rounded-lg border py-1.5 pl-8 pr-3 text-xs focus:border-[#5B5CE6] focus:outline-none"
+                />
+              </div>
+              <div className="relative">
+                <UserCheck className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-slate-400" strokeWidth={1.5} />
+                <input
+                  type="text"
+                  required
+                  placeholder="Seu Nome Completo *"
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                  className="w-full rounded-lg border py-1.5 pl-8 pr-3 text-xs focus:border-[#5B5CE6] focus:outline-none"
+                />
+              </div>
+              <input
+                type="tel"
+                placeholder="WhatsApp (opcional)"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                className="w-full rounded-lg border px-3 py-1.5 text-xs focus:border-[#5B5CE6] focus:outline-none"
+              />
+            </>
           )}
 
-          <form onSubmit={handleSubmit} className="mt-4 space-y-3">
-            {needsBootstrap && (
-              <>
-                <div className="relative">
-                  <Building2 className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-[#8BA3CB]" />
-                  <input
-                    type="text"
-                    placeholder="Nome da Empresa (ex: Gelo Cristal)"
-                    value={companyName}
-                    onChange={(e) => setCompanyName(e.target.value)}
-                    className="w-full rounded-lg border border-[#DFEAF2] py-2 pl-9 pr-3 text-xs focus:border-[#2D60FF] focus:outline-none"
-                  />
-                </div>
-                <div className="relative">
-                  <UserCheck className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-[#8BA3CB]" />
-                  <input
-                    type="text"
-                    required
-                    placeholder="Seu Nome Completo *"
-                    value={fullName}
-                    onChange={(e) => setFullName(e.target.value)}
-                    className="w-full rounded-lg border border-[#DFEAF2] py-2 pl-9 pr-3 text-xs focus:border-[#2D60FF] focus:outline-none"
-                  />
-                </div>
-                <input
-                  type="tel"
-                  placeholder="WhatsApp (opcional)"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  className="w-full rounded-lg border border-[#DFEAF2] px-3 py-2 text-xs focus:border-[#2D60FF] focus:outline-none"
-                />
-              </>
-            )}
+          <div className="relative">
+            <Mail className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-slate-400" strokeWidth={1.5} />
+            <input
+              type="email"
+              required
+              placeholder="E-mail"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="w-full rounded-lg border py-1.5 pl-8 pr-3 text-xs focus:border-[#5B5CE6] focus:outline-none"
+            />
+          </div>
 
-            <div className="relative">
-              <Mail className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-[#8BA3CB]" />
-              <input
-                type="email"
-                required
-                placeholder="E-mail"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="w-full rounded-lg border border-[#DFEAF2] py-2 pl-9 pr-3 text-xs focus:border-[#2D60FF] focus:outline-none"
-              />
-            </div>
+          <div className="relative">
+            <Lock className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-slate-400" strokeWidth={1.5} />
+            <input
+              type="password"
+              required
+              minLength={needsBootstrap ? 8 : 1}
+              placeholder={needsBootstrap ? "Senha (mín. 8 caracteres)" : "Senha"}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="w-full rounded-lg border py-1.5 pl-8 pr-3 text-xs focus:border-[#5B5CE6] focus:outline-none"
+            />
+          </div>
 
-            <div className="relative">
-              <Lock className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-[#8BA3CB]" />
-              <input
-                type="password"
-                required
-                minLength={needsBootstrap ? 8 : 1}
-                placeholder={needsBootstrap ? "Senha (mín. 8 caracteres)" : "Senha"}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="w-full rounded-lg border border-[#DFEAF2] py-2 pl-9 pr-3 text-xs focus:border-[#2D60FF] focus:outline-none"
-              />
-            </div>
-
-            <button
-              type="submit"
-              disabled={submitting}
-              className="w-full rounded-lg bg-[#17479E] py-2.5 text-xs font-semibold text-white transition hover:bg-blue-800 disabled:opacity-50 dark:bg-blue-600 dark:hover:bg-blue-500"
-            >
-              {submitting
-                ? "Processando..."
-                : needsBootstrap
-                  ? "Cadastrar e Entrar"
-                  : "Entrar"}
-            </button>
-          </form>
-        </div>
+          <button
+            type="submit"
+            disabled={submitting}
+            className="w-full rounded-lg bg-[#5B5CE6] py-2 text-xs font-medium text-white transition hover:bg-indigo-600 disabled:opacity-50"
+          >
+            {submitting
+              ? "Entrando..."
+              : needsBootstrap
+                ? "Criar conta e entrar"
+                : "Entrar"}
+          </button>
+        </form>
       </div>
     </div>
   );

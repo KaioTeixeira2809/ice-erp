@@ -106,10 +106,10 @@ export function ProductsAndPricingPage() {
               e.preventDefault();
               createProduct.mutate();
             }}
-            className="space-y-3 rounded-2xl border border-[#E6EFF5] bg-white p-4 dark:border-slate-800 dark:bg-[#111827]"
+            className="space-y-3 rounded-xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-[#111827]"
           >
-            <div className="flex items-center gap-2 text-sm font-bold text-[#343C6A] dark:text-slate-100">
-              <PlusCircle className="h-4 w-4 text-[#2D60FF]" />
+            <div className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-100">
+              <PlusCircle className="h-4 w-4 text-[#5B5CE6]" />
               Cadastrar Novo Produto / Insumo
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
@@ -118,19 +118,19 @@ export function ProductsAndPricingPage() {
                 placeholder="Código SKU (ex: GELO-20KG)"
                 value={sku}
                 onChange={(e) => setSku(e.target.value)}
-                className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+                className="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
               />
               <input
                 required
                 placeholder="Nome do produto"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+                className="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
               />
               <select
                 value={itemType}
                 onChange={(e) => setItemType(e.target.value)}
-                className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+                className="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
               >
                 <option value="finished_ice">Gelo Acabado</option>
                 <option value="packaging">Embalagem</option>
@@ -143,7 +143,7 @@ export function ProductsAndPricingPage() {
                 placeholder="Peso (kg)"
                 value={weightKg}
                 onChange={(e) => setWeightKg(e.target.value)}
-                className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+                className="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
               />
               <input
                 type="number"
@@ -151,7 +151,7 @@ export function ProductsAndPricingPage() {
                 placeholder="Preço venda (R$)"
                 value={price}
                 onChange={(e) => setPrice(e.target.value)}
-                className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+                className="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
               />
               <input
                 type="number"
@@ -159,7 +159,7 @@ export function ProductsAndPricingPage() {
                 placeholder="Custo estimado (R$)"
                 value={cost}
                 onChange={(e) => setCost(e.target.value)}
-                className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+                className="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
               />
             </div>
             <input
@@ -167,11 +167,11 @@ export function ProductsAndPricingPage() {
               placeholder="Estoque mínimo"
               value={minStock}
               onChange={(e) => setMinStock(e.target.value)}
-              className="w-full rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+              className="w-full rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
             />
             <button
               type="submit"
-              className="rounded-xl bg-[#17479E] px-4 py-2 text-sm font-semibold text-white"
+              className="rounded-xl bg-[#5B5CE6] px-3 py-1.5 text-xs font-medium text-white"
             >
               Cadastrar Produto
             </button>
@@ -181,14 +181,14 @@ export function ProductsAndPricingPage() {
         {/* Simulador de Formação de Preços */}
         <form
           onSubmit={runSimulation}
-          className="space-y-3 rounded-2xl border border-[#E6EFF5] bg-white p-4 dark:border-slate-800 dark:bg-[#111827]"
+          className="space-y-3 rounded-xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-[#111827]"
         >
-          <div className="flex items-center gap-2 text-sm font-bold text-[#343C6A] dark:text-slate-100">
-            <Calculator className="h-4 w-4 text-[#16DBAA]" />
+          <div className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-100">
+            <Calculator className="h-4 w-4 text-[#10B981]" />
             Simulador de Formação de Preço
             <FieldHint text="Calcula o preço ideal cobrindo custos diretos, rateio indireto, taxas e margem desejada sem alterar a tabela atual." />
           </div>
-          <p className="text-xs text-[#718EBF] dark:text-slate-400">
+          <p className="text-xs text-slate-400 dark:text-slate-400">
             Simula preço recomendado e margem sem alterar automaticamente os preços vigentes.
           </p>
           <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 text-xs">
@@ -199,7 +199,7 @@ export function ProductsAndPricingPage() {
                 step="0.01"
                 value={simCurr}
                 onChange={(e) => setSimCurr(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-2.5 py-1.5"
+                className="mt-1 w-full rounded-xl border border-slate-200 dark:border-slate-700 px-2.5 py-1.5"
               />
             </label>
             <label>
@@ -209,7 +209,7 @@ export function ProductsAndPricingPage() {
                 step="0.01"
                 value={simBase}
                 onChange={(e) => setSimBase(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-2.5 py-1.5"
+                className="mt-1 w-full rounded-xl border border-slate-200 dark:border-slate-700 px-2.5 py-1.5"
               />
             </label>
             <label>
@@ -219,7 +219,7 @@ export function ProductsAndPricingPage() {
                 step="0.01"
                 value={simPack}
                 onChange={(e) => setSimPack(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-2.5 py-1.5"
+                className="mt-1 w-full rounded-xl border border-slate-200 dark:border-slate-700 px-2.5 py-1.5"
               />
             </label>
             <label>
@@ -229,7 +229,7 @@ export function ProductsAndPricingPage() {
                 step="0.01"
                 value={simEnergy}
                 onChange={(e) => setSimEnergy(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-2.5 py-1.5"
+                className="mt-1 w-full rounded-xl border border-slate-200 dark:border-slate-700 px-2.5 py-1.5"
               />
             </label>
             <label>
@@ -239,7 +239,7 @@ export function ProductsAndPricingPage() {
                 step="0.01"
                 value={simFuel}
                 onChange={(e) => setSimFuel(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-2.5 py-1.5"
+                className="mt-1 w-full rounded-xl border border-slate-200 dark:border-slate-700 px-2.5 py-1.5"
               />
             </label>
             <label>
@@ -250,48 +250,48 @@ export function ProductsAndPricingPage() {
                   step="0.01"
                   value={simIndirect}
                   onChange={(e) => setSimIndirect(e.target.value)}
-                  className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-2 py-1.5"
+                  className="rounded-xl border border-slate-200 dark:border-slate-700 px-2 py-1.5"
                 />
                 <input
                   type="number"
                   step="1"
                   value={simDesiredMargin}
                   onChange={(e) => setSimDesiredMargin(e.target.value)}
-                  className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-2 py-1.5"
+                  className="rounded-xl border border-slate-200 dark:border-slate-700 px-2 py-1.5"
                 />
               </div>
             </label>
           </div>
           <button
             type="submit"
-            className="rounded-xl bg-[#16DBAA] px-4 py-2 text-xs font-semibold text-white"
+            className="rounded-xl bg-[#10B981] px-3 py-1.5 text-[11px] font-medium text-white"
           >
             Simular Preço Ideal
           </button>
 
           {simResult && (
-            <div className="rounded-xl bg-[#F5F7FA] p-2.5 dark:bg-slate-800/70 text-xs">
-              <div className="flex flex-wrap gap-4 font-bold text-[#343C6A] dark:text-slate-100">
+            <div className="rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/70 text-xs">
+              <div className="flex flex-wrap gap-4 font-bold text-slate-700 dark:text-slate-100">
                 <span>Custo Total: {formatBRL(simResult.total_estimated_cost)}</span>
-                <span className="text-[#17479E]">
+                <span className="text-[#5B5CE6]">
                   Recomendado: {formatBRL(simResult.recommended_price)}
                 </span>
-                <span className="text-[#16DBAA]">
+                <span className="text-[#10B981]">
                   Margem Atual: {simResult.effective_margin_pct}%
                 </span>
               </div>
-              <p className="mt-1 text-[#718EBF] dark:text-slate-400">{simResult.recommendation_note}</p>
+              <p className="mt-1 text-slate-400 dark:text-slate-400">{simResult.recommendation_note}</p>
             </div>
           )}
         </form>
       </div>
 
       {/* Tabela Catálogo */}
-      <div className="rounded-2xl border border-[#E6EFF5] bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
-        <h2 className="mb-4 text-base font-bold text-[#343C6A] dark:text-slate-100">Catálogo Central de Produtos</h2>
+      <div className="rounded-xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
+        <h2 className="mb-4 text-xs font-semibold uppercase tracking-wide text-slate-700 dark:text-slate-100">Catálogo Central de Produtos</h2>
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs sm:text-sm">
-            <thead className="border-b border-[#E6EFF5] text-[11px] uppercase text-[#718EBF] dark:border-slate-800 dark:text-slate-400">
+          <table className="w-full text-left text-xs sm:text-xs">
+            <thead className="border-b border-slate-200/80 text-[11px] uppercase text-slate-400 dark:border-slate-800 dark:text-slate-400">
               <tr>
                 <th className="px-2.5 py-2">SKU / Nome</th>
                 <th className="px-2.5 py-2">Categoria</th>
@@ -302,18 +302,18 @@ export function ProductsAndPricingPage() {
                 <th className="px-2.5 py-2">Est. Mínimo</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#F2F4F7] dark:divide-slate-800">
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               {products.map((p) => (
                 <tr key={p.id}>
                   <td className="px-2.5 py-2">
-                    <p className="font-bold text-[#343C6A] dark:text-slate-100">{p.name}</p>
-                    <p className="font-mono text-[11px] text-[#718EBF] dark:text-slate-400">{p.sku}</p>
+                    <p className="font-bold text-slate-700 dark:text-slate-100">{p.name}</p>
+                    <p className="font-mono text-[11px] text-slate-400 dark:text-slate-400">{p.sku}</p>
                   </td>
-                  <td className="px-2.5 py-2 text-xs text-[#718EBF] dark:text-slate-400">{p.item_type}</td>
+                  <td className="px-2.5 py-2 text-xs text-slate-400 dark:text-slate-400">{p.item_type}</td>
                   <td className="px-2.5 py-2 text-xs">{formatNumber(p.weight_kg, 1)} kg</td>
                   <td className="px-2.5 py-2 font-medium">{formatBRL(p.estimated_cost)}</td>
-                  <td className="px-2.5 py-2 font-bold text-[#17479E]">{formatBRL(p.default_price)}</td>
-                  <td className="px-2.5 py-2 text-xs text-[#718EBF] dark:text-slate-400">
+                  <td className="px-2.5 py-2 font-bold text-[#5B5CE6]">{formatBRL(p.default_price)}</td>
+                  <td className="px-2.5 py-2 text-xs text-slate-400 dark:text-slate-400">
                     {p.wholesale_price ? formatBRL(p.wholesale_price) : "—"} /{" "}
                     {p.distributor_price ? formatBRL(p.distributor_price) : "—"}
                   </td>

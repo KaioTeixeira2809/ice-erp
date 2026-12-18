@@ -128,12 +128,12 @@ export function InventoryAndQualityPage() {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex rounded-xl border border-[#E6EFF5] bg-white p-1 dark:border-slate-800 dark:bg-[#111827]">
+        <div className="inline-flex rounded-xl border border-slate-200/80 bg-white p-1 dark:border-slate-800 dark:bg-[#111827]">
           <button
             type="button"
             onClick={() => setTab("balances")}
-            className={`rounded-xl px-4 py-2 text-xs font-semibold ${
-              tab === "balances" ? "bg-[#17479E] text-white" : "text-[#718EBF] dark:text-slate-400"
+            className={`rounded-xl px-3 py-1.5 text-[11px] font-medium ${
+              tab === "balances" ? "bg-[#5B5CE6] text-white" : "text-slate-400 dark:text-slate-400"
             }`}
           >
             Saldos por Origem ({balances.length})
@@ -141,8 +141,8 @@ export function InventoryAndQualityPage() {
           <button
             type="button"
             onClick={() => setTab("movements")}
-            className={`rounded-xl px-4 py-2 text-xs font-semibold ${
-              tab === "movements" ? "bg-[#17479E] text-white" : "text-[#718EBF] dark:text-slate-400"
+            className={`rounded-xl px-3 py-1.5 text-[11px] font-medium ${
+              tab === "movements" ? "bg-[#5B5CE6] text-white" : "text-slate-400 dark:text-slate-400"
             }`}
           >
             Kardex / Movimentações
@@ -151,8 +151,8 @@ export function InventoryAndQualityPage() {
             <button
               type="button"
               onClick={() => setTab("quality")}
-              className={`rounded-xl px-4 py-2 text-xs font-semibold ${
-                tab === "quality" ? "bg-[#17479E] text-white" : "text-[#718EBF] dark:text-slate-400"
+              className={`rounded-xl px-3 py-1.5 text-[11px] font-medium ${
+                tab === "quality" ? "bg-[#5B5CE6] text-white" : "text-slate-400 dark:text-slate-400"
               }`}
             >
               Qualidade & Perdas
@@ -163,14 +163,14 @@ export function InventoryAndQualityPage() {
 
       {tab === "balances" && (
         <div className="space-y-4">
-          <div className="rounded-2xl border border-[#E6EFF5] bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
-            <div className="mb-4 flex items-center gap-2 text-base font-bold text-[#343C6A] dark:text-slate-100">
-              <Boxes className="h-5 w-5 text-[#2D60FF]" />
+          <div className="rounded-xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
+            <div className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-700 dark:text-slate-100">
+              <Boxes className="h-4 w-4 text-[#5B5CE6]" />
               Posição Atual de Estoque (Origem Preservada)
             </div>
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs sm:text-sm">
-                <thead className="border-b border-[#E6EFF5] text-[11px] uppercase text-[#718EBF] dark:border-slate-800 dark:text-slate-400">
+              <table className="w-full text-left text-xs sm:text-xs">
+                <thead className="border-b border-slate-200/80 text-[11px] uppercase text-slate-400 dark:border-slate-800 dark:text-slate-400">
                   <tr>
                     <th className="px-2.5 py-2">Produto</th>
                     <th className="px-2.5 py-2">Origem / Local</th>
@@ -180,19 +180,19 @@ export function InventoryAndQualityPage() {
                     <th className="px-2.5 py-2">Custo Médio</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#F2F4F7] dark:divide-slate-800">
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                   {balances.map((b) => (
                     <tr key={b.id}>
                       <td className="px-2.5 py-2">
-                        <p className="font-bold text-[#343C6A] dark:text-slate-100">{b.product_name}</p>
+                        <p className="font-bold text-slate-700 dark:text-slate-100">{b.product_name}</p>
                         {b.below_minimum && (
-                          <span className="rounded-full bg-rose-50 px-2 py-0.5 text-[10px] font-bold text-[#FE5C73]">
+                          <span className="rounded-full bg-rose-50 px-2 py-0.5 text-[10px] font-bold text-[#F43F5E]">
                             Abaixo do mínimo
                           </span>
                         )}
                       </td>
-                      <td className="px-2.5 py-2 text-xs text-[#718EBF] dark:text-slate-400">
-                        <p className="font-semibold text-[#343C6A] dark:text-slate-100">
+                      <td className="px-2.5 py-2 text-xs text-slate-400 dark:text-slate-400">
+                        <p className="font-semibold text-slate-700 dark:text-slate-100">
                           {b.origin_type === "own_production"
                             ? "Produção Própria"
                             : b.origin_type === "third_party"
@@ -207,7 +207,7 @@ export function InventoryAndQualityPage() {
                       <td className="px-2.5 py-2 text-amber-600">
                         {formatNumber(b.quantity_reserved)} {b.unit}
                       </td>
-                      <td className="px-2.5 py-2 font-bold text-[#16DBAA]">
+                      <td className="px-2.5 py-2 font-bold text-[#10B981]">
                         {formatNumber(b.quantity_available)} {b.unit}
                       </td>
                       <td className="px-2.5 py-2">{formatBRL(b.avg_unit_cost)}</td>
@@ -224,10 +224,10 @@ export function InventoryAndQualityPage() {
                 e.preventDefault();
                 adjustMutation.mutate();
               }}
-              className="space-y-3 rounded-2xl border border-[#E6EFF5] bg-white p-4 dark:border-slate-800 dark:bg-[#111827]"
+              className="space-y-3 rounded-xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-[#111827]"
             >
-              <div className="flex items-center gap-2 text-sm font-bold text-[#343C6A] dark:text-slate-100">
-                <SlidersHorizontal className="h-4 w-4 text-[#2D60FF]" />
+              <div className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-100">
+                <SlidersHorizontal className="h-4 w-4 text-[#5B5CE6]" />
                 Ajuste Autorizado / Conciliação Rastreável
               </div>
               <div className="grid gap-3 sm:grid-cols-4">
@@ -235,7 +235,7 @@ export function InventoryAndQualityPage() {
                   required
                   value={adjProductId}
                   onChange={(e) => setAdjProductId(e.target.value)}
-                  className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+                  className="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
                 >
                   <option value="">Produto...</option>
                   {products.map((p) => (
@@ -247,7 +247,7 @@ export function InventoryAndQualityPage() {
                 <select
                   value={adjOrigin}
                   onChange={(e) => setAdjOrigin(e.target.value)}
-                  className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+                  className="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
                 >
                   <option value="own_production">Produção Própria</option>
                   <option value="third_party">Revenda Terceiros</option>
@@ -256,7 +256,7 @@ export function InventoryAndQualityPage() {
                 <select
                   value={adjType}
                   onChange={(e) => setAdjType(e.target.value)}
-                  className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+                  className="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
                 >
                   <option value="adjust_in">Entrada (+)</option>
                   <option value="adjust_out">Saída (-)</option>
@@ -268,7 +268,7 @@ export function InventoryAndQualityPage() {
                   required
                   value={adjQty}
                   onChange={(e) => setAdjQty(e.target.value)}
-                  className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+                  className="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
                 />
               </div>
               <div className="flex flex-wrap gap-3">
@@ -277,11 +277,11 @@ export function InventoryAndQualityPage() {
                   placeholder="Motivo obrigatório do ajuste..."
                   value={adjReason}
                   onChange={(e) => setAdjReason(e.target.value)}
-                  className="min-w-64 flex-1 rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+                  className="min-w-64 flex-1 rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
                 />
                 <button
                   type="submit"
-                  className="rounded-xl bg-[#17479E] px-4 py-2 text-xs font-semibold text-white"
+                  className="rounded-xl bg-[#5B5CE6] px-3 py-1.5 text-[11px] font-medium text-white"
                 >
                   Aplicar Ajuste
                 </button>
@@ -292,11 +292,11 @@ export function InventoryAndQualityPage() {
       )}
 
       {tab === "movements" && (
-        <div className="rounded-2xl border border-[#E6EFF5] bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
-          <h2 className="mb-4 text-base font-bold text-[#343C6A] dark:text-slate-100">Histórico Imutável de Movimentações</h2>
+        <div className="rounded-xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
+          <h2 className="mb-4 text-xs font-semibold uppercase tracking-wide text-slate-700 dark:text-slate-100">Histórico Imutável de Movimentações</h2>
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs sm:text-sm">
-              <thead className="border-b border-[#E6EFF5] text-[11px] uppercase text-[#718EBF] dark:border-slate-800 dark:text-slate-400">
+            <table className="w-full text-left text-xs sm:text-xs">
+              <thead className="border-b border-slate-200/80 text-[11px] uppercase text-slate-400 dark:border-slate-800 dark:text-slate-400">
                 <tr>
                   <th className="px-2.5 py-2">Data</th>
                   <th className="px-2.5 py-2">Produto / Origem</th>
@@ -306,27 +306,27 @@ export function InventoryAndQualityPage() {
                   <th className="px-2.5 py-2">Obs.</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#F2F4F7] dark:divide-slate-800">
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                 {movements.map((m) => (
                   <tr key={m.id}>
-                    <td className="px-2.5 py-2 text-xs text-[#718EBF] dark:text-slate-400">
+                    <td className="px-2.5 py-2 text-xs text-slate-400 dark:text-slate-400">
                       {formatDateTimeBR(m.created_at)}
                     </td>
                     <td className="px-2.5 py-2">
                       <p className="font-semibold">{m.product_name}</p>
-                      <p className="text-[11px] text-[#718EBF] dark:text-slate-400">{m.origin_type}</p>
+                      <p className="text-[11px] text-slate-400 dark:text-slate-400">{m.origin_type}</p>
                     </td>
                     <td className="px-2.5 py-2 font-mono text-xs">{m.movement_type}</td>
                     <td
                       className={`px-2.5 py-2 font-bold ${
-                        Number(m.quantity_delta) >= 0 ? "text-[#16DBAA]" : "text-[#FE5C73]"
+                        Number(m.quantity_delta) >= 0 ? "text-[#10B981]" : "text-[#F43F5E]"
                       }`}
                     >
                       {Number(m.quantity_delta) >= 0 ? "+" : ""}
                       {formatNumber(m.quantity_delta)}
                     </td>
                     <td className="px-2.5 py-2 font-semibold">{formatNumber(m.balance_after)}</td>
-                    <td className="px-2.5 py-2 text-xs text-[#718EBF] dark:text-slate-400">{m.notes ?? "—"}</td>
+                    <td className="px-2.5 py-2 text-xs text-slate-400 dark:text-slate-400">{m.notes ?? "—"}</td>
                   </tr>
                 ))}
               </tbody>
@@ -343,17 +343,17 @@ export function InventoryAndQualityPage() {
                 e.preventDefault();
                 createOccurrence.mutate();
               }}
-              className="space-y-3 rounded-2xl border border-[#E6EFF5] bg-white p-4 dark:border-slate-800 dark:bg-[#111827]"
+              className="space-y-3 rounded-xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-[#111827]"
             >
-              <div className="flex items-center gap-2 text-sm font-bold text-[#343C6A] dark:text-slate-100">
-                <AlertTriangle className="h-4 w-4 text-[#FE5C73]" />
+              <div className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-100">
+                <AlertTriangle className="h-4 w-4 text-[#F43F5E]" />
                 Registrar Perda / Ocorrência
               </div>
               <div className="grid gap-3 sm:grid-cols-4">
                 <select
                   value={occType}
                   onChange={(e) => setOccType(e.target.value)}
-                  className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+                  className="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
                 >
                   <option value="perda_producao">Perda de Produção</option>
                   <option value="produto_danificado">Produto Danificado</option>
@@ -370,14 +370,14 @@ export function InventoryAndQualityPage() {
                   placeholder="Setor"
                   value={occSector}
                   onChange={(e) => setOccSector(e.target.value)}
-                  className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+                  className="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
                 />
                 <input
                   type="number"
                   placeholder="Qtd afetada"
                   value={occQty}
                   onChange={(e) => setOccQty(e.target.value)}
-                  className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+                  className="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
                 />
                 <input
                   type="number"
@@ -385,7 +385,7 @@ export function InventoryAndQualityPage() {
                   placeholder="Custo estimado (R$)"
                   value={occCost}
                   onChange={(e) => setOccCost(e.target.value)}
-                  className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+                  className="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
                 />
               </div>
               <div className="flex flex-wrap gap-3">
@@ -394,11 +394,11 @@ export function InventoryAndQualityPage() {
                   placeholder="Descrição do problema e causa..."
                   value={occDesc}
                   onChange={(e) => setOccDesc(e.target.value)}
-                  className="min-w-64 flex-1 rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+                  className="min-w-64 flex-1 rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
                 />
                 <button
                   type="submit"
-                  className="rounded-xl bg-[#FE5C73] px-4 py-2 text-xs font-semibold text-white"
+                  className="rounded-xl bg-[#F43F5E] px-3 py-1.5 text-[11px] font-medium text-white"
                 >
                   Registrar Ocorrência
                 </button>
@@ -406,25 +406,25 @@ export function InventoryAndQualityPage() {
             </form>
           )}
 
-          <div className="rounded-2xl border border-[#E6EFF5] bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
-            <h2 className="mb-4 text-base font-bold text-[#343C6A] dark:text-slate-100">
+          <div className="rounded-xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
+            <h2 className="mb-4 text-xs font-semibold uppercase tracking-wide text-slate-700 dark:text-slate-100">
               Ocorrências Registradas ({occurrences.length})
             </h2>
             <div className="space-y-2">
               {occurrences.map((o) => (
                 <div
                   key={o.id}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#F5F7FA] p-2.5 dark:bg-slate-800/70 text-xs"
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/70 text-xs"
                 >
                   <div>
-                    <p className="font-bold text-[#343C6A] dark:text-slate-100">
+                    <p className="font-bold text-slate-700 dark:text-slate-100">
                       {o.occurrence_type} • {o.sector}
                     </p>
-                    <p className="text-[#718EBF] dark:text-slate-400">{o.description}</p>
+                    <p className="text-slate-400 dark:text-slate-400">{o.description}</p>
                   </div>
                   <div className="text-right">
-                    <p className="font-bold text-[#FE5C73]">{formatBRL(o.estimated_cost)}</p>
-                    <p className="text-[#718EBF] dark:text-slate-400">{formatDateTimeBR(o.occurred_at)}</p>
+                    <p className="font-bold text-[#F43F5E]">{formatBRL(o.estimated_cost)}</p>
+                    <p className="text-slate-400 dark:text-slate-400">{formatDateTimeBR(o.occurred_at)}</p>
                   </div>
                 </div>
               ))}

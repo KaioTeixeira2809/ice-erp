@@ -14,10 +14,11 @@ import {
   X,
   Snowflake,
   Bell,
-  CheckCircle2,
+  Check,
   Sun,
   Moon,
   Plus,
+  Search,
 } from "lucide-react";
 
 import { useAuth } from "../features/auth/AuthContext";
@@ -83,6 +84,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { theme, toggleTheme } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
+  const [quickQuery, setQuickQuery] = useState("");
   const location = useLocation();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -119,8 +121,14 @@ export function AppShell({ children }: { children: ReactNode }) {
     .join("")
     .toUpperCase();
 
+  const handleQuickJump = (val: string) => {
+    setQuickQuery(val);
+    const hit = visibleNav.find((n) => n.label.toLowerCase().includes(val.trim().toLowerCase()));
+    if (val.trim().length >= 3 && hit) navigate(hit.to);
+  };
+
   const renderLinks = () => (
-    <nav className="flex-1 space-y-1 px-2.5 py-3">
+    <nav className="flex-1 space-y-0.5 px-2.5 py-2">
       {visibleNav.map((item) => {
         const Icon = item.icon;
         return (
@@ -130,14 +138,14 @@ export function AppShell({ children }: { children: ReactNode }) {
             end={item.to === "/"}
             onClick={() => setMobileOpen(false)}
             className={({ isActive }) =>
-              `flex items-center gap-3 rounded-lg px-3 py-2 text-[13px] transition ${
+              `flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-[12px] transition ${
                 isActive
-                  ? "bg-white/15 font-semibold text-white dark:bg-blue-600/20 dark:text-sky-300"
-                  : "text-blue-100/80 hover:bg-white/10 hover:text-white dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
+                  ? "bg-[#5B5CE6]/10 font-semibold text-[#5B5CE6] dark:bg-indigo-500/15 dark:text-indigo-300"
+                  : "font-medium text-slate-500 hover:bg-slate-50 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-800/60 dark:hover:text-slate-200"
               }`
             }
           >
-            <Icon className="h-4 w-4 shrink-0" strokeWidth={1.6} />
+            <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} />
             <span className="truncate">{item.label}</span>
           </NavLink>
         );
@@ -146,23 +154,38 @@ export function AppShell({ children }: { children: ReactNode }) {
   );
 
   return (
-    <div className="flex min-h-screen bg-[#F3F6FA] text-slate-800 dark:bg-[#0B1120] dark:text-slate-100">
-      {/* Sidebar Corporativa ERP (Azul sóbrio no claro / Slate no escuro) */}
-      <aside className="hidden w-52 shrink-0 flex-col bg-[#17479E] text-white dark:border-r dark:border-slate-800 dark:bg-[#0F172A] lg:flex">
-        <div className="flex h-13 items-center gap-2.5 border-b border-white/10 px-4 dark:border-slate-800">
-          <Snowflake className="h-4 w-4 text-sky-200" strokeWidth={1.7} />
-          <span className="text-sm font-bold tracking-tight">Gelo ERP</span>
+    <div className="flex min-h-screen bg-[#F7F8FC] text-slate-700 dark:bg-[#0B0F1A] dark:text-slate-200">
+      {/* Sidebar Minimalista Branca estilo Procfy */}
+      <aside className="hidden w-48 shrink-0 flex-col border-r border-slate-200/80 bg-white dark:border-slate-800 dark:bg-[#111623] lg:flex">
+        <div className="flex h-12 items-center gap-2 px-4">
+          <Snowflake className="h-3.5 w-3.5 text-[#5B5CE6]" strokeWidth={1.7} />
+          <span className="text-[13px] font-bold tracking-tight text-[#5B5CE6] dark:text-indigo-400">
+            gelo.erp
+          </span>
+        </div>
+
+        {/* Cartão Usuário Discreto no topo da sidebar (igual Eduardo na print) */}
+        <div className="mx-2.5 mb-2 flex items-center gap-2 rounded-lg border border-slate-100 bg-slate-50/70 px-2.5 py-2 dark:border-slate-800 dark:bg-slate-800/40">
+          <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#5B5CE6]/15 text-[10px] font-semibold text-[#5B5CE6] dark:text-indigo-300">
+            {initials}
+          </div>
+          <div className="min-w-0">
+            <p className="truncate text-[11px] font-semibold text-slate-700 dark:text-slate-200">
+              {user?.full_name}
+            </p>
+            <p className="truncate text-[10px] text-slate-400">{user?.email}</p>
+          </div>
         </div>
 
         {renderLinks()}
 
-        <div className="border-t border-white/10 p-3 dark:border-slate-800">
+        <div className="border-t border-slate-100 p-2.5 dark:border-slate-800">
           <button
             type="button"
             onClick={() => void logout()}
-            className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-xs text-blue-100/80 transition hover:bg-white/10 hover:text-white dark:text-slate-400 dark:hover:bg-slate-800"
+            className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-[11px] font-medium text-slate-400 transition hover:bg-rose-50 hover:text-rose-500 dark:hover:bg-rose-950/30"
           >
-            <LogOut className="h-3.5 w-3.5" strokeWidth={1.6} />
+            <LogOut className="h-3.5 w-3.5" strokeWidth={1.5} />
             Sair
           </button>
         </div>
@@ -172,32 +195,31 @@ export function AppShell({ children }: { children: ReactNode }) {
       {mobileOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-slate-950/50 backdrop-blur-xs"
+            className="fixed inset-0 bg-slate-950/30 backdrop-blur-xs"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="relative z-10 flex w-60 flex-col bg-[#17479E] text-white shadow-xl dark:bg-[#0F172A]">
-            <div className="flex h-13 items-center justify-between border-b border-white/10 px-4 dark:border-slate-800">
-              <div className="flex items-center gap-2">
-                <Snowflake className="h-4 w-4 text-sky-200" strokeWidth={1.7} />
-                <span className="text-sm font-bold">Gelo ERP</span>
-              </div>
+          <aside className="relative z-10 flex w-56 flex-col bg-white shadow-xl dark:bg-[#111623]">
+            <div className="flex h-12 items-center justify-between border-b border-slate-100 px-3.5 dark:border-slate-800">
+              <span className="text-[13px] font-bold text-[#5B5CE6] dark:text-indigo-400">
+                gelo.erp
+              </span>
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
-                className="rounded-md p-1 text-blue-100 hover:bg-white/10"
+                className="rounded-md p-1 text-slate-400"
               >
-                <X className="h-4 w-4" />
+                <X className="h-3.5 w-3.5" strokeWidth={1.5} />
               </button>
             </div>
             {renderLinks()}
-            <div className="border-t border-white/10 p-3 dark:border-slate-800">
+            <div className="border-t border-slate-100 p-2.5 dark:border-slate-800">
               <button
                 type="button"
                 onClick={() => void logout()}
-                className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-xs text-blue-100 hover:bg-white/10"
+                className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-[11px] text-slate-500"
               >
-                <LogOut className="h-3.5 w-3.5" />
-                Sair ({user?.full_name})
+                <LogOut className="h-3.5 w-3.5" strokeWidth={1.5} />
+                Sair
               </button>
             </div>
           </aside>
@@ -206,43 +228,57 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       {/* Área Principal */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-13 items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 dark:border-slate-800 dark:bg-[#111827] sm:px-6">
-          <div className="flex items-center gap-2.5 min-w-0">
+        <header className="sticky top-0 z-30 flex h-12 items-center justify-between gap-2 border-b border-slate-200/80 bg-white/95 px-3.5 backdrop-blur-xs dark:border-slate-800 dark:bg-[#111623]/95 sm:px-5">
+          <div className="flex min-w-0 items-center gap-2">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="rounded-lg border border-slate-200 p-1.5 text-slate-600 dark:border-slate-700 dark:text-slate-300 lg:hidden"
+              className="rounded-md border border-slate-200 p-1 text-slate-500 dark:border-slate-700 lg:hidden"
               aria-label="Menu"
             >
-              <Menu className="h-4 w-4" strokeWidth={1.6} />
+              <Menu className="h-3.5 w-3.5" strokeWidth={1.5} />
             </button>
-            <h1 className="truncate text-sm font-bold text-slate-800 dark:text-white sm:text-base">
+            <h1 className="truncate text-sm font-semibold text-slate-800 dark:text-slate-100">
               {currentPageTitle}
             </h1>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
+            <div className="relative hidden md:block">
+              <Search
+                className="pointer-events-none absolute left-2.5 top-2 h-3 w-3 text-slate-400"
+                strokeWidth={1.5}
+              />
+              <input
+                type="search"
+                value={quickQuery}
+                onChange={(e) => handleQuickJump(e.target.value)}
+                placeholder="Pesquisar..."
+                className="w-40 rounded-md border border-slate-200 bg-slate-50/70 py-1 pl-7 pr-2.5 text-[11px] text-slate-600 focus:border-[#5B5CE6] focus:outline-none dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
+              />
+            </div>
+
             {hasPermission("orders:create") && (
               <button
                 type="button"
                 onClick={() => navigate("/vendas")}
-                className="inline-flex items-center gap-1 rounded-lg bg-[#17479E] px-2.5 py-1.5 text-xs font-medium text-white transition hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500"
+                className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2 py-1 text-[11px] font-medium text-slate-600 transition hover:border-[#5B5CE6] hover:text-[#5B5CE6] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
               >
-                <Plus className="h-3.5 w-3.5" strokeWidth={1.8} />
-                <span className="hidden sm:inline">Nova Venda</span>
+                <Plus className="h-3 w-3" strokeWidth={1.6} />
+                <span className="hidden sm:inline">Nova venda</span>
               </button>
             )}
 
             <button
               type="button"
               onClick={toggleTheme}
-              title={theme === "dark" ? "Modo Claro" : "Modo Escuro"}
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 text-slate-500 transition hover:bg-slate-100 dark:border-slate-700 dark:text-amber-400 dark:hover:bg-slate-800"
+              title={theme === "dark" ? "Modo claro" : "Modo escuro"}
+              className="flex h-7 w-7 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition hover:bg-slate-50 dark:border-slate-700 dark:text-amber-400 dark:hover:bg-slate-800"
             >
               {theme === "dark" ? (
-                <Sun className="h-4 w-4" strokeWidth={1.6} />
+                <Sun className="h-3.5 w-3.5" strokeWidth={1.5} />
               ) : (
-                <Moon className="h-4 w-4" strokeWidth={1.6} />
+                <Moon className="h-3.5 w-3.5" strokeWidth={1.5} />
               )}
             </button>
 
@@ -250,48 +286,50 @@ export function AppShell({ children }: { children: ReactNode }) {
               <button
                 type="button"
                 onClick={() => setNotifOpen((o) => !o)}
-                title="Alertas"
-                className="relative flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 text-slate-500 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+                title="Notificações"
+                className="relative flex h-7 w-7 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
               >
-                <Bell className="h-4 w-4" strokeWidth={1.6} />
+                <Bell className="h-3.5 w-3.5" strokeWidth={1.5} />
                 {notifications.length > 0 && (
                   <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-rose-500" />
                 )}
               </button>
 
               {notifOpen && (
-                <div className="absolute right-0 mt-2 w-72 rounded-lg border border-slate-200 bg-white p-3 shadow-lg dark:border-slate-700 dark:bg-[#111827] sm:w-80">
-                  <div className="mb-2 flex items-center justify-between">
-                    <span className="text-xs font-bold">Alertas ({notifications.length})</span>
+                <div className="absolute right-0 mt-2 w-72 rounded-xl border border-slate-200 bg-white p-3 shadow-lg dark:border-slate-800 dark:bg-[#111623]">
+                  <div className="mb-2 flex items-center justify-between text-[11px]">
+                    <span className="font-semibold">Alertas ({notifications.length})</span>
                     <button
                       type="button"
                       onClick={() => setNotifOpen(false)}
-                      className="text-[11px] text-slate-400"
+                      className="text-slate-400"
                     >
                       Fechar
                     </button>
                   </div>
                   {notifications.length === 0 ? (
-                    <p className="py-2 text-center text-xs text-slate-400">Sem alertas pendentes.</p>
+                    <p className="py-2 text-center text-[11px] text-slate-400">
+                      Nenhum alerta ativo.
+                    </p>
                   ) : (
-                    <div className="max-h-60 space-y-1.5 overflow-y-auto">
+                    <div className="max-h-56 space-y-1.5 overflow-y-auto">
                       {notifications.map((n) => (
                         <div
                           key={n.id}
-                          className="flex items-start justify-between gap-2 rounded-md bg-slate-50 p-2 dark:bg-slate-800/70"
+                          className="flex items-start justify-between gap-2 rounded-lg bg-slate-50 p-2 dark:bg-slate-800/60"
                         >
                           <div className="min-w-0">
-                            <p className="text-xs font-semibold">{n.title}</p>
-                            <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                            <p className="text-[11px] font-semibold">{n.title}</p>
+                            <p className="text-[10px] text-slate-500 dark:text-slate-400">
                               {n.message}
                             </p>
                           </div>
                           <button
                             type="button"
                             onClick={() => resolveNotif.mutate(n.id)}
-                            className="shrink-0 p-1 text-emerald-600"
+                            className="shrink-0 p-1 text-emerald-500"
                           >
-                            <CheckCircle2 className="h-3.5 w-3.5" />
+                            <Check className="h-3 w-3" />
                           </button>
                         </div>
                       ))}
@@ -300,17 +338,10 @@ export function AppShell({ children }: { children: ReactNode }) {
                 </div>
               )}
             </div>
-
-            <div
-              title={`${user?.full_name} (${user?.email})`}
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#17479E] text-[11px] font-bold text-white dark:bg-blue-600"
-            >
-              {initials}
-            </div>
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-[1400px] min-w-0 flex-1 p-3 sm:p-5">
+        <main className="mx-auto w-full max-w-[1380px] min-w-0 flex-1 p-3 sm:p-4">
           {children}
         </main>
       </div>

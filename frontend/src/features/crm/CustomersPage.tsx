@@ -126,10 +126,10 @@ export function CustomersPage() {
         {canManage && (
           <form
             onSubmit={handleSubmit}
-            className="space-y-3 rounded-2xl border border-[#E6EFF5] bg-white p-4 dark:border-slate-800 dark:bg-[#111827]"
+            className="space-y-3 rounded-xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-[#111827]"
           >
-            <div className="flex items-center gap-2 text-sm font-bold text-[#343C6A] dark:text-slate-100">
-              <UserPlus className="h-4 w-4 text-[#2D60FF]" />
+            <div className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-100">
+              <UserPlus className="h-4 w-4 text-[#5B5CE6]" />
               Cadastrar Novo Cliente
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
@@ -138,12 +138,12 @@ export function CustomersPage() {
                 placeholder="Nome ou Razão Social *"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+                className="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
               />
               <select
                 value={customerType}
                 onChange={(e) => setCustomerType(e.target.value)}
-                className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+                className="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
               >
                 <option value="consumidor_final">Consumidor Final</option>
                 <option value="mercado_mercearia">Mercado / Mercearia</option>
@@ -156,25 +156,25 @@ export function CustomersPage() {
                 placeholder="WhatsApp (DDD + número)"
                 value={whatsapp}
                 onChange={(e) => setWhatsapp(e.target.value)}
-                className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+                className="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
               />
               <input
                 placeholder="Bairro / Região"
                 value={neighborhood}
                 onChange={(e) => setNeighborhood(e.target.value)}
-                className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+                className="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
               />
             </div>
             <input
               placeholder="Endereço completo de entrega"
               value={address}
               onChange={(e) => setAddress(e.target.value)}
-              className="w-full rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+              className="w-full rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
             />
             <button
               type="submit"
               disabled={createCustomer.isPending}
-              className="rounded-xl bg-[#17479E] px-4 py-2 text-sm font-semibold text-white"
+              className="rounded-xl bg-[#5B5CE6] px-3 py-1.5 text-xs font-medium text-white"
             >
               {createCustomer.isPending ? "Salvando..." : "Salvar Cliente"}
             </button>
@@ -187,13 +187,13 @@ export function CustomersPage() {
               e.preventDefault();
               saveCustomPrice.mutate();
             }}
-            className="space-y-3 rounded-2xl border border-[#E6EFF5] bg-white p-4 dark:border-slate-800 dark:bg-[#111827]"
+            className="space-y-3 rounded-xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-[#111827]"
           >
-            <div className="flex items-center gap-2 text-sm font-bold text-[#343C6A] dark:text-slate-100">
-              <Tag className="h-4 w-4 text-[#16DBAA]" />
+            <div className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-100">
+              <Tag className="h-4 w-4 text-[#10B981]" />
               Preço Negociado por Cliente
             </div>
-            <p className="text-xs text-[#718EBF] dark:text-slate-400">
+            <p className="text-xs text-slate-400 dark:text-slate-400">
               Aplicado automaticamente nas vendas futuras para este cliente.
             </p>
             <div className="grid gap-3 sm:grid-cols-3">
@@ -201,7 +201,7 @@ export function CustomersPage() {
                 required
                 value={priceCustomerId}
                 onChange={(e) => setPriceCustomerId(e.target.value)}
-                className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+                className="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
               >
                 <option value="">Cliente...</option>
                 {customers.map((c) => (
@@ -214,7 +214,7 @@ export function CustomersPage() {
                 required
                 value={priceProductId}
                 onChange={(e) => setPriceProductId(e.target.value)}
-                className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+                className="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
               >
                 <option value="">Produto...</option>
                 {products.map((p) => (
@@ -231,13 +231,13 @@ export function CustomersPage() {
                 placeholder="Preço (R$)"
                 value={customUnitPrice}
                 onChange={(e) => setCustomUnitPrice(e.target.value)}
-                className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+                className="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
               />
             </div>
             <button
               type="submit"
               disabled={saveCustomPrice.isPending}
-              className="rounded-xl bg-[#16DBAA] px-4 py-2 text-sm font-semibold text-white"
+              className="rounded-xl bg-[#10B981] px-3 py-1.5 text-xs font-medium text-white"
             >
               Definir Preço Especial
             </button>
@@ -246,21 +246,21 @@ export function CustomersPage() {
       </div>
 
       {/* Tabela CRM */}
-      <div className="rounded-2xl border border-[#E6EFF5] bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
+      <div className="rounded-xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-base font-bold text-[#343C6A] dark:text-slate-100">Carteira de Clientes ({customers.length})</h2>
+          <h2 className="text-xs font-semibold uppercase tracking-wide text-slate-700 dark:text-slate-100">Carteira de Clientes ({customers.length})</h2>
           <div className="flex flex-wrap gap-2">
             <input
               type="search"
               placeholder="Buscar nome ou bairro..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-1.5 text-xs"
+              className="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-1.5 text-xs"
             />
             <select
               value={typeFilter}
               onChange={(e) => setTypeFilter(e.target.value)}
-              className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-1.5 text-xs"
+              className="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-1.5 text-xs"
             >
               <option value="">Todos os perfis</option>
               <option value="consumidor_final">Consumidor Final</option>
@@ -273,8 +273,8 @@ export function CustomersPage() {
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs sm:text-sm">
-            <thead className="border-b border-[#E6EFF5] text-[11px] uppercase text-[#718EBF] dark:border-slate-800 dark:text-slate-400">
+          <table className="w-full text-left text-xs sm:text-xs">
+            <thead className="border-b border-slate-200/80 text-[11px] uppercase text-slate-400 dark:border-slate-800 dark:text-slate-400">
               <tr>
                 <th className="px-2.5 py-2">Cliente</th>
                 <th className="px-2.5 py-2">Perfil / Região</th>
@@ -284,7 +284,7 @@ export function CustomersPage() {
                 <th className="px-2.5 py-2 text-right">Contato</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#F2F4F7] dark:divide-slate-800">
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               {customers.map((c) => {
                 const waUrl = buildWhatsAppUrl(
                   c.whatsapp ?? c.phone,
@@ -293,29 +293,29 @@ export function CustomersPage() {
                 return (
                   <tr key={c.id}>
                     <td className="px-2.5 py-2">
-                      <p className="font-bold text-[#343C6A] dark:text-slate-100">{c.name}</p>
-                      <p className="text-[11px] text-[#718EBF] dark:text-slate-400">{c.address ?? "Sem endereço"}</p>
+                      <p className="font-bold text-slate-700 dark:text-slate-100">{c.name}</p>
+                      <p className="text-[11px] text-slate-400 dark:text-slate-400">{c.address ?? "Sem endereço"}</p>
                     </td>
-                    <td className="px-2.5 py-2 text-xs text-[#718EBF] dark:text-slate-400">
+                    <td className="px-2.5 py-2 text-xs text-slate-400 dark:text-slate-400">
                       <p>{c.customer_type}</p>
                       <p>{c.neighborhood ?? "—"}</p>
                     </td>
                     <td className="px-2.5 py-2 text-xs">
-                      <p className="font-semibold text-[#343C6A] dark:text-slate-100">{c.orders_count} pedido(s)</p>
-                      <p className="text-[#718EBF] dark:text-slate-400">Última: {formatDateBR(c.last_purchase_at)}</p>
+                      <p className="font-semibold text-slate-700 dark:text-slate-100">{c.orders_count} pedido(s)</p>
+                      <p className="text-slate-400 dark:text-slate-400">Última: {formatDateBR(c.last_purchase_at)}</p>
                     </td>
                     <td className="px-2.5 py-2 text-xs">
-                      <p className="font-bold text-[#343C6A] dark:text-slate-100">{formatBRL(c.total_spent)}</p>
-                      <p className="text-[#718EBF] dark:text-slate-400">Ticket: {formatBRL(c.avg_ticket)}</p>
+                      <p className="font-bold text-slate-700 dark:text-slate-100">{formatBRL(c.total_spent)}</p>
+                      <p className="text-slate-400 dark:text-slate-400">Ticket: {formatBRL(c.avg_ticket)}</p>
                     </td>
                     <td className="px-2.5 py-2 text-xs">
                       {Number(c.pending_receivable) > 0 && (
-                        <p className="font-semibold text-[#343C6A] dark:text-slate-100">
+                        <p className="font-semibold text-slate-700 dark:text-slate-100">
                           Aberto: {formatBRL(c.pending_receivable)}
                         </p>
                       )}
                       {c.alert_flag === "inadimplente" && (
-                        <span className="rounded-full bg-rose-50 px-2 py-0.5 text-[10px] font-bold text-[#FE5C73]">
+                        <span className="rounded-full bg-rose-50 px-2 py-0.5 text-[10px] font-bold text-[#F43F5E]">
                           Título Vencido
                         </span>
                       )}
@@ -339,7 +339,7 @@ export function CustomersPage() {
                                 enablePortal.mutate({ customerId: c.id, email, password });
                               }
                             }}
-                            className="inline-flex items-center gap-1 rounded-lg bg-[#E7EDFF] px-2 py-1 text-[11px] font-semibold text-[#2D60FF] dark:bg-sky-950 dark:text-sky-400"
+                            className="inline-flex items-center gap-1 rounded-lg bg-[#E7EDFF] px-2 py-1 text-[11px] font-semibold text-[#5B5CE6] dark:bg-sky-950 dark:text-sky-400"
                           >
                             <KeyRound className="h-3 w-3" />
                             Portal

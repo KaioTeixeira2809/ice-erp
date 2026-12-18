@@ -17,16 +17,16 @@ export function FieldHint({ text }: { text: string }) {
           e.stopPropagation();
           setOpen((v) => !v);
         }}
-        aria-label="Ajuda sobre este campo"
-        className="ml-1 inline-flex items-center justify-center rounded-full text-slate-400 transition hover:text-blue-600 focus:outline-none dark:text-slate-500 dark:hover:text-sky-400"
+        aria-label="Ajuda"
+        className="ml-1 inline-flex items-center justify-center rounded-full text-slate-300 transition hover:text-[#5B5CE6] focus:outline-none dark:text-slate-600 dark:hover:text-indigo-400"
       >
-        <HelpCircle className="h-3.5 w-3.5" strokeWidth={1.6} />
+        <HelpCircle className="h-3 w-3" strokeWidth={1.5} />
       </button>
 
       {open && (
         <span
           role="tooltip"
-          className="absolute bottom-full left-1/2 z-50 mb-1.5 w-56 -translate-x-1/2 rounded-md border border-slate-200 bg-slate-900 px-2.5 py-1.5 text-[11px] font-normal leading-snug text-white shadow-lg dark:border-slate-700 dark:bg-slate-800"
+          className="absolute bottom-full left-1/2 z-50 mb-1.5 w-52 -translate-x-1/2 rounded-lg border border-slate-200 bg-slate-800 px-2.5 py-1.5 text-[11px] font-normal leading-snug text-white shadow-md dark:border-slate-700 dark:bg-slate-900"
         >
           {text}
         </span>

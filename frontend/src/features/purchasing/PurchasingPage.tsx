@@ -114,10 +114,10 @@ export function PurchasingPage() {
               e.preventDefault();
               createSupplier.mutate();
             }}
-            className="space-y-3 rounded-2xl border border-[#E6EFF5] bg-white p-4 dark:border-slate-800 dark:bg-[#111827]"
+            className="space-y-3 rounded-xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-[#111827]"
           >
-            <div className="flex items-center gap-2 text-sm font-bold text-[#343C6A] dark:text-slate-100">
-              <Truck className="h-4 w-4 text-[#2D60FF]" />
+            <div className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-100">
+              <Truck className="h-4 w-4 text-[#5B5CE6]" />
               Novo Fornecedor
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
@@ -126,7 +126,7 @@ export function PurchasingPage() {
                 placeholder="Nome do fornecedor"
                 value={supName}
                 onChange={(e) => setSupName(e.target.value)}
-                className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+                className="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
               />
               <input
                 type="number"
@@ -134,18 +134,18 @@ export function PurchasingPage() {
                 placeholder="Prazo entrega (dias)"
                 value={supLead}
                 onChange={(e) => setSupLead(e.target.value)}
-                className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+                className="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
               />
             </div>
             <input
               placeholder="Produtos fornecidos (gelo revenda, embalagens...)"
               value={supDesc}
               onChange={(e) => setSupDesc(e.target.value)}
-              className="w-full rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+              className="w-full rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
             />
             <button
               type="submit"
-              className="rounded-xl bg-[#17479E] px-4 py-2 text-xs font-semibold text-white"
+              className="rounded-xl bg-[#5B5CE6] px-3 py-1.5 text-[11px] font-medium text-white"
             >
               Cadastrar Fornecedor
             </button>
@@ -158,10 +158,10 @@ export function PurchasingPage() {
               e.preventDefault();
               createPurchase.mutate();
             }}
-            className="space-y-3 rounded-2xl border border-[#E6EFF5] bg-white p-4 dark:border-slate-800 dark:bg-[#111827]"
+            className="space-y-3 rounded-xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-[#111827]"
           >
-            <div className="flex items-center gap-2 text-sm font-bold text-[#343C6A] dark:text-slate-100">
-              <ShoppingBag className="h-4 w-4 text-[#16DBAA]" />
+            <div className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-100">
+              <ShoppingBag className="h-4 w-4 text-[#10B981]" />
               Registrar Compra (Revenda / Insumos)
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
@@ -169,7 +169,7 @@ export function PurchasingPage() {
                 required
                 value={supplierId}
                 onChange={(e) => setSupplierId(e.target.value)}
-                className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+                className="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
               >
                 <option value="">Fornecedor...</option>
                 {suppliers.map((s) => (
@@ -182,7 +182,7 @@ export function PurchasingPage() {
                 required
                 value={productId}
                 onChange={(e) => setProductId(e.target.value)}
-                className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+                className="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
               >
                 <option value="">Produto...</option>
                 {products.map((p) => (
@@ -198,7 +198,7 @@ export function PurchasingPage() {
                 placeholder="Quantidade"
                 value={qty}
                 onChange={(e) => setQty(e.target.value)}
-                className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-3 py-2 text-sm"
+                className="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"
               />
               <div className="grid grid-cols-2 gap-2">
                 <input
@@ -207,7 +207,7 @@ export function PurchasingPage() {
                   placeholder="Custo unit."
                   value={unitCost}
                   onChange={(e) => setUnitCost(e.target.value)}
-                  className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-2.5 py-2 text-sm"
+                  className="rounded-xl border border-slate-200 dark:border-slate-700 px-2.5 py-2 text-xs"
                 />
                 <input
                   type="number"
@@ -215,12 +215,12 @@ export function PurchasingPage() {
                   placeholder="Frete"
                   value={freight}
                   onChange={(e) => setFreight(e.target.value)}
-                  className="rounded-xl border border-[#DFEAF2] dark:border-slate-700 px-2.5 py-2 text-sm"
+                  className="rounded-xl border border-slate-200 dark:border-slate-700 px-2.5 py-2 text-xs"
                 />
               </div>
             </div>
             <div className="flex items-center justify-between pt-1">
-              <label className="flex items-center gap-2 text-xs font-medium text-[#343C6A] dark:text-slate-100">
+              <label className="flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-100">
                 <input
                   type="checkbox"
                   checked={receiveNow}
@@ -230,7 +230,7 @@ export function PurchasingPage() {
               </label>
               <button
                 type="submit"
-                className="rounded-xl bg-[#16DBAA] px-4 py-2 text-xs font-semibold text-white"
+                className="rounded-xl bg-[#10B981] px-3 py-1.5 text-[11px] font-medium text-white"
               >
                 Lançar Compra
               </button>
@@ -240,11 +240,11 @@ export function PurchasingPage() {
       </div>
 
       {/* Histórico de Compras */}
-      <div className="rounded-2xl border border-[#E6EFF5] bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
-        <h2 className="mb-4 text-base font-bold text-[#343C6A] dark:text-slate-100">Compras Realizadas ({purchases.length})</h2>
+      <div className="rounded-xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
+        <h2 className="mb-4 text-xs font-semibold uppercase tracking-wide text-slate-700 dark:text-slate-100">Compras Realizadas ({purchases.length})</h2>
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs sm:text-sm">
-            <thead className="border-b border-[#E6EFF5] text-[11px] uppercase text-[#718EBF] dark:border-slate-800 dark:text-slate-400">
+          <table className="w-full text-left text-xs sm:text-xs">
+            <thead className="border-b border-slate-200/80 text-[11px] uppercase text-slate-400 dark:border-slate-800 dark:text-slate-400">
               <tr>
                 <th className="px-2.5 py-2">Compra</th>
                 <th className="px-2.5 py-2">Fornecedor</th>
@@ -255,14 +255,14 @@ export function PurchasingPage() {
                 <th className="px-2.5 py-2 text-right">Ação</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#F2F4F7] dark:divide-slate-800">
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               {purchases.map((pur) => {
                 const sup = suppliers.find((s) => s.id === pur.supplier_id);
                 return (
                   <tr key={pur.id}>
-                    <td className="px-2.5 py-2 font-bold text-[#343C6A] dark:text-slate-100">#{pur.purchase_number}</td>
+                    <td className="px-2.5 py-2 font-bold text-slate-700 dark:text-slate-100">#{pur.purchase_number}</td>
                     <td className="px-2.5 py-2">{sup?.name ?? "—"}</td>
-                    <td className="px-2.5 py-2 text-xs text-[#718EBF] dark:text-slate-400">{formatDateBR(pur.order_date)}</td>
+                    <td className="px-2.5 py-2 text-xs text-slate-400 dark:text-slate-400">{formatDateBR(pur.order_date)}</td>
                     <td className="px-2.5 py-2 text-xs">
                       {pur.items.map((it) => (
                         <span key={it.id} className="mr-2">
@@ -270,7 +270,7 @@ export function PurchasingPage() {
                         </span>
                       ))}
                     </td>
-                    <td className="px-2.5 py-2 font-bold text-[#343C6A] dark:text-slate-100">{formatBRL(pur.total_amount)}</td>
+                    <td className="px-2.5 py-2 font-bold text-slate-700 dark:text-slate-100">{formatBRL(pur.total_amount)}</td>
                     <td className="px-2.5 py-2">
                       <span
                         className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
@@ -287,7 +287,7 @@ export function PurchasingPage() {
                         <button
                           type="button"
                           onClick={() => receivePurchase.mutate(pur.id)}
-                          className="inline-flex items-center gap-1 rounded-lg bg-[#E7EDFF] px-2.5 py-1 text-xs font-semibold text-[#2D60FF]"
+                          className="inline-flex items-center gap-1 rounded-lg bg-[#E7EDFF] px-2.5 py-1 text-xs font-semibold text-[#5B5CE6]"
                         >
                           <CheckCircle className="h-3.5 w-3.5" />
                           Receber
