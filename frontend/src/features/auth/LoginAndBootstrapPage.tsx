@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Building2, Lock, Mail, Moon, Phone, Sun, UserCheck } from "lucide-react";
 import { Link } from "react-router-dom";
 
-import { VylireLogo } from "../../components/VylireLogo";
+import { VylireLogo, VylireSymbol } from "../../components/VylireLogo";
 import { useTheme } from "../theme/ThemeContext";
 import { useAuth } from "./AuthContext";
 
@@ -56,15 +56,51 @@ export function LoginAndBootstrapPage() {
   };
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-[#DCD9FF] via-[#ECECFF] to-[#D4D2FC] p-4 dark:from-[#0B0D17] dark:via-[#121528] dark:to-[#0E1020]">
-      {/* Formas suaves de fundo */}
-      <div className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-[#5B5CE6]/20 blur-3xl dark:bg-[#5B5CE6]/15" />
-      <div className="pointer-events-none absolute -bottom-24 -right-24 h-96 w-96 rounded-full bg-[#7C75F5]/25 blur-3xl dark:bg-[#5B5CE6]/15" />
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-[#08081A] via-[#131136] to-[#070714] p-4">
+      {/* Brilhos roxos luminosos de fundo */}
+      <div className="pointer-events-none absolute -left-32 -top-28 h-[460px] w-[460px] rounded-full bg-[#6D5CFF]/35 blur-[120px]" />
+      <div className="pointer-events-none absolute -bottom-32 -right-24 h-[520px] w-[520px] rounded-full bg-[#9B5CFF]/28 blur-[130px]" />
+      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[380px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#5B5CE6]/20 blur-[110px]" />
+
+      {/* Linhas luminosas roxas estilo identidade Vylire */}
+      <svg
+        viewBox="0 0 1440 900"
+        fill="none"
+        className="pointer-events-none absolute inset-0 h-full w-full opacity-55"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="bgStreak1" x1="0" y1="0" x2="1440" y2="900" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#9B96FF" stopOpacity="0" />
+            <stop offset="45%" stopColor="#7C6CFF" stopOpacity="0.85" />
+            <stop offset="100%" stopColor="#5B5CE6" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M-120 740C240 620 480 830 880 650C1140 530 1320 260 1560 140"
+          stroke="url(#bgStreak1)"
+          strokeWidth="2"
+        />
+        <path
+          d="M-80 210C260 80 540 280 860 150C1140 35 1310 -40 1540 90"
+          stroke="url(#bgStreak1)"
+          strokeWidth="1.5"
+        />
+      </svg>
+
+      {/* Logo Vylire gigante translúcida com brilho roxo ao fundo */}
+      <div
+        className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden"
+        aria-hidden="true"
+      >
+        <VylireSymbol className="h-[480px] w-[580px] -rotate-6 opacity-[0.16] drop-shadow-[0_0_65px_rgba(123,118,247,0.75)] sm:h-[640px] sm:w-[760px]" />
+      </div>
 
       <button
         type="button"
         onClick={toggleTheme}
-        className="absolute right-4 top-4 z-20 rounded-full border border-[#E6E8F0] bg-white/90 p-2 text-[#667085] shadow-xs backdrop-blur-xs transition hover:text-[#5B5CE6] dark:border-[#242942] dark:bg-[#131626]/90 dark:text-amber-400"
+        className="absolute right-4 top-4 z-20 rounded-full border border-white/15 bg-white/10 p-2 text-white/80 shadow-xs backdrop-blur-md transition hover:bg-white/20 hover:text-white dark:text-amber-300"
         title={theme === "dark" ? "Modo claro" : "Modo escuro"}
       >
         {theme === "dark" ? (
@@ -75,7 +111,7 @@ export function LoginAndBootstrapPage() {
       </button>
 
       {/* Card principal dividido (estilo split-card moderno Vylire) */}
-      <div className="relative z-10 grid w-full max-w-4xl overflow-hidden rounded-3xl border border-white/60 bg-white shadow-2xl dark:border-[#242942] dark:bg-[#131626] md:grid-cols-12">
+      <div className="relative z-10 grid w-full max-w-4xl overflow-hidden rounded-3xl border border-white/15 bg-white shadow-[0_25px_80px_-15px_rgba(91,92,230,0.45)] dark:border-[#242942] dark:bg-[#131626] md:grid-cols-12">
         {/* Painel Esquerdo — Gradiente Índigo Vylire com traços orgânicos */}
         <div className="relative flex flex-col justify-between overflow-hidden bg-gradient-to-br from-[#7B76F7] via-[#5B5CE6] to-[#413DC4] p-8 text-white md:col-span-7 md:p-10">
           {/* Curvas topográficas e detalhes geométricos SVG */}
@@ -133,7 +169,7 @@ export function LoginAndBootstrapPage() {
           </div>
 
           <div className="relative z-10">
-            <VylireLogo variant="full" tone="dark" size="md" />
+            <VylireLogo variant="full" tone="dark" symbolTone="white" size="md" />
           </div>
 
           <div className="relative z-10 my-10 space-y-3">

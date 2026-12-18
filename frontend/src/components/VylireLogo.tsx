@@ -3,6 +3,7 @@ import { useId } from "react";
 interface VylireLogoProps {
   variant?: "full" | "symbol" | "compact";
   tone?: "auto" | "light" | "dark";
+  symbolTone?: "brand" | "white";
   size?: "sm" | "md" | "lg";
   showTagline?: boolean;
   className?: string;
@@ -10,10 +11,40 @@ interface VylireLogoProps {
 
 export function VylireSymbol({
   className = "h-6 w-7",
+  tone = "brand",
 }: {
   className?: string;
+  tone?: "brand" | "white";
 }) {
   const uid = useId().replace(/:/g, "");
+
+  if (tone === "white") {
+    return (
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 120 100"
+        fill="none"
+        className={className}
+        aria-hidden="true"
+      >
+        <path
+          d="M10 14C8.4 11.5 10.2 8 13.2 8H33.5C36.8 8 39.8 9.8 41.5 12.6L66.8 55.2L51.5 85.4C48.2 91.2 39.8 91.2 36.2 85.6L10 14Z"
+          fill="#FFFFFF"
+        />
+        <path
+          d="M36.5 85.2C39.8 90.8 48.2 91.2 52.8 86.2L84.8 49.4C86.6 47.4 85.2 44 82.4 44H62.8C60 44 57.4 45.4 55.8 47.6L36.5 85.2Z"
+          fill="#FFFFFF"
+          fillOpacity="0.8"
+        />
+        <path
+          d="M65.4 37.8C63.6 37.8 62.6 35.8 63.7 34.4L81.2 12.4C83.5 9.5 87 8 90.8 8H107.6C110.2 8 111.6 10.9 110 12.9L92.5 34.8C90.4 37.2 87.4 37.8 84.2 37.8H65.4Z"
+          fill="#FFFFFF"
+          fillOpacity="0.96"
+        />
+      </svg>
+    );
+  }
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -78,6 +109,7 @@ export function VylireSymbol({
 export function VylireLogo({
   variant = "full",
   tone = "auto",
+  symbolTone = "brand",
   size = "md",
   showTagline = false,
   className = "",
@@ -101,17 +133,22 @@ export function VylireLogo({
         ? "text-[#17182B]"
         : "text-[#17182B] dark:text-white";
 
+  const dotClass =
+    symbolTone === "white"
+      ? "bg-white"
+      : "bg-gradient-to-tr from-[#5B5CE6] to-[#9B96FF]";
+
   if (variant === "symbol" || variant === "compact") {
     return (
       <div className={`inline-flex items-center gap-1.5 ${className}`} title="Vylire">
-        <VylireSymbol className={symbolSizes} />
+        <VylireSymbol className={symbolSizes} tone={symbolTone} />
         {variant === "compact" && (
           <span className={`font-semibold tracking-tight ${textSizes} ${textToneClass}`}>
             Vyl
             <span className="relative inline-block">
               ı
               <span
-                className="absolute left-1/2 top-[0.12em] h-[0.22em] w-[0.28em] -translate-x-1/2 -rotate-18 rounded-[2px] bg-gradient-to-tr from-[#5B5CE6] to-[#9B96FF]"
+                className={`absolute left-1/2 top-[0.12em] h-[0.22em] w-[0.28em] -translate-x-1/2 -rotate-18 rounded-[2px] ${dotClass}`}
                 aria-hidden="true"
               />
             </span>
@@ -124,7 +161,7 @@ export function VylireLogo({
 
   return (
     <div className={`inline-flex items-center gap-2.5 select-none ${className}`}>
-      <VylireSymbol className={symbolSizes} />
+      <VylireSymbol className={symbolSizes} tone={symbolTone} />
       <div className="flex flex-col leading-none">
         <span
           className={`font-bold tracking-[-0.025em] ${textSizes} ${textToneClass}`}
@@ -134,7 +171,7 @@ export function VylireLogo({
           <span className="relative inline-block">
             ı
             <span
-              className="absolute left-1/2 top-[0.11em] h-[0.21em] w-[0.28em] -translate-x-1/2 -rotate-18 rounded-[2px] bg-gradient-to-tr from-[#5B5CE6] to-[#9B96FF]"
+              className={`absolute left-1/2 top-[0.11em] h-[0.21em] w-[0.28em] -translate-x-1/2 -rotate-18 rounded-[2px] ${dotClass}`}
               aria-hidden="true"
             />
           </span>
